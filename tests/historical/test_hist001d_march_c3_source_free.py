@@ -2,17 +2,27 @@
 from __future__ import annotations
 from fractions import Fraction as Q
 from pathlib import Path
-import sys
+import runpy
 import subprocess as _hist_subprocess
 import sys as _hist_sys
+from types import ModuleType
 import pytest
 ARCHIVE_SRC=Path(__file__).resolve().parents[1]/'src'
 REPO_SRC=Path(__file__).resolve().parents[2]/'reference'/'hist001d_march_c3_candidate'
-sys.path.insert(0,str(ARCHIVE_SRC if ARCHIVE_SRC.is_dir() else REPO_SRC))
-from c3_envelope import (  # noqa: E402 - path points to original frozen reference source
-    ceil_sqrt_fraction,K_half_polynomial,bound_F_derivative,
-                         bound_acceleration_baryon_derivatives,bound_gate_derivatives,
-                         bound_shadow_M_derivatives,split_interval,certify_mesh)
+# Prefer the exact repository candidate; preserve the external archive layout fallback.
+SRC = REPO_SRC if (REPO_SRC / 'c3_envelope.py').is_file() else ARCHIVE_SRC
+_C3 = runpy.run_path(str(SRC / 'c3_envelope.py'), run_name='_hist001d_march_c3_envelope')
+(
+    ceil_sqrt_fraction, K_half_polynomial, bound_F_derivative,
+    bound_acceleration_baryon_derivatives, bound_gate_derivatives,
+    bound_shadow_M_derivatives, split_interval, certify_mesh,
+) = (
+    _C3[name] for name in (
+        'ceil_sqrt_fraction', 'K_half_polynomial', 'bound_F_derivative',
+        'bound_acceleration_baryon_derivatives', 'bound_gate_derivatives',
+        'bound_shadow_M_derivatives', 'split_interval', 'certify_mesh',
+    )
+)
 
 def test_sqrt_directed():
     for n in range(1,70):
@@ -96,10 +106,42 @@ def test_gate_disallows_unvalidated_n_and_delta():
 
 
 def test_claim_firewall_source_free_static():
-    import inspect
-    import produce
-    assert produce.EXPECTED_46P3 == 'fa7e77300d7a6e5f095d3781c23eb96bc57fea4c38f76b155278079d7f19913a'
-    source=inspect.getsource(produce.build)
+    # The archived producer imports a bare sibling; isolate both in a child.
+    script = """
+import importlib.util
+import inspect
+import json
+import runpy
+import sys
+from pathlib import Path
+
+root = Path(sys.argv[1]).resolve()
+helper_path = root / "c3_envelope.py"
+spec = importlib.util.spec_from_file_location("c3_envelope", helper_path)
+if spec is None or spec.loader is None:
+    raise RuntimeError("missing C3 sibling")
+helper = importlib.util.module_from_spec(spec)
+sys.modules["c3_envelope"] = helper
+spec.loader.exec_module(helper)
+producer_path = root / "produce.py"
+producer = runpy.run_path(str(producer_path), run_name="_hist001d_march_c3_produce")
+assert Path(helper.__file__).resolve() == helper_path
+assert Path(producer["__file__"]).resolve() == producer_path
+assert producer["certify_mesh"] is helper.certify_mesh
+print(json.dumps({
+    "lock": producer["EXPECTED_46P3"],
+    "source": inspect.getsource(producer["build"]),
+}))
+"""
+    import json
+    proc = _hist_subprocess.run(
+        [_hist_sys.executable, '-I', '-c', script, str(SRC.resolve())],
+        capture_output=True, text=True, timeout=30,
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    payload = json.loads(proc.stdout)
+    assert payload['lock'] == 'fa7e77300d7a6e5f095d3781c23eb96bc57fea4c38f76b155278079d7f19913a'
+    source = payload['source']
     for key in ('float_operation_error_certified',
                 'original_March_total_H_or_root_count_certified',
                 'physical_provider_admitted','full_H_root_error_guard_met',
@@ -116,3 +158,26 @@ def test_historical_proof_module_rejects_optimized_python(module):
        capture_output=True,text=True,timeout=15)
     assert p.returncode!=0
     assert "HIST001D_MARCH_C3_OPTIMIZED_EXECUTION_REJECTED" in p.stderr
+
+
+@pytest.mark.parametrize('poison_cache', [False, True], ids=['clean-cache', 'poisoned-cache'])
+def test_c3_candidate_import_isolation(monkeypatch, poison_cache):
+    names = ('c3_envelope', 'produce', 'independent_verify')
+    if poison_cache:
+        for name in names:
+            fake = ModuleType(name)
+            fake.__file__ = str(SRC / ('unrelated_' + name + '.py'))
+            monkeypatch.setitem(_hist_sys.modules, name, fake)
+    missing = object()
+    cache = {name: _hist_sys.modules.get(name, missing) for name in names}
+    before = list(_hist_sys.path)
+    ns = runpy.run_path(str(Path(__file__).resolve()), run_name='_hist001d_c3_collection_probe')
+    for name in (
+        'ceil_sqrt_fraction', 'K_half_polynomial', 'bound_F_derivative',
+        'bound_acceleration_baryon_derivatives', 'bound_gate_derivatives',
+        'bound_shadow_M_derivatives', 'split_interval', 'certify_mesh',
+    ):
+        assert Path(ns[name].__code__.co_filename).resolve() == (SRC / 'c3_envelope.py').resolve()
+    ns['test_claim_firewall_source_free_static']()
+    assert _hist_sys.path == before
+    assert all(_hist_sys.modules.get(name, missing) is cache[name] for name in names)
