@@ -1,18 +1,26 @@
 """Mathematical unit/negative checks. Source-free, not six-lens original archival replay."""
 from __future__ import annotations
-import sys
+import inspect
+import runpy
 import subprocess as _hist_subprocess
 import sys as _hist_sys
 from fractions import Fraction as Q
 from pathlib import Path
+from types import ModuleType
 import pytest
 HERE=Path(__file__).resolve().parent
-# For a repository PR this test can live in tests/ and reference code in reference/.
+# Load the exact repository candidate without changing the shared import state.
 repo_math=Path(__file__).resolve().parents[2]/'reference'/'hist001d_first_node_rational_candidate'
-sys.path.insert(0,str(HERE if (HERE/'first_node_certificate.py').exists() else repo_math))
-from first_node_certificate import (  # noqa: E402 - path set to exact reference source above
+SRC = repo_math if (repo_math / 'first_node_certificate.py').is_file() else HERE
+_FIRST_NODE = runpy.run_path(str(SRC / 'first_node_certificate.py'), run_name='_hist001d_first_node_certificate')
+(
     Iv, ln_pos, gamma_iv, positive_series, bessel_values,
     gate, source_mass_derivative, exp_pos, down, up,
+) = (
+    _FIRST_NODE[name] for name in (
+        'Iv', 'ln_pos', 'gamma_iv', 'positive_series', 'bessel_values',
+        'gate', 'source_mass_derivative', 'exp_pos', 'down', 'up',
+    )
 )
 
 def test_interval_directed_quantization():
@@ -81,9 +89,7 @@ def test_reject_invalid_ratio_denominator():
     with pytest.raises(ValueError):Iv(Q(-1),Q(1)).inv()
 
 def test_model_claim_firewall_source_free():
-    import inspect
-    import first_node_certificate as p
-    s=inspect.getsource(p.produce)
+    s=inspect.getsource(_FIRST_NODE['produce'])
     for field in ('same_source_physical_density_proved','original_float_operation_error_certified',
                   'original_full_H_or_root_count_certified','physical_provider_admitted'):
         assert "'"+field+"':False" in s
@@ -98,3 +104,26 @@ def test_historical_proof_module_rejects_optimized_python(module):
        capture_output=True,text=True,timeout=15)
     assert p.returncode!=0
     assert "HIST001D_FIRST_NODE_OPTIMIZED_EXECUTION_REJECTED" in p.stderr
+
+
+@pytest.mark.parametrize('poison_cache', [False, True], ids=['clean-cache', 'poisoned-cache'])
+def test_firstnode_candidate_import_isolation(monkeypatch, poison_cache):
+    names = ('first_node_certificate', 'independent_first_node', 'verify_archive')
+    if poison_cache:
+        for name in names:
+            fake = ModuleType(name)
+            fake.__file__ = str(SRC / ('unrelated_' + name + '.py'))
+            monkeypatch.setitem(_hist_sys.modules, name, fake)
+    missing = object()
+    cache = {name: _hist_sys.modules.get(name, missing) for name in names}
+    before = list(_hist_sys.path)
+    ns = runpy.run_path(str(Path(__file__).resolve()), run_name='_hist001d_firstnode_collection_probe')
+    source = (SRC / 'first_node_certificate.py').resolve()
+    for name in ('ln_pos', 'gamma_iv', 'positive_series', 'bessel_values',
+                 'gate', 'source_mass_derivative', 'exp_pos', 'down', 'up'):
+        assert Path(ns[name].__code__.co_filename).resolve() == source
+    assert Path(ns['Iv'].__init__.__code__.co_filename).resolve() == source
+    assert Path(ns['_FIRST_NODE']['produce'].__code__.co_filename).resolve() == source
+    ns['test_model_claim_firewall_source_free']()
+    assert _hist_sys.path == before
+    assert all(_hist_sys.modules.get(name, missing) is cache[name] for name in names)
