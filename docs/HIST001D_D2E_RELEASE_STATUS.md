@@ -1,5 +1,7 @@
 # HIST-001D/D2e — merged numerical diagnostics and non-certification release ledger
 
+**Historical release ledger.** The 30 November source integration is tracked separately in [the integration closeout record](HIST001_PR_INTEGRATION_CLOSEOUT_2026_11_30.md). It does not replace the exact release receipts listed here or advance the controlling release.
+
 **29 October 2026.** This is a bounded historical fitted-proxy numerical release ledger, not an independent observation, global numerical-error theorem, physically sourced Weyl-lensing provider, proof of Native ESET v1.7.2 equivalence, or a canonical Theory-State promotion.
 
 ## Release chain (all six platform jobs passed on each exact merge)
@@ -50,6 +52,6 @@ The CI workflow additionally uploads the **three generated report/receipt sets**
 - `new_holdout_scored`
 - `empirical_validation=NOT_ESTABLISHED`
 
-[D2e scientific issue #19](https://github.com/HMarcusWH/native-eset/issues/19) remains **OPEN** for validated quadrature/derivative error enclosures, full-domain root isolation including tangencies/guard, and a source-authorized radial continuation or explicit proof that no such closure is available. [D3/D4/D5 parent issue #11](https://github.com/HMarcusWH/native-eset/issues/11) remains **OPEN** for published correlated/asymmetric measurement covariance, a truly disjoint preregistered holdout, and a same-sourced metric/Weyl physical lensing derivation. [HIST-001B PR #7](https://github.com/HMarcusWH/native-eset/pull/7) is separate and unmerged; [HIST-001E issue #12](https://github.com/HMarcusWH/native-eset/issues/12) still requires explicit contemporary action/field transport or distinct historical-theory classification.
+[D2e scientific issue #19](https://github.com/HMarcusWH/native-eset/issues/19) remains **OPEN** for validated quadrature/derivative error enclosures, full-domain root isolation including tangencies/guard, and a source-authorized radial continuation or explicit proof that no such closure is available. [D3/D4/D5 parent issue #11](https://github.com/HMarcusWH/native-eset/issues/11) remains **OPEN** for published correlated/asymmetric measurement covariance, a truly disjoint preregistered holdout, and a same-sourced metric/Weyl physical lensing derivation. At this ledger's original checkpoint, [HIST-001B PR #7](https://github.com/HMarcusWH/native-eset/pull/7) was separate and unmerged (subsequently merged as diagnostic-only software; source-exact reproduction remains blocked under [issue #8](https://github.com/HMarcusWH/native-eset/issues/8)); [HIST-001E issue #12](https://github.com/HMarcusWH/native-eset/issues/12) still requires explicit contemporary action/field transport or distinct historical-theory classification.
 
 **Authority separation:** GitHub code/CI are executable evidence; Drive release archives and handovers are provenance; only the separate canonical Theory-State decision process can change scientific provider/validation status. Do not infer scientific promotion from green software CI.
