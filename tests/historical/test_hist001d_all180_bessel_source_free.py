@@ -3,17 +3,31 @@
 Not a replacement for the external original-data-dependent proof replay.
 """
 from __future__ import annotations
-import importlib
+import importlib.util
+import runpy
 import sys
 from pathlib import Path
 from fractions import Fraction as Q
+from types import ModuleType
 import pytest
 
 HERE = Path(__file__).resolve().parent
-SRC = HERE if (HERE/'all180_math.py').is_file() else HERE.parents[1]/'reference'/'hist001d_all180_bessel_candidate'
-sys.path.insert(0,str(SRC))
-A = importlib.import_module('all180_math')
-B = importlib.import_module('all180_independent')
+REPO_SRC = HERE.parents[1]/'reference'/'hist001d_all180_bessel_candidate'
+SRC = REPO_SRC if (REPO_SRC/'all180_math.py').is_file() else HERE
+
+
+def load_math_module(name):
+    path = SRC / (name + '.py')
+    spec = importlib.util.spec_from_file_location('_hist001d_all180_' + name, path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError('missing exact mathematical source module')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+A = load_math_module('all180_math')
+B = load_math_module('all180_independent')
 
 @pytest.mark.parametrize('value', [Q(1,100),Q(1),Q(2),Q(7,3),Q(65)])
 def test_positive_log_identity(value):
@@ -103,3 +117,34 @@ def test_original_all180_assert_dependent_sources_reject_optimized_python(module
                       str(path)],capture_output=True,text=True,timeout=15)
     assert p.returncode!=0
     assert 'HIST001D_ALL180_OPTIMIZED_EXECUTION_REJECTED' in p.stderr
+
+
+@pytest.mark.parametrize('poison_cache', [False, True], ids=['clean-cache', 'poisoned-cache'])
+def test_all180_candidate_import_isolation(monkeypatch, poison_cache):
+    names = ('all180_math', 'all180_independent', 'all180_producer',
+             'all180_aggregate', 'verify_archive',
+             '_hist001d_all180_all180_math', '_hist001d_all180_all180_independent')
+    if poison_cache:
+        for name in names:
+            fake = ModuleType(name)
+            fake.__file__ = str(SRC / ('unrelated_' + name + '.py'))
+            monkeypatch.setitem(sys.modules, name, fake)
+    missing = object()
+    cache = {name: sys.modules.get(name, missing) for name in names}
+    before = list(sys.path)
+    ns = runpy.run_path(str(Path(__file__).resolve()), run_name='_hist001d_all180_collection_probe')
+    a, b = ns['A'], ns['B']
+    for module, filename, functions, cls in (
+        (a, 'all180_math.py', ('log_pos', 'euler_gamma', 'bessel_F_Fp', 'source_mass'), a.Iv),
+        (b, 'all180_independent.py', ('log_exact', 'euler_gamma', 'series_products',
+                                      'source_m_and_prime'), b.Box),
+    ):
+        source = (SRC / filename).resolve()
+        assert Path(module.__file__).resolve() == source
+        assert Path(cls.__init__.__code__.co_filename).resolve() == source
+        for name in functions:
+            assert Path(getattr(module, name).__code__.co_filename).resolve() == source
+    ns['test_gamma_two_independent_enclosures_overlap']()
+    ns['test_interval_rejects_invalid_inversion']()
+    assert sys.path == before
+    assert all(sys.modules.get(name, missing) is cache[name] for name in names)
