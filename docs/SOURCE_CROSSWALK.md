@@ -1,0 +1,251 @@
+# Native ESET — source recovery crosswalk
+
+**Nonpromoting navigation; 30 November 2026.** Resolve these exact titles in the authorized ESET Drive, project attachments or existing repository. Root hierarchy names are deliberately included instead of publishing new direct links to protected archives. Existing public repository links/locks remain unchanged. Match whole-file SHA where observed; null means exact original bytes have not been independently pinned by this audit. Never infer authority from a title, internal manifest or metadata. Nested paths may have archive-specific top directory prefixes. Read the exact report/control and executed code before changing a model. Historical and protected parent sources are not redistributable by this listing.
+
+## Source register
+
+### BUILD-V03
+
+- Title: 03_SPEC_Native_ESET_Exact_Build_v0_3_RHKG_Integrated_2026-10-27
+- Location: Cosmology / stage c / ESET_Theory_State / Bootstrap
+- SHA-256: NOT_PINNED_BY_THIS_AUDIT
+- Evidence: REPORT_READ; original stable work-packet IDs; planning only
+
+### FINISH-OCT14
+
+- Title: Native_ESET_4_0_Theory_State_Finish_Plan_POST_STEP89_2026_10_14_v1_0
+- Location: Cosmology / stage c / ESET_Theory_State / finish_plans
+- SHA-256: NOT_PINNED_BY_THIS_AUDIT
+- Evidence: REPORT_READ; superseded execution frontier, still useful requirements
+
+### POST-MK112
+
+- Title: Native_ESET_4_Post_MK112_Audit_and_Execution_Plan_2026-10-26.md
+- Location: Authorized ESET Drive; search exact title
+- SHA-256: NOT_PINNED_BY_THIS_AUDIT
+- Evidence: REPORT_READ; read with later MK135/136
+
+### GRAPH-01639
+
+- Title: ESET_Theory_State_Release_v0_16_39_STEP72_E57_ALL_GRAPH_INTEGRATION.zip
+- Location: Cosmology / stage c / ESET_Theory_State / releases
+- SHA-256: `5fb3feedcf798087b6e502e265aef3de1e4187bb45fb43f49e34489e4d2ed9a1`
+- Evidence: BYTE_AND_SEMANTIC_HASH_VERIFIED; 31 partitions; 55 internal hashes; not fresh resolver execution
+- Key members or identifiers: `graph/branches.jsonl`; `graph/requirements.jsonl`
+
+### HIST001
+
+- Title: Original frozen March J2141/SWELLS solver and negative records
+- Location: Repository research/legacy/hist001/SOURCE_LOCK.json
+- SHA-256: `fa7e77300d7a6e5f095d3781c23eb96bc57fea4c38f76b155278079d7f19913a`
+- Evidence: SOURCE_LOCK_DIGEST; installed historical regression; no new authority
+
+### HIST-JUNE-AUDIT
+
+- Title: ESET_June_Model_Recovery_Audit_Package_2026-10-27.zip
+- Location: Authorized ESET Drive; search exact title
+- SHA-256: `a698a72b6d7b5ab071a64716298eb1153f774f3f3bf216f1e5129087bfa98d95`
+- Evidence: RAW_ARCHIVE_INVENTORY; historical audit
+
+### RTA
+
+- Title: Native_ESET_Core_Closure_Build_v0_1_Complete_Current_Package.zip
+- Location: Cosmology / stage c; search exact title
+- SHA-256: `1d181f657a305ec6c16c3de0931e98d4c68ed1651c2eb14fdf9cd28496f7a088`
+- Evidence: RAW_ARCHIVE_INVENTORY; archived 420-row trajectory; 927-byte equation register; original integrator not located; MEM 560-byte register
+
+### GC1
+
+- Title: Native_ESET_Core_Closure_Build_v0_1_Complete_Through_DM_A_GC1_Transition_Charge_Screen.zip
+- Location: Cosmology / stage c; search exact title
+- SHA-256: `fecc058778dc92924148a740fb90508298d07b69e9503f193e36046f9b3379cd`
+- Evidence: RAW_ARCHIVE_INVENTORY; RAR/GC1 numerical functions, not full cold replay
+
+### GD
+
+- Title: addendum_g_gravity_chi_background_residual_solver_v0_1.ipynb
+- Location: Cosmology / stage c / addendumG; search exact title
+- SHA-256: `a0380d6584c022349c6e59201fae3efb09b91a9b8b5a6b2f66f3d425aa2e099f`
+- Evidence: TARGETED_REPLAY of both original code cells; reported 601-row metrics match; not full row or independent algorithm review
+
+### V172
+
+- Title: Public-native v1.7.2 fixed-MP one-map written authority
+- Location: Authorized ESET Drive; locate exact written authority via graph and Post-MK112 plan
+- SHA-256: NOT_PINNED_BY_THIS_AUDIT
+- Evidence: SOURCE_AUTHORITY_LOCATOR; fetch exact bytes and verify before coding; earlier v1.3.4 is distinct
+
+### VC1
+
+- Title: Native_ESET_VC1_BASE_MEM_P1R_CDM_Candidate_Freeze_v0_1_RELEASE_PACKAGE.zip
+- Location: Cosmology / stage c / ESET4closurephase2
+- SHA-256: `bd012cab32cc3023196eb0f870781e8517afb31346e33c41d5201f9531993d21`
+- Evidence: TARGETED_PARENT_REPLAY; 2201 rows and H/four states compared; original full acceptance not rerun
+- Key members or identifiers: `Original 30,013-byte Python P1R probe; identify member from SHA 4fcb69bd02f3a7d80a152ddd68b550b2922fcd1cce0c5574f1f9c30cc2b8c055`
+
+### STEP11
+
+- Title: P1R_LowerBaryon_Successor_Normalization_Report_v0_1.md
+- Location: Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1 / STEP_11_P1R_LowerBaryon_Successor_Normalization_2026-09-25
+- SHA-256: NOT_PINNED_BY_THIS_AUDIT
+- Evidence: REPORT_READ; rerooted successor 110d6d25fc8fe01132f686706e4ec8fd8c574972672aa1e708e82b557be2c0d2; original full successor replay outstanding
+
+### R30
+
+- Title: STEP_14_R30_Rerooted_Successor_PRIMAT_p_Transport_2026-09-26
+- Location: Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1
+- SHA-256: NOT_PINNED_BY_THIS_AUDIT
+- Evidence: OUTPUT_CHUNKS_AND_REPORT_LOCATED; original producer not located in bounded search; do not confuse later PRIMAT upstream tests with R30 source replay
+
+### STEP15-16
+
+- Title: Native_ESET_STEP15_STEP16_Successor_BG8_P2_Closure_v0_1.zip
+- Location: Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1 / STEP_15_16_Successor_BG8_and_P2_2026-09-26
+- SHA-256: `5cf2bddb0f28a3b1959bec7d3bcd742e1b71ea92b5a8145b5d107dc12e197e92`
+- Evidence: RAW_ARCHIVE_INVENTORY; scoped composition; original HYREC C source and external-H driver; existing P2 11/11 source-reported
+
+### STEP17
+
+- Title: Native_ESET_STEP17_P3_PreP2_Source_Operator_and_Order3_Amplitude_Gauge_Audit_v0_1.zip
+- Location: Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1
+- SHA-256: `eb1cc49ac00d04b78142a99924698892a017edb2ae787c73123bd886f15586d5`
+- Evidence: RAW_ARCHIVE_INVENTORY; partial pre-P2 source, not physical initializer
+- Key members or identifiers: `p3_successor_prep2_operator.py`; `p3_successor_prep2_laurent.py`; `p3_step17_order3_gauge_audit.py`
+
+### STEP21
+
+- Title: STEP21_P3_Owner_Authorization_and_BStart_Replay_Report_v0_1.md
+- Location: Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1
+- SHA-256: NOT_PINNED_BY_THIS_AUDIT
+- Evidence: REPORT_READ; relative rest authorized as new finite-surface convention only; OD1/OD3 routes selected
+
+### STEP27
+
+- Title: Native_ESET_STEP27_E12_P3_Higher_Order_Common_Response_Owner_Decision_Refinement_v0_1.zip
+- Location: Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1
+- SHA-256: `67fc99e2b020c5ad66686a5a120d63b92620be0b5bf46b8e927a5813b2a8d1eb`
+- Evidence: RAW_ARCHIVE_AND_10_INTERNAL_HASHES; conditional A1 rank, unselected
+
+### STEP36
+
+- Title: Native_ESET_STEP36_E21_FTH5_M04C2C_Pole_Classification_and_Hard_Kernel_v0_1.zip
+- Location: Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1
+- SHA-256: `6023ee07edb834ad940efb60ebeecfd518c017de6be0e83dd9096f54626c1d29`
+- Evidence: RAW_ARCHIVE_AND_17_INTERNAL_HASHES; scoped algebraic pole split, physical policy unselected
+- Key members or identifiers: `verify_step36_m04c2c_pole_subtraction.py`
+
+### STEP125
+
+- Title: Native_ESET_STEP125_E110_MEM_Conservation_And_Owner_Review_COMPACT_2026_10_17.zip
+- Location: Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1
+- SHA-256: `7d812caaa228c5b37dee63efcc4fc23297d10f5b78e4f8c8efc1998b610a8c15`
+- Evidence: RAW_ARCHIVE_AND_21_INTERNAL_HASHES; v1.3.4 public-paper source audit; corrigendum unapproved, not current-action replacement
+- Key members or identifiers: `CONTROLS/STEP125_E110_OWNER_REVIEW_CORRIGENDUM_CANDIDATE.md`; `SCRIPTS/step125_mem_relaxation_limits_gate.py`
+
+### STEP133
+
+- Title: Native_ESET_STEP133_E118_PRIMAT_Python_MEM_Variational_RECONCILED_SCIENCE_ONLY_v0_2_2026_10_18.zip
+- Location: Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1
+- SHA-256: `02dbf7e8964fa4b8247b0cce2839c82eeb61dd81232b2f9c74e22f80eb890cbc`
+- Evidence: RAW_ARCHIVE_AND_63_INTERNAL_HASHES; original PRIMAT commit 4bf97d5082eee54b9df50d88f43182bb651fea80; scoped upstream tests; 2 bounded timeouts remain
+
+### STEP137
+
+- Title: Native_ESET_STEP137_E122_SCIENCE_ONLY_v0_1.zip
+- Location: Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1
+- SHA-256: `6cae298f3e5b4da41770aa836ad25a7eb7edf561432249a1da57e5336622a5e9`
+- Evidence: RAW_ARCHIVE_AND_23_INTERNAL_HASHES; source owner stop; no new physical Q or candidate
+- Key members or identifiers: `SCRIPTS/step137_primat_routes.py`; `SCRIPTS/step137_source_identity.py`; `CONTROLS/STEP137_E122_OWNER_ACTION_REQUIRED.json`
+
+### MK107
+
+- Title: MK107_DM_A_One_Map_Retarded_Schur_Response_2026_10_26.zip
+- Location: Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1 / ESET_MK_v0_1_NEW_CANDIDATE_RESEARCH_NONPROMOTING_2026_10_18
+- SHA-256: `add37570623365b28cbb3aad306c46bd0a1f33ac233fce6520b7fb39c964aaf9`
+- Evidence: RAW_ARCHIVE_AND_NESTED_IDENTITY; partial source-native Schur, independent 00 not closed
+- Key members or identifiers: `SCRIPTS/mk107_math_audit.py`
+
+### MK110
+
+- Title: MK110_Species_Inclusive_Active_Chi_MEM_PreBoltzmann_2026_10_26.zip
+- Location: Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1 / ESET_MK_v0_1_NEW_CANDIDATE_RESEARCH_NONPROMOTING_2026_10_18
+- SHA-256: `ba7eebd8556db7d5a6339ea8f9e0546a16fb1d2c6f2b664a5062441f2a806c19`
+- Evidence: RAW_ARCHIVE_AND_29_INTERNAL_HASHES; synthetic four-fluid truncated hierarchy/opacity, NOT P3 provider
+- Key members or identifiers: `SCRIPTS/mk110_solver.py`; `SCRIPTS/mk110_symbolic.py`
+
+### MK112
+
+- Title: MK112_HYREC2_Perturbed_Source_and_Transfer_Audit_2026_10_26.zip
+- Location: Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1 / ESET_MK_v0_1_NEW_CANDIDATE_RESEARCH_NONPROMOTING_2026_10_18
+- SHA-256: `4d4cf2eff9d78ef10545719a13c17841d9ec8b468d4617d9b9050f1ceeba389e`
+- Evidence: RAW_ARCHIVE_AND_32_INTERNAL_HASHES; nested MK111 through MK104 inventoried; source-local HYREC C derivatives, two ionic null directions, no full Q
+- Key members or identifiers: `SCRIPTS/mk112_audit.py`; `SCRIPTS/mk112_contract.py`; `SOURCE_CONTEXT/MK111_FROZEN_PARENT.zip`
+
+### MK135
+
+- Title: Native_ESET_4_MK135_Certified_Unblocked_Bessel_Nonpromoting_2026_10_27.zip
+- Location: Cosmology / stage c / ESET_Theory_State / 2026-10-26_WP00_MK113-MK119_Nonpromoting_Research_Releases
+- SHA-256: `4e183a53077710bb22e48bf28824ff8dc854853e423590e809a73075689befe0`
+- Evidence: RAW_ARCHIVE_AND_25_INTERNAL_HASHES; nested collision research indexed; unblocked fixed-source proxy precision, physical R01-R10 0/10
+- Key members or identifiers: `SOURCE/mk135_interval_bessel.py`; `SCRIPTS/mk135_combine.py`; `REPORTS/MK136_NEXT_EXECUTION_CONTRACT.md`
+
+### MK136
+
+- Title: Native_ESET_4_MK136_Next_Execution_Contract_2026_10_27.md and MK136 annihilation/CSpack status JSONs
+- Location: Cosmology / stage c / ESET_Theory_State / 2026-10-26_WP00_MK113-MK119_Nonpromoting_Research_Releases
+- SHA-256: NOT_PINNED_BY_THIS_AUDIT
+- Evidence: REPORT_AND_CONTROL_READ; eight kinematic controls, neither original CSpack nor Geant4 executed; no full Pauli/inverse/Compton closure
+
+### R1
+
+- Title: Native_ESET_KiDS_GAMA_R1_Revalidation_Rerun_Package_v1_9_FULL_PACKAGE.zip
+- Location: Cosmology / stage c / Runs (code)
+- SHA-256: `3056f7c423859060810f6600b22707886fd6be16743a2da64679660d10dcc369`
+- Evidence: RAW_ARCHIVE_AND_NOTEBOOK_INVENTORY; 11 code cells; recorded missing raw stack, known signal, sign and nonleakage; not current executed validation
+- Key members or identifiers: `Native_ESET_KiDS_GAMA_R1_Revalidation_Rerun_Package_v1_9.ipynb`; `07_FINAL_DECISION_v1_9.json`; `08_V2_0_HANDOFF_CONTRACT_v1_9.json`
+
+### SSOT-JUNE
+
+- Title: Native_ESET_vNext_SSOT_v1_13_Final_Merged_Replacement_Master_2026_06_12.docx
+- Location: Project attachment / authorized historical Drive
+- SHA-256: `3e83e87686c8127b7eafcb0a115bd9cfe88d385140cbba8adb023e5e6ad4d029`
+- Evidence: SELECTED_TEXT_REVIEW; M3 narrow underpowered score; HOTFIX7 mask/measurement gate; historical source not v1.7.2 authority
+
+### JULY-FINISH
+
+- Title: Native_ESET_4_0_Finish_Plan_v2_5_Index_v3_16_DM_A_Shadow_Export_Update_2026_07_10.docx
+- Location: Project attachment / authorized historical Drive
+- SHA-256: `0bdecc190f8b73f4e73d474672e38dc9786effac7f9e03d61cdce9812a9d9b11`
+- Evidence: SELECTED_TEXT_REVIEW; DM-A Packet45/46 diagnostic-only; subsequent MK104/107 required
+
+### QREG-V7
+
+- Title: QREG_Build_Architectural_Blueprint_v7.docx
+- Location: Project attachment / authorized historical Drive
+- SHA-256: `99024de8c56e46519241329c5f2f62ffab6e70a20304f8415ebfb1b660df3713`
+- Evidence: SELECTED_TEXT_REVIEW; One-Field external host, V2 reduced density, V1 measurement instrument; not admitted physical provider
+
+### OPTIONAL
+
+- Title: Addenda A/E/F and ESET 4 DE; current post-MK112 and October finish plans
+- Location: Project attachments / authorized historical Drive
+- SHA-256: NOT_PINNED_BY_THIS_AUDIT
+- Evidence: SELECTED_TEXT_REVIEW; historical or optional contracts; consult current action before implementation
+
+### UPSTREAM
+
+- Title: Original external reference repositories
+- Location: config/upstream_adapters.json; existing pinned STEP/MK sources
+- SHA-256: NOT_PINNED_BY_THIS_AUDIT
+- Evidence: REPO_REGISTRY_READ; all listed planned until adapter actually implemented; source rights and pins required
+
+## Recovery and review limits
+
+- v0.1 audit read the canonical 31 partitions and verified 55 internal hashes and semantic SHA. It ran the original G-D notebook cells and a targeted VC1 parent two-integrator replay. It did not rerun the complete original P1R acceptance suite or successor.
+- v0.2 additionally inspected 38 unique archive levels, 988 member occurrences and 272 Python member occurrences, including nested MK104–112 and later collision ancestors. AST and byte inventories are not independent mathematical or physical reexecution. Internal manifest checks on supported formats matched; unavailable formats are not marked PASS. 118/118 typed requirements were assigned a noncanonical navigation group. The August 19665-node inventory was parsed, but every indexed file was not read or rerun. R30 original producer remains a bounded unresolved source search. Original CSpack/Geant4 not executed; no broad license clearance.
+- STEP133 reference report: original PRIMAT 0.3.3 fast 386 passed/5 skipped, reference 4 passed, inherited C 27/27; 590 passed/27 skipped/2 timeouts across 619 selected-node coverage in multiple invocations. Not one complete upstream suite or R30 execution. Custom-background interface disables incomplete decoupling and spectral distortions; source-native subclass/NEVO ports need physically owned history. Do not graft onto frozen P1R neutrino a^-4 or different P2 identity.
+- STEP124/125 source findings concern historical v1.3.4: projector form, zero-relaxation limit, initial-memory gate, time-dependent exponential update, nonminimal SM and variable Planck exchange. Unapproved corrigendum, not an automatic change to current fixed-MP action.
+- MK112 nested actual source includes MK111 HYREC replay, MK110 synthetic fluid solver, MK109/108 partial constrained systems, MK107 Schur and MK104 readiness. MK135 ancestors preserve MK119 negative and earlier Compton/BW research. Reuse scoped code and tests; no physical source owner or full R01-R10 admitted.
+- R1 v1.9 archive selected no usable raw stack or known-signal input, and no sign/nonleakage report. Do not label its missing-input gate as a new measured failure or substitute M3 arithmetic. Later HOTFIX7 and source chains must be audited under their own measurement identities.
+
+Private companion: `ESET_Source_to_Implementation_Audit_Checkpoint_v0_2_PRIVATE_2026-11-30.json` SHA-256 `7de711064408a80e5a46db42a66e85a0f4ced648bfd336d79712f052e6322713`. It is not a public release or a required CI input. Use authorized access or regenerate private details; no protected arrays, graph partitions, raw source-dependent results, third-party code or credentials in this PR.

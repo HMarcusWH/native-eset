@@ -1,3 +1,7 @@
+# Retained original B2 implementation sequence
+
+**Historical planning record.** The current build navigation is [START_HERE.md](START_HERE.md), [BUILD_PLAN.md](BUILD_PLAN.md) and `registry/build_plan.json`. Original packet identifiers and this original body are retained for lineage. Do not follow the old predeployment instruction as current next work.
+
 # Implementation sequence after B2 predeployment platform is accepted
 
 **B2 complete-infrastructure package is a pre-GitHub delivery.** B0 source archive is preserved. Graph and RUN-000 numerical-control work are already locally implemented; no GitHub CI authority until deployed.

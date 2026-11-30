@@ -1,0 +1,1072 @@
+{
+  "schema": "NATIVE_ESET_BUILD_NAVIGATION_V1",
+  "as_of": "2026-11-30",
+  "authority": "NONCANONICAL_PLANNING_ONLY",
+  "baseline": {
+    "repo_commit": "c9919a22f25840ec6028721fa20670f16b18d0aa",
+    "tree": "cf2040dfe1c60e4d209a8ccd500a30e950860e5d",
+    "manifest_entries": 545,
+    "original_integration_prs": 28,
+    "documentation_followup_pr": 70,
+    "prior_final_ci": 46459938124,
+    "controlling_software_release": "G4b.1b",
+    "theory": "public-native v1.7.2",
+    "canonical_graph_release": "0.16.39",
+    "canonical_graph_sha256": "163de068decc50d5339daa0a3fa4d38441f2441bf414a3131267ea02b312bc31",
+    "conventional_cdm_retained": true
+  },
+  "audit_checkpoint": {
+    "private_companion": "ESET_Source_to_Implementation_Audit_Checkpoint_v0_2_PRIVATE_2026-11-30.json",
+    "sha256": "7de711064408a80e5a46db42a66e85a0f4ced648bfd336d79712f052e6322713",
+    "additional_unique_archive_levels": 38,
+    "member_occurrences": 988,
+    "python_member_occurrences": 272,
+    "coverage": "Bounded raw bytes, AST, selected reports and parseable internal manifests; not all 19665 historical nodes or all underlying scientific executions."
+  },
+  "requirement_navigation": {
+    "expected_raw_count": 118,
+    "expected_raw_open_count": 76,
+    "recorded_generated_blocker_count": 75,
+    "omitted_id": "eset:requirement:fth5-closure",
+    "group_counts": {
+      "OBS-001": 9,
+      "MICRO-001": 12,
+      "NATIVE-001": 1,
+      "DM-A": 5,
+      "BARYOGENESIS": 13,
+      "FTH5": 16,
+      "LRE": 9,
+      "PERT-001": 25,
+      "QREG": 13,
+      "GRAPH-NAV": 7,
+      "STRONG-FIELD": 8
+    },
+    "prefixes": [
+      {
+        "prefix": "eset:requirement:addg-",
+        "group": "OBS-001"
+      },
+      {
+        "prefix": "eset:requirement:bg8-",
+        "group": "MICRO-001"
+      },
+      {
+        "prefix": "eset:requirement:current-provider-",
+        "group": "NATIVE-001"
+      },
+      {
+        "prefix": "eset:requirement:dma-",
+        "group": "DM-A"
+      },
+      {
+        "prefix": "eset:requirement:eu-",
+        "group": "BARYOGENESIS"
+      },
+      {
+        "prefix": "eset:requirement:fth5-",
+        "group": "FTH5"
+      },
+      {
+        "prefix": "eset:requirement:lre-",
+        "group": "LRE"
+      },
+      {
+        "prefix": "eset:requirement:p2-",
+        "group": "MICRO-001"
+      },
+      {
+        "prefix": "eset:requirement:p3-",
+        "group": "PERT-001"
+      },
+      {
+        "prefix": "eset:requirement:perturbation-provider-",
+        "group": "PERT-001"
+      },
+      {
+        "prefix": "eset:requirement:post-v01638-fth5-",
+        "group": "FTH5"
+      },
+      {
+        "prefix": "eset:requirement:post-v01638-m04-",
+        "group": "FTH5"
+      },
+      {
+        "prefix": "eset:requirement:post-v01638-p3-",
+        "group": "PERT-001"
+      },
+      {
+        "prefix": "eset:requirement:post-v01638-step36-",
+        "group": "FTH5"
+      },
+      {
+        "prefix": "eset:requirement:qreg-",
+        "group": "QREG"
+      },
+      {
+        "prefix": "eset:requirement:resolver-",
+        "group": "GRAPH-NAV"
+      },
+      {
+        "prefix": "eset:requirement:round15-",
+        "group": "GRAPH-NAV"
+      },
+      {
+        "prefix": "eset:requirement:sf-",
+        "group": "STRONG-FIELD"
+      },
+      {
+        "prefix": "eset:requirement:source-",
+        "group": "OBS-001"
+      }
+    ]
+  },
+  "owner_decisions": {
+    "STEP21": "AUTHORIZED_NEW_SUCCESSOR_RELATIVE_REST_BOUNDARY_ONLY",
+    "FTH5_OD1_OD3": "RESEARCH_ROUTES_SELECTED_NOT_PHYSICAL_CLOSURE",
+    "STEP27": "UNSELECTED_A1_B_C",
+    "STEP36": "UNSELECTED_PHYSICAL_GROUP_IR_RIS_POLICY",
+    "STEP137": "UNSELECTED_RETAIN_NARROW_SCOPE_OR_COMMISSION_NEW_FINITE_SUCCESSOR",
+    "STEP125": "OLDER_PUBLIC_V1_3_4_CORRIGENDUM_PROPOSED_UNAPPROVED"
+  },
+  "status_vocabulary": [
+    "INTEGRATED",
+    "RELEASE_PENDING",
+    "INTEGRATION_PENDING",
+    "READY_FOR_BOUNDED_IMPORT",
+    "SOURCE_RECOVERY",
+    "REVIEW_PENDING",
+    "IMPLEMENTATION_PENDING",
+    "RESEARCH_PENDING",
+    "OWNER_REQUIRED",
+    "SCIENCE_BLOCKED",
+    "VALIDATION_BLOCKED"
+  ],
+  "recommended_after_release": [
+    "HIST-002-GD",
+    "NATIVE-001-P1R",
+    "CTRL-001",
+    "OBS-001-MEAS"
+  ],
+  "sources": [
+    {
+      "id": "BUILD-V03",
+      "title": "03_SPEC_Native_ESET_Exact_Build_v0_3_RHKG_Integrated_2026-10-27",
+      "sha256": null,
+      "location": "Cosmology / stage c / ESET_Theory_State / Bootstrap",
+      "evidence": "REPORT_READ; original stable work-packet IDs; planning only",
+      "members": []
+    },
+    {
+      "id": "FINISH-OCT14",
+      "title": "Native_ESET_4_0_Theory_State_Finish_Plan_POST_STEP89_2026_10_14_v1_0",
+      "sha256": null,
+      "location": "Cosmology / stage c / ESET_Theory_State / finish_plans",
+      "evidence": "REPORT_READ; superseded execution frontier, still useful requirements",
+      "members": []
+    },
+    {
+      "id": "POST-MK112",
+      "title": "Native_ESET_4_Post_MK112_Audit_and_Execution_Plan_2026-10-26.md",
+      "sha256": null,
+      "location": "Authorized ESET Drive; search exact title",
+      "evidence": "REPORT_READ; read with later MK135/136",
+      "members": []
+    },
+    {
+      "id": "GRAPH-01639",
+      "title": "ESET_Theory_State_Release_v0_16_39_STEP72_E57_ALL_GRAPH_INTEGRATION.zip",
+      "sha256": "5fb3feedcf798087b6e502e265aef3de1e4187bb45fb43f49e34489e4d2ed9a1",
+      "location": "Cosmology / stage c / ESET_Theory_State / releases",
+      "evidence": "BYTE_AND_SEMANTIC_HASH_VERIFIED; 31 partitions; 55 internal hashes; not fresh resolver execution",
+      "members": [
+        "graph/branches.jsonl",
+        "graph/requirements.jsonl"
+      ]
+    },
+    {
+      "id": "HIST001",
+      "title": "Original frozen March J2141/SWELLS solver and negative records",
+      "sha256": "fa7e77300d7a6e5f095d3781c23eb96bc57fea4c38f76b155278079d7f19913a",
+      "location": "Repository research/legacy/hist001/SOURCE_LOCK.json",
+      "evidence": "SOURCE_LOCK_DIGEST; installed historical regression; no new authority",
+      "members": []
+    },
+    {
+      "id": "HIST-JUNE-AUDIT",
+      "title": "ESET_June_Model_Recovery_Audit_Package_2026-10-27.zip",
+      "sha256": "a698a72b6d7b5ab071a64716298eb1153f774f3f3bf216f1e5129087bfa98d95",
+      "location": "Authorized ESET Drive; search exact title",
+      "evidence": "RAW_ARCHIVE_INVENTORY; historical audit",
+      "members": []
+    },
+    {
+      "id": "RTA",
+      "title": "Native_ESET_Core_Closure_Build_v0_1_Complete_Current_Package.zip",
+      "sha256": "1d181f657a305ec6c16c3de0931e98d4c68ed1651c2eb14fdf9cd28496f7a088",
+      "location": "Cosmology / stage c; search exact title",
+      "evidence": "RAW_ARCHIVE_INVENTORY; archived 420-row trajectory; 927-byte equation register; original integrator not located; MEM 560-byte register",
+      "members": []
+    },
+    {
+      "id": "GC1",
+      "title": "Native_ESET_Core_Closure_Build_v0_1_Complete_Through_DM_A_GC1_Transition_Charge_Screen.zip",
+      "sha256": "fecc058778dc92924148a740fb90508298d07b69e9503f193e36046f9b3379cd",
+      "location": "Cosmology / stage c; search exact title",
+      "evidence": "RAW_ARCHIVE_INVENTORY; RAR/GC1 numerical functions, not full cold replay",
+      "members": []
+    },
+    {
+      "id": "GD",
+      "title": "addendum_g_gravity_chi_background_residual_solver_v0_1.ipynb",
+      "sha256": "a0380d6584c022349c6e59201fae3efb09b91a9b8b5a6b2f66f3d425aa2e099f",
+      "location": "Cosmology / stage c / addendumG; search exact title",
+      "evidence": "TARGETED_REPLAY of both original code cells; reported 601-row metrics match; not full row or independent algorithm review",
+      "members": []
+    },
+    {
+      "id": "V172",
+      "title": "Public-native v1.7.2 fixed-MP one-map written authority",
+      "sha256": null,
+      "location": "Authorized ESET Drive; locate exact written authority via graph and Post-MK112 plan",
+      "evidence": "SOURCE_AUTHORITY_LOCATOR; fetch exact bytes and verify before coding; earlier v1.3.4 is distinct",
+      "members": []
+    },
+    {
+      "id": "VC1",
+      "title": "Native_ESET_VC1_BASE_MEM_P1R_CDM_Candidate_Freeze_v0_1_RELEASE_PACKAGE.zip",
+      "sha256": "bd012cab32cc3023196eb0f870781e8517afb31346e33c41d5201f9531993d21",
+      "location": "Cosmology / stage c / ESET4closurephase2",
+      "evidence": "TARGETED_PARENT_REPLAY; 2201 rows and H/four states compared; original full acceptance not rerun",
+      "members": [
+        "Original 30,013-byte Python P1R probe; identify member from SHA 4fcb69bd02f3a7d80a152ddd68b550b2922fcd1cce0c5574f1f9c30cc2b8c055"
+      ]
+    },
+    {
+      "id": "STEP11",
+      "title": "P1R_LowerBaryon_Successor_Normalization_Report_v0_1.md",
+      "sha256": null,
+      "location": "Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1 / STEP_11_P1R_LowerBaryon_Successor_Normalization_2026-09-25",
+      "evidence": "REPORT_READ; rerooted successor 110d6d25fc8fe01132f686706e4ec8fd8c574972672aa1e708e82b557be2c0d2; original full successor replay outstanding",
+      "members": []
+    },
+    {
+      "id": "R30",
+      "title": "STEP_14_R30_Rerooted_Successor_PRIMAT_p_Transport_2026-09-26",
+      "sha256": null,
+      "location": "Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1",
+      "evidence": "OUTPUT_CHUNKS_AND_REPORT_LOCATED; original producer not located in bounded search; do not confuse later PRIMAT upstream tests with R30 source replay",
+      "members": []
+    },
+    {
+      "id": "STEP15-16",
+      "title": "Native_ESET_STEP15_STEP16_Successor_BG8_P2_Closure_v0_1.zip",
+      "sha256": "5cf2bddb0f28a3b1959bec7d3bcd742e1b71ea92b5a8145b5d107dc12e197e92",
+      "location": "Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1 / STEP_15_16_Successor_BG8_and_P2_2026-09-26",
+      "evidence": "RAW_ARCHIVE_INVENTORY; scoped composition; original HYREC C source and external-H driver; existing P2 11/11 source-reported",
+      "members": []
+    },
+    {
+      "id": "STEP17",
+      "title": "Native_ESET_STEP17_P3_PreP2_Source_Operator_and_Order3_Amplitude_Gauge_Audit_v0_1.zip",
+      "sha256": "eb1cc49ac00d04b78142a99924698892a017edb2ae787c73123bd886f15586d5",
+      "location": "Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1",
+      "evidence": "RAW_ARCHIVE_INVENTORY; partial pre-P2 source, not physical initializer",
+      "members": [
+        "p3_successor_prep2_operator.py",
+        "p3_successor_prep2_laurent.py",
+        "p3_step17_order3_gauge_audit.py"
+      ]
+    },
+    {
+      "id": "STEP21",
+      "title": "STEP21_P3_Owner_Authorization_and_BStart_Replay_Report_v0_1.md",
+      "sha256": null,
+      "location": "Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1",
+      "evidence": "REPORT_READ; relative rest authorized as new finite-surface convention only; OD1/OD3 routes selected",
+      "members": []
+    },
+    {
+      "id": "STEP27",
+      "title": "Native_ESET_STEP27_E12_P3_Higher_Order_Common_Response_Owner_Decision_Refinement_v0_1.zip",
+      "sha256": "67fc99e2b020c5ad66686a5a120d63b92620be0b5bf46b8e927a5813b2a8d1eb",
+      "location": "Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1",
+      "evidence": "RAW_ARCHIVE_AND_10_INTERNAL_HASHES; conditional A1 rank, unselected",
+      "members": []
+    },
+    {
+      "id": "STEP36",
+      "title": "Native_ESET_STEP36_E21_FTH5_M04C2C_Pole_Classification_and_Hard_Kernel_v0_1.zip",
+      "sha256": "6023ee07edb834ad940efb60ebeecfd518c017de6be0e83dd9096f54626c1d29",
+      "location": "Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1",
+      "evidence": "RAW_ARCHIVE_AND_17_INTERNAL_HASHES; scoped algebraic pole split, physical policy unselected",
+      "members": [
+        "verify_step36_m04c2c_pole_subtraction.py"
+      ]
+    },
+    {
+      "id": "STEP125",
+      "title": "Native_ESET_STEP125_E110_MEM_Conservation_And_Owner_Review_COMPACT_2026_10_17.zip",
+      "sha256": "7d812caaa228c5b37dee63efcc4fc23297d10f5b78e4f8c8efc1998b610a8c15",
+      "location": "Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1",
+      "evidence": "RAW_ARCHIVE_AND_21_INTERNAL_HASHES; v1.3.4 public-paper source audit; corrigendum unapproved, not current-action replacement",
+      "members": [
+        "CONTROLS/STEP125_E110_OWNER_REVIEW_CORRIGENDUM_CANDIDATE.md",
+        "SCRIPTS/step125_mem_relaxation_limits_gate.py"
+      ]
+    },
+    {
+      "id": "STEP133",
+      "title": "Native_ESET_STEP133_E118_PRIMAT_Python_MEM_Variational_RECONCILED_SCIENCE_ONLY_v0_2_2026_10_18.zip",
+      "sha256": "02dbf7e8964fa4b8247b0cce2839c82eeb61dd81232b2f9c74e22f80eb890cbc",
+      "location": "Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1",
+      "evidence": "RAW_ARCHIVE_AND_63_INTERNAL_HASHES; original PRIMAT commit 4bf97d5082eee54b9df50d88f43182bb651fea80; scoped upstream tests; 2 bounded timeouts remain",
+      "members": []
+    },
+    {
+      "id": "STEP137",
+      "title": "Native_ESET_STEP137_E122_SCIENCE_ONLY_v0_1.zip",
+      "sha256": "6cae298f3e5b4da41770aa836ad25a7eb7edf561432249a1da57e5336622a5e9",
+      "location": "Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1",
+      "evidence": "RAW_ARCHIVE_AND_23_INTERNAL_HASHES; source owner stop; no new physical Q or candidate",
+      "members": [
+        "SCRIPTS/step137_primat_routes.py",
+        "SCRIPTS/step137_source_identity.py",
+        "CONTROLS/STEP137_E122_OWNER_ACTION_REQUIRED.json"
+      ]
+    },
+    {
+      "id": "MK107",
+      "title": "MK107_DM_A_One_Map_Retarded_Schur_Response_2026_10_26.zip",
+      "sha256": "add37570623365b28cbb3aad306c46bd0a1f33ac233fce6520b7fb39c964aaf9",
+      "location": "Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1 / ESET_MK_v0_1_NEW_CANDIDATE_RESEARCH_NONPROMOTING_2026_10_18",
+      "evidence": "RAW_ARCHIVE_AND_NESTED_IDENTITY; partial source-native Schur, independent 00 not closed",
+      "members": [
+        "SCRIPTS/mk107_math_audit.py"
+      ]
+    },
+    {
+      "id": "MK110",
+      "title": "MK110_Species_Inclusive_Active_Chi_MEM_PreBoltzmann_2026_10_26.zip",
+      "sha256": "ba7eebd8556db7d5a6339ea8f9e0546a16fb1d2c6f2b664a5062441f2a806c19",
+      "location": "Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1 / ESET_MK_v0_1_NEW_CANDIDATE_RESEARCH_NONPROMOTING_2026_10_18",
+      "evidence": "RAW_ARCHIVE_AND_29_INTERNAL_HASHES; synthetic four-fluid truncated hierarchy/opacity, NOT P3 provider",
+      "members": [
+        "SCRIPTS/mk110_solver.py",
+        "SCRIPTS/mk110_symbolic.py"
+      ]
+    },
+    {
+      "id": "MK112",
+      "title": "MK112_HYREC2_Perturbed_Source_and_Transfer_Audit_2026_10_26.zip",
+      "sha256": "4d4cf2eff9d78ef10545719a13c17841d9ec8b468d4617d9b9050f1ceeba389e",
+      "location": "Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1 / ESET_MK_v0_1_NEW_CANDIDATE_RESEARCH_NONPROMOTING_2026_10_18",
+      "evidence": "RAW_ARCHIVE_AND_32_INTERNAL_HASHES; nested MK111 through MK104 inventoried; source-local HYREC C derivatives, two ionic null directions, no full Q",
+      "members": [
+        "SCRIPTS/mk112_audit.py",
+        "SCRIPTS/mk112_contract.py",
+        "SOURCE_CONTEXT/MK111_FROZEN_PARENT.zip"
+      ]
+    },
+    {
+      "id": "MK135",
+      "title": "Native_ESET_4_MK135_Certified_Unblocked_Bessel_Nonpromoting_2026_10_27.zip",
+      "sha256": "4e183a53077710bb22e48bf28824ff8dc854853e423590e809a73075689befe0",
+      "location": "Cosmology / stage c / ESET_Theory_State / 2026-10-26_WP00_MK113-MK119_Nonpromoting_Research_Releases",
+      "evidence": "RAW_ARCHIVE_AND_25_INTERNAL_HASHES; nested collision research indexed; unblocked fixed-source proxy precision, physical R01-R10 0/10",
+      "members": [
+        "SOURCE/mk135_interval_bessel.py",
+        "SCRIPTS/mk135_combine.py",
+        "REPORTS/MK136_NEXT_EXECUTION_CONTRACT.md"
+      ]
+    },
+    {
+      "id": "MK136",
+      "title": "Native_ESET_4_MK136_Next_Execution_Contract_2026_10_27.md and MK136 annihilation/CSpack status JSONs",
+      "sha256": null,
+      "location": "Cosmology / stage c / ESET_Theory_State / 2026-10-26_WP00_MK113-MK119_Nonpromoting_Research_Releases",
+      "evidence": "REPORT_AND_CONTROL_READ; eight kinematic controls, neither original CSpack nor Geant4 executed; no full Pauli/inverse/Compton closure",
+      "members": []
+    },
+    {
+      "id": "R1",
+      "title": "Native_ESET_KiDS_GAMA_R1_Revalidation_Rerun_Package_v1_9_FULL_PACKAGE.zip",
+      "sha256": "3056f7c423859060810f6600b22707886fd6be16743a2da64679660d10dcc369",
+      "location": "Cosmology / stage c / Runs (code)",
+      "evidence": "RAW_ARCHIVE_AND_NOTEBOOK_INVENTORY; 11 code cells; recorded missing raw stack, known signal, sign and nonleakage; not current executed validation",
+      "members": [
+        "Native_ESET_KiDS_GAMA_R1_Revalidation_Rerun_Package_v1_9.ipynb",
+        "07_FINAL_DECISION_v1_9.json",
+        "08_V2_0_HANDOFF_CONTRACT_v1_9.json"
+      ]
+    },
+    {
+      "id": "SSOT-JUNE",
+      "title": "Native_ESET_vNext_SSOT_v1_13_Final_Merged_Replacement_Master_2026_06_12.docx",
+      "sha256": "3e83e87686c8127b7eafcb0a115bd9cfe88d385140cbba8adb023e5e6ad4d029",
+      "location": "Project attachment / authorized historical Drive",
+      "evidence": "SELECTED_TEXT_REVIEW; M3 narrow underpowered score; HOTFIX7 mask/measurement gate; historical source not v1.7.2 authority",
+      "members": []
+    },
+    {
+      "id": "JULY-FINISH",
+      "title": "Native_ESET_4_0_Finish_Plan_v2_5_Index_v3_16_DM_A_Shadow_Export_Update_2026_07_10.docx",
+      "sha256": "0bdecc190f8b73f4e73d474672e38dc9786effac7f9e03d61cdce9812a9d9b11",
+      "location": "Project attachment / authorized historical Drive",
+      "evidence": "SELECTED_TEXT_REVIEW; DM-A Packet45/46 diagnostic-only; subsequent MK104/107 required",
+      "members": []
+    },
+    {
+      "id": "QREG-V7",
+      "title": "QREG_Build_Architectural_Blueprint_v7.docx",
+      "sha256": "99024de8c56e46519241329c5f2f62ffab6e70a20304f8415ebfb1b660df3713",
+      "location": "Project attachment / authorized historical Drive",
+      "evidence": "SELECTED_TEXT_REVIEW; One-Field external host, V2 reduced density, V1 measurement instrument; not admitted physical provider",
+      "members": []
+    },
+    {
+      "id": "OPTIONAL",
+      "title": "Addenda A/E/F and ESET 4 DE; current post-MK112 and October finish plans",
+      "sha256": null,
+      "location": "Project attachments / authorized historical Drive",
+      "evidence": "SELECTED_TEXT_REVIEW; historical or optional contracts; consult current action before implementation",
+      "members": []
+    },
+    {
+      "id": "UPSTREAM",
+      "title": "Original external reference repositories",
+      "sha256": null,
+      "location": "config/upstream_adapters.json; existing pinned STEP/MK sources",
+      "evidence": "REPO_REGISTRY_READ; all listed planned until adapter actually implemented; source rights and pins required",
+      "members": []
+    }
+  ],
+  "packets": [
+    {
+      "id": "RELEASE-001",
+      "group": "GRAPH-NAV",
+      "status": "RELEASE_PENDING",
+      "depends_on": [],
+      "source_ids": [
+        "GRAPH-01639",
+        "HIST001"
+      ],
+      "repo_paths": [
+        "docs/RELEASE_PROTOCOL.md",
+        "docs/HIST001_PR_INTEGRATION_CLOSEOUT_2026_11_30.md"
+      ],
+      "action": "Verify final exact-main six-platform run 46459938124, then this orientation PR's own CI. Audit artifacts and make new immutable release/readback.",
+      "acceptance": "Exact SHA/tree, all required logs, independent artifact bytes/inventory, archive SHA and authorized Drive readback before pointer advance.",
+      "limit": "Current controlling software release G4b.1b is separate; do not update START_HERE prematurely."
+    },
+    {
+      "id": "NAV-001",
+      "group": "GRAPH-NAV",
+      "status": "INTEGRATION_PENDING",
+      "depends_on": [],
+      "source_ids": [
+        "GRAPH-01639",
+        "BUILD-V03",
+        "POST-MK112",
+        "STEP137",
+        "MK135"
+      ],
+      "repo_paths": [
+        "config/graph_snapshot.lock.json",
+        "src/native_eset/graph/snapshot.py",
+        "docs/BUILD_STATE.md"
+      ],
+      "action": "Maintain this orientation and requirement navigation; reconcile stale generated views and STEP73-137/MK/November evidence via separate reviewed noncanonical overlay.",
+      "acceptance": "All 118 raw typed requirements discoverable; 76 raw open vs generated 75 discrepancy explicit; validate resolver, no inferred promotion, preserve originals.",
+      "limit": "No raw private graph in public Git; overlay not new canonical release."
+    },
+    {
+      "id": "HIST-001",
+      "group": "HIST-001",
+      "status": "INTEGRATED",
+      "depends_on": [],
+      "source_ids": [
+        "HIST001"
+      ],
+      "repo_paths": [
+        "docs/HIST001_INTEGRATION_PLAN.md",
+        "src/native_eset/historical/hist001_backend.py",
+        "tools/replay_hist001.py"
+      ],
+      "action": "Preserve installed frozen fitted regression and all integrated mathematical candidates.",
+      "acceptance": "Original 46+3 lock, 6/6 fitted and 2/6 spherical controls, exact-source cold replay; source/claim boundaries unchanged.",
+      "limit": "Not independent lensing validation or current one-map physics."
+    },
+    {
+      "id": "HIST-001B",
+      "group": "HIST-001",
+      "status": "SOURCE_RECOVERY",
+      "depends_on": [
+        "HIST-001"
+      ],
+      "source_ids": [
+        "HIST001",
+        "HIST-JUNE-AUDIT"
+      ],
+      "repo_paths": [
+        "tools/hist001b_run.py",
+        "docs/HIST001B_RELEASE_DECISION.md"
+      ],
+      "action": "Recover original accelerated RangeFinder, original RNG/width schedule and 600 prechecks; retain existing independent diagnostic.",
+      "acceptance": "Original 4000 ordered rows and original 600 cases verified if recovered; otherwise explicit archive-only or failed disposition; #8 stays open.",
+      "limit": "Diagnostic 328/135/14/4 not archive 323/140/23/3. No retuning."
+    },
+    {
+      "id": "HIST-001D",
+      "group": "HIST-001",
+      "status": "REVIEW_PENDING",
+      "depends_on": [
+        "HIST-001"
+      ],
+      "source_ids": [
+        "HIST001"
+      ],
+      "repo_paths": [
+        "docs/HIST001_PR_INTEGRATION_CLOSEOUT_2026_11_30.md",
+        "registry/hist001d_holdout_preregistration_v1.json"
+      ],
+      "action": "Review and replay scoped conditional math; reconcile issues #14/#17/#19/#27/#35; preserve distinct H_new, sampled, PL, selected smooth and D2d models.",
+      "acceptance": "Independent theorem/source review and finite-domain error accounting; D1 published provenance/rights, D3 correlated likelihood, D4 genuinely disjoint frozen holdout, D6-7 protocols/receipts.",
+      "limit": "Full global producer and compiled all-R topology not established; 6/6 vs 3/6 retained. No need to redo already merged proofs without concrete defect."
+    },
+    {
+      "id": "HIST-001E",
+      "group": "HIST-001",
+      "status": "SCIENCE_BLOCKED",
+      "depends_on": [
+        "HIST-001"
+      ],
+      "source_ids": [
+        "HIST001",
+        "V172",
+        "MK107"
+      ],
+      "repo_paths": [
+        "docs/HIST001_INTEGRATION_PLAN.md",
+        "src/native_eset/historical/hist001c_crosswalk.py"
+      ],
+      "action": "Prove scoped action/field transport or classify distinct historical theory; D5 same-solution dynamics and Weyl; issue #12.",
+      "acceptance": "Explicit source equations/units/gauge/domain and independent constraint proof, or documented non-equivalence.",
+      "limit": "No parameter-only substitution, no Phi=Psi assignment as physical proof."
+    },
+    {
+      "id": "HIST-002-RTA",
+      "group": "HIST-002",
+      "status": "SOURCE_RECOVERY",
+      "depends_on": [
+        "RELEASE-001"
+      ],
+      "source_ids": [
+        "RTA",
+        "HIST-JUNE-AUDIT"
+      ],
+      "repo_paths": [
+        "src/native_eset/backends/legacy_june.py",
+        "src/native_eset/capabilities.py"
+      ],
+      "action": "Find 420-row original integrator and historical MEM driver. If absent, retain archive-only and separately named reconstruction.",
+      "acceptance": "Original initial conditions, code/source lock, full trajectory compare and residual checks, or explicit unrecovered status.",
+      "limit": "927/560-byte registers are not the complete integrators."
+    },
+    {
+      "id": "HIST-002-GD",
+      "group": "HIST-002",
+      "status": "READY_FOR_BOUNDED_IMPORT",
+      "depends_on": [
+        "RELEASE-001"
+      ],
+      "source_ids": [
+        "GD",
+        "HIST-JUNE-AUDIT"
+      ],
+      "repo_paths": [
+        "src/native_eset/backends/legacy_june.py",
+        "src/native_eset/capabilities.py"
+      ],
+      "action": "Import independent historical variable-F G-D BVP from exact notebook, source-lock and wrap separately.",
+      "acceptance": "601 rows, original BCs, 3 iterations/639 nodes scoped regression, all original residual/positivity gates and full stored row compare; preserve large gravity ratio and low denominator watch.",
+      "limit": "No v1.7.2 equivalence or physical provider."
+    },
+    {
+      "id": "HIST-003-GALAXY",
+      "group": "HIST-002",
+      "status": "SOURCE_RECOVERY",
+      "depends_on": [
+        "HIST-001"
+      ],
+      "source_ids": [
+        "GC1",
+        "SSOT-JUNE",
+        "HIST-JUNE-AUDIT"
+      ],
+      "repo_paths": [
+        "src/native_eset/backends/legacy_june.py",
+        "registry/model_lineage.json"
+      ],
+      "action": "Recover full SPARC/RAR and GC1 radial inputs/harness, older E2c and historical MEM/DE workflows as separate model IDs.",
+      "acceptance": "Exact per-model input/data roles, original response and failure metrics, archived-vs-reconstructed distinction and no refit.",
+      "limit": "Unsaturated GC1 negative, fitted E2c effective BAO scale not native ruler."
+    },
+    {
+      "id": "NATIVE-001-P1R",
+      "group": "NATIVE-001",
+      "status": "READY_FOR_BOUNDED_IMPORT",
+      "depends_on": [
+        "RELEASE-001"
+      ],
+      "source_ids": [
+        "V172",
+        "VC1",
+        "GRAPH-01639"
+      ],
+      "repo_paths": [
+        "src/native_eset/backends/v172.py",
+        "src/native_eset/capabilities.py",
+        "registry/equation_bindings.json"
+      ],
+      "action": "Recover original frozen parent source, implement narrow P1R adapter with current one-map fixed MP, scalar and full pressure-only MEM; retain CDM.",
+      "acceptance": "Original normalization, independent solver, 2201x48 archive comparison, energy/Bianchi/entropy and GR/off gates with exact identity; separate authority check.",
+      "limit": "Targeted parent H/four-state replay is not complete original acceptance; no new P3 or CDM replacement."
+    },
+    {
+      "id": "NATIVE-001-SUCCESSOR",
+      "group": "NATIVE-001",
+      "status": "INTEGRATION_PENDING",
+      "depends_on": [
+        "NATIVE-001-P1R"
+      ],
+      "source_ids": [
+        "STEP11",
+        "VC1",
+        "STEP15-16"
+      ],
+      "repo_paths": [
+        "src/native_eset/backends/v172.py",
+        "registry/model_lineage.json"
+      ],
+      "action": "Recover rerooted lower-baryon successor implementation and normalization under its own identity, not parent copy.",
+      "acceptance": "rho_b0 0.13264757549; m_chi^2 about 0.2785311194501363; H(0)=1 original root rule, source-consistent all gates.",
+      "limit": "D/H selected baryon normalization; zero heldout validation weight."
+    },
+    {
+      "id": "CTRL-001",
+      "group": "CTRL-001",
+      "status": "IMPLEMENTATION_PENDING",
+      "depends_on": [
+        "RELEASE-001"
+      ],
+      "source_ids": [
+        "UPSTREAM",
+        "STEP133"
+      ],
+      "repo_paths": [
+        "src/native_eset/backends/class_reference.py",
+        "config/upstream_adapters.json"
+      ],
+      "action": "Pin permission-cleared unmodified CLASS and run independent reference, with actual output arrays/units.",
+      "acceptance": "Source/version/license, compile/cold reference execution and numerical comparisons; preserve independent GR role.",
+      "limit": "Never equate external control with ESET physical predictions."
+    },
+    {
+      "id": "MICRO-001-BG8",
+      "group": "MICRO-001",
+      "status": "SOURCE_RECOVERY",
+      "depends_on": [
+        "NATIVE-001-SUCCESSOR"
+      ],
+      "source_ids": [
+        "R30",
+        "STEP15-16",
+        "STEP133",
+        "STEP137"
+      ],
+      "repo_paths": [
+        "config/upstream_adapters.json",
+        "registry/model_lineage.json"
+      ],
+      "action": "Recover original R30 successor PRIMAT producer and response ledger; integrate scoped BG8 under exact same identity.",
+      "acceptance": "67 declared nuisance coordinates; existing scoped composition replay; uncertainty/cross-correlation limits, no new fitted validation.",
+      "limit": "R30 source not found in bounded search; later PRIMAT fast/reference runs not R30. No generic custom-background NEVO claim."
+    },
+    {
+      "id": "MICRO-001-P2",
+      "group": "MICRO-001",
+      "status": "INTEGRATION_PENDING",
+      "depends_on": [
+        "NATIVE-001-SUCCESSOR",
+        "MICRO-001-BG8"
+      ],
+      "source_ids": [
+        "STEP15-16",
+        "MK112"
+      ],
+      "repo_paths": [
+        "config/upstream_adapters.json",
+        "src/native_eset/backends/v172.py"
+      ],
+      "action": "Compile exact HYREC-2 external-H driver and source-replay scoped successor P2.",
+      "acceptance": "Existing 11/11 scoped gates, 4097-row history, same H/BG8 identity, opacity/visibility/thermal outputs and independent checks.",
+      "limit": "P2 input only; no physical perturbations; do not extrapolate below N=-ln(8001)."
+    },
+    {
+      "id": "MICRO-002-MK136",
+      "group": "MICRO-001",
+      "status": "RESEARCH_PENDING",
+      "depends_on": [],
+      "source_ids": [
+        "MK135",
+        "MK136",
+        "STEP137"
+      ],
+      "repo_paths": [
+        "config/upstream_adapters.json"
+      ],
+      "action": "Continue bounded microkinetic research from MK136: full Pauli-blocked rate, independent inverse, Compton forward/reverse, sourcewise errors and original CSpack/Geant4 benchmarks where licensed.",
+      "acceptance": "<=1% sourcewise combined error only for explicitly owned physical rate; original MK119 sign/half negative preserved; original source execution or explicit blocker.",
+      "limit": "MK135 0.433% width is unblocked proxy only; no R01-R10 admission. MK136 kinematics not full collision operator."
+    },
+    {
+      "id": "MICRO-002-OWNER",
+      "group": "MICRO-001",
+      "status": "OWNER_REQUIRED",
+      "depends_on": [],
+      "source_ids": [
+        "STEP137",
+        "POST-MK112",
+        "MK135",
+        "MK136"
+      ],
+      "repo_paths": [
+        "docs/BUILD_STATE.md"
+      ],
+      "action": "Obtain explicit STEP137 choice A retain narrow scope or B commission a new finite microkinetic candidate; select physical source and exact constitutive assumptions separately.",
+      "acceptance": "Recorded owner authority, chosen source/version/domain and explicit nonpromotion; no automatic continuation if A.",
+      "limit": "Neither route selected in inspected docket; scoped mathematics may continue separately."
+    },
+    {
+      "id": "MICRO-002-SUCCESSOR",
+      "group": "MICRO-001",
+      "status": "SCIENCE_BLOCKED",
+      "depends_on": [
+        "MICRO-002-OWNER",
+        "MICRO-002-MK136",
+        "NATIVE-001-SUCCESSOR"
+      ],
+      "source_ids": [
+        "STEP137",
+        "STEP133",
+        "MK112",
+        "MK135",
+        "V172"
+      ],
+      "repo_paths": [
+        "src/native_eset/backends/v172.py",
+        "config/upstream_adapters.json"
+      ],
+      "action": "If owner chooses B, derive and implement same-source EM/e±/neutrino/weak/H/He Q_A^mu, charge/lepton/entropy and full Einstein/material/chi/MEM coupling across pre-P2 and thermal gap; reroot new candidate and BG8/P2.",
+      "acceptance": "Source-owned transfers, conservation, independent physical closure, native PRIMAT spectral input and weak replay, matched recombination and no graft.",
+      "limit": "A frozen rho_nu*a^4 history cannot receive heating; 9.012678 e-fold gap; A remains valid narrow model path."
+    },
+    {
+      "id": "FTH5",
+      "group": "FTH5",
+      "status": "SCIENCE_BLOCKED",
+      "depends_on": [],
+      "source_ids": [
+        "V172",
+        "STEP21",
+        "STEP36",
+        "STEP125",
+        "FINISH-OCT14",
+        "POST-MK112"
+      ],
+      "repo_paths": [
+        "config/graph_snapshot.lock.json",
+        "src/native_eset/graph/statement_contract.py"
+      ],
+      "action": "Select physical NLO/Wilson/Dirac, inclusive IR/RIS/near-degenerate mixed-group policy, material phonon/scalar/gravity/MEM response and overlapping EFT scales.",
+      "acceptance": "Scoped theorem with independently justified coefficients and domain; FTH4 recheck if principal equations change; named blockers if unavailable.",
+      "limit": "FTH4 CLOSED_SCOPED on original amended domain. OD1/OD3 route selection not completion; STEP36 physical choice unselected; no invented k_max."
+    },
+    {
+      "id": "PERT-001-COEFF",
+      "group": "PERT-001",
+      "status": "SCIENCE_BLOCKED",
+      "depends_on": [
+        "MICRO-002-SUCCESSOR"
+      ],
+      "source_ids": [
+        "STEP17",
+        "STEP21",
+        "STEP27",
+        "STEP137",
+        "MK110",
+        "MK112"
+      ],
+      "repo_paths": [
+        "src/native_eset/backends/v172.py",
+        "src/native_eset/graph/statement_contract.py"
+      ],
+      "action": "Rebuild actual source coefficient DAE and boundary quotient, all raw constraints and retained families; select STEP27 or retain physical free directions explicitly.",
+      "acceptance": "M_preP2 and B_start, direct residual substitution and independent kernel/rank tests; valid physical initializer sized to rederived degrees.",
+      "limit": "STEP21 authorized relative rest only. 156/159 and conditional 159/159 not source-derived full physical closure; 406x86 conditional target."
+    },
+    {
+      "id": "PERT-001-RUNTIME",
+      "group": "PERT-001",
+      "status": "SCIENCE_BLOCKED",
+      "depends_on": [
+        "PERT-001-COEFF",
+        "FTH5",
+        "CTRL-001"
+      ],
+      "source_ids": [
+        "STEP17",
+        "MK110",
+        "MK112",
+        "STEP137"
+      ],
+      "repo_paths": [
+        "src/native_eset/backends/v172.py"
+      ],
+      "action": "Integrate full physical scalar hierarchy, thermal/ionization, polarization, neutrino/CDM/material/chi/full MEM, constraints and handoffs.",
+      "acceptance": "Independent integration and k/time/multipole convergence; Einstein 00/0i/trace/TF/Bianchi, GR/off and source/units/domain gates.",
+      "limit": "MK110 synthetic opacity, ell=3 and no photon shear/polarization; no provider from partial tests."
+    },
+    {
+      "id": "PERT-001-PSD",
+      "group": "PERT-001",
+      "status": "SCIENCE_BLOCKED",
+      "depends_on": [
+        "PERT-001-COEFF"
+      ],
+      "source_ids": [
+        "STEP27",
+        "FINISH-OCT14",
+        "POST-MK112"
+      ],
+      "repo_paths": [
+        "registry/model_lineage.json"
+      ],
+      "action": "Define or explicitly assume and freeze physical initial ensemble P_AB(k), including cross spectra and amplitudes.",
+      "acceptance": "PSD over admitted k, correct physical mode basis and independent provenance, no unowned physical mode discarded.",
+      "limit": "Transfer basis is not a stochastic ensemble; no CMB score without covariance."
+    },
+    {
+      "id": "OBS-001-BACKGROUND",
+      "group": "OBS-001",
+      "status": "INTEGRATION_PENDING",
+      "depends_on": [
+        "NATIVE-001-SUCCESSOR",
+        "CTRL-001"
+      ],
+      "source_ids": [
+        "VC1",
+        "STEP11",
+        "FINISH-OCT14"
+      ],
+      "repo_paths": [
+        "src/native_eset/runner.py",
+        "src/native_eset/capabilities.py"
+      ],
+      "action": "Expose narrow admitted background products and separately authorized geometry/AP diagnostic; implement common model-specific runner/receipt dispatch without weakening RUN-000.",
+      "acceptance": "Exact model identity and observable-specific authority, H/distances units, convergence and external controls; unsupported outputs blocked.",
+      "limit": "No native r_d or physical BAO score from geometry ratio; already viewed DESI development data."
+    },
+    {
+      "id": "OBS-001-P4",
+      "group": "OBS-001",
+      "status": "SCIENCE_BLOCKED",
+      "depends_on": [
+        "PERT-001-RUNTIME",
+        "PERT-001-PSD",
+        "MICRO-002-SUCCESSOR"
+      ],
+      "source_ids": [
+        "FINISH-OCT14",
+        "POST-MK112",
+        "STEP137"
+      ],
+      "repo_paths": [
+        "src/native_eset/capabilities.py",
+        "src/native_eset/runner.py"
+      ],
+      "action": "Implement source-native drag ruler, transfer/growth/P(k), CMB TT/TE/EE, Weyl/ISW and lensing with individual output contracts.",
+      "acceptance": "Product-specific source/normalization, independent GR controls, numerical convergence, physical validity, separate provider output admission.",
+      "limit": "Do not label fitted s_BAO as r_d. No output-class permission inherited from unrelated successful runs."
+    },
+    {
+      "id": "OBS-001-MEAS",
+      "group": "OBS-001",
+      "status": "IMPLEMENTATION_PENDING",
+      "depends_on": [],
+      "source_ids": [
+        "R1",
+        "SSOT-JUNE",
+        "JULY-FINISH",
+        "UPSTREAM"
+      ],
+      "repo_paths": [
+        "registry/hist001d_holdout_preregistration_v1.json",
+        "config/upstream_adapters.json"
+      ],
+      "action": "Repair raw KiDS/GAMA measurement chain; source-lock SWELLS/SPARC and cosmology dataset releases, real masks, weights/randoms, signs and covariance.",
+      "acceptance": "R1 current known-signal, R2 uncertainty, R3 raw stack, null, nonleakage and sign checks; explicit data roles/rights.",
+      "limit": "M3 narrow underpowered score not whole-model validation; HOTFIX7 footprint metadata not production raw measurement."
+    },
+    {
+      "id": "OBS-001-VALIDATION",
+      "group": "OBS-001",
+      "status": "VALIDATION_BLOCKED",
+      "depends_on": [
+        "OBS-001-P4",
+        "OBS-001-MEAS",
+        "CTRL-001"
+      ],
+      "source_ids": [
+        "FINISH-OCT14",
+        "POST-MK112",
+        "UPSTREAM"
+      ],
+      "repo_paths": [
+        "src/native_eset/evidence/data_roles.py",
+        "src/native_eset/gates.py",
+        "registry/hist001d_holdout_preregistration_v1.json"
+      ],
+      "action": "Build unified comparison/test harness, exact likelihood covariance and nuisances, matched LambdaCDM, preregistered frozen candidate and disjoint tests.",
+      "acceptance": "Independent source/role locks, data and theory uncertainties, preregistered kill/acceptance rules; reproducible survived/failed/inconclusive/blocked receipts.",
+      "limit": "Preserve killed T2-T5 BAO identity and calibration D/H weight zero. No production scoring without separate authorization."
+    },
+    {
+      "id": "DM-A",
+      "group": "DM-A",
+      "status": "SCIENCE_BLOCKED",
+      "depends_on": [],
+      "source_ids": [
+        "GC1",
+        "JULY-FINISH",
+        "MK107",
+        "MK112",
+        "V172"
+      ],
+      "repo_paths": [
+        "src/native_eset/historical/hist001c_crosswalk.py",
+        "registry/model_lineage.json"
+      ],
+      "action": "Resolve native F_charge, Q0_activation, W0/ell_W, covariant X and Hilbert stress; same-solution Weyl and dynamics, FRW/local off, galaxy/cluster/merger tests after provider gate.",
+      "acceptance": "Action-derived law or explicit fail-closed no-go; MK104/107 partial operator and independent 00 obligations; then frozen joint test.",
+      "limit": "Historical epsilon and rho_shadow_diag not physical halo. Retain conventional CDM in baseline."
+    },
+    {
+      "id": "DE-MEM",
+      "group": "DE-MEM",
+      "status": "SCIENCE_BLOCKED",
+      "depends_on": [],
+      "source_ids": [
+        "OPTIONAL",
+        "VC1",
+        "STEP125",
+        "FINISH-OCT14"
+      ],
+      "repo_paths": [
+        "src/native_eset/backends/v172.py"
+      ],
+      "action": "Derive genuine causal entropy-complete memory acceleration with early safety, tensor/null controls and no dominant constant offset; preserve historical candidates.",
+      "acceptance": "Covariant conservation and stability, source-native pressure, no-refit late-time comparisons and physically justified ruler.",
+      "limit": "F6 constant U_off dominated 70.32%; older public-paper corrigendum unapproved and not automatically applicable to current action."
+    },
+    {
+      "id": "BARYOGENESIS",
+      "group": "BARYOGENESIS",
+      "status": "SCIENCE_BLOCKED",
+      "depends_on": [],
+      "source_ids": [
+        "OPTIONAL",
+        "FINISH-OCT14",
+        "GRAPH-01639"
+      ],
+      "repo_paths": [
+        "config/graph_snapshot.lock.json"
+      ],
+      "action": "Complete A3 owner/domain and reheating, BG5 susceptibility/rates and visible transfer, BG6 predictive full tuple under one identity.",
+      "acceptance": "Independent source-owned evolution, two-solver controls and physical handoff; preserve killed BG4A/B.",
+      "limit": "Calibrated charge bookkeeping not a prediction; optional for CDM-retaining core."
+    },
+    {
+      "id": "STRONG-FIELD",
+      "group": "STRONG-FIELD",
+      "status": "SCIENCE_BLOCKED",
+      "depends_on": [],
+      "source_ids": [
+        "OPTIONAL",
+        "V172",
+        "FINISH-OCT14"
+      ],
+      "repo_paths": [
+        "config/graph_snapshot.lock.json"
+      ],
+      "action": "Select current active realization and parameter domain, derive nonlinear principal/constraints, collapse and spin/exterior leakage.",
+      "acceptance": "Well-posed active domain, source-constrained collapse/exterior and observation-specific gate.",
+      "limit": "Historical Addendum E curvature shortcut not current spinning trigger proof; no singularity-resolution claim."
+    },
+    {
+      "id": "QREG",
+      "group": "QREG",
+      "status": "SCIENCE_BLOCKED",
+      "depends_on": [],
+      "source_ids": [
+        "QREG-V7",
+        "OPTIONAL",
+        "FINISH-OCT14",
+        "GRAPH-01639"
+      ],
+      "repo_paths": [
+        "config/graph_snapshot.lock.json"
+      ],
+      "action": "Build V2 reduced-density and V1 measurement interface, CPTP/instrument and commutation, clock/smearing/calibration and source conservation; connect authorized Lane A/B providers.",
+      "acceptance": "Runtime conformance artifacts, independent physical provider and validation gates; One-Field is external host.",
+      "limit": "No quantum-gravity validation from architectural or CPTP pass."
+    },
+    {
+      "id": "LRE",
+      "group": "LRE",
+      "status": "SCIENCE_BLOCKED",
+      "depends_on": [],
+      "source_ids": [
+        "OPTIONAL",
+        "V172",
+        "FINISH-OCT14",
+        "GRAPH-01639"
+      ],
+      "repo_paths": [
+        "config/graph_snapshot.lock.json"
+      ],
+      "action": "Bind current MEM and admitted forward providers, finite source/mode basis and causal retarded inversion, conditioning/posterior and data roles.",
+      "acceptance": "Retarded forward solver, identifiability/uncertainty and separate low-k/strong-field provider gates.",
+      "limit": "Retrodiction is not retrocausality or advanced influence."
+    },
+    {
+      "id": "PUB-001",
+      "group": "GRAPH-NAV",
+      "status": "REVIEW_PENDING",
+      "depends_on": [
+        "HIST-001"
+      ],
+      "source_ids": [
+        "HIST001",
+        "GRAPH-01639"
+      ],
+      "repo_paths": [
+        "docs/HIST001_PR_INTEGRATION_CLOSEOUT_2026_11_30.md",
+        "docs/RELEASE_PROTOCOL.md"
+      ],
+      "action": "Prepare separate historical mathematical manuscripts and reviewable reproducible proof kits; independently review sources, math, code, license and data rights.",
+      "acceptance": "Claim/model-specific theorem statements and evidence, independent reviewer and authorized release; record gaps explicitly.",
+      "limit": "No public protected archive publication or claim of empirical/theory closure."
+    }
+  ]
+}
