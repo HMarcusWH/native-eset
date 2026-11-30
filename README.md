@@ -1,4 +1,8 @@
-# Native ESET — B2 final predeployment bootstrap
+# Native ESET — research repository
+
+**30 November 2026 source-integration snapshot:** all 28 original closeout PRs have merged, including #7 as diagnostic-only software. Main at this checkpoint is `17f1182c41600bac6dc0aa94ae828d02751c3e3e`; exact tested candidate had 1310 passing tests per platform and 544 manifest entries. Final [postmerge CI](https://github.com/HMarcusWH/native-eset/actions/runs/46425029129) and release/Drive readback remain separate gates. See [the complete integration record](docs/HIST001_PR_INTEGRATION_CLOSEOUT_2026_11_30.md). This is not a new controlling release or a validation of ESET. The original October B2 descriptions below are retained historical context.
+
+## Retained B2 final predeployment bootstrap (28 October 2026)
 
 **Infrastructure version 0.1.0 — 28 October 2026.** This is the frozen bootstrap for a research repository, not a completed or validated ESET cosmology. Historical J2141/G-D, current v1.7.2 physics and external scientific solver adapters still require their separate source-preserving imports.
 
@@ -111,7 +115,7 @@ provider, or claiming independent historical validation. Execute:
 An optional `--graph-dir` replays the approved sealed graph's original resolver
 read-only if those private files are independently available. See
 `docs/HIST001C_READONLY_EQUATION_CROSSWALK.md`. HIST-001B RangeFinder source-
-exact reproduction remains blocked in draft PR #7.
+exact reproduction remains blocked under [issue #8](https://github.com/HMarcusWH/native-eset/issues/8); [PR #7](https://github.com/HMarcusWH/native-eset/pull/7) merged only the diagnostic software.
 
 
 ## HIST-001D — frozen-model numerical sensitivity (nonpromoting)
