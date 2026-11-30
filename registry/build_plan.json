@@ -11,7 +11,7 @@
     "prior_final_ci": 46459938124,
     "controlling_software_release": "G4b.1b",
     "theory": "public-native v1.7.2",
-    "canonical_graph_release": "v0.16.39",
+    "canonical_graph_release": "0.16.39",
     "canonical_graph_sha256": "163de068decc50d5339daa0a3fa4d38441f2441bf414a3131267ea02b312bc31",
     "conventional_cdm_retained": true
   },
