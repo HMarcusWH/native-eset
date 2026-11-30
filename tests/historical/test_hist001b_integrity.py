@@ -17,7 +17,6 @@ from native_eset.historical.hist001b_compare import (
 )
 from native_eset.historical.hist001b_prechecks import (
     OriginalPrechecksUnavailable, require_original_600_prechecks,
-    independently_check_new_600_grid_cases,
 )
 from native_eset.historical.hist001b_receipt import (
     Hist001BReceiptError, verify_hist001b_receipt,
@@ -97,7 +96,14 @@ def test_source_authority_is_separate_and_prechecks_never_forged(tmp_path: Path)
 
 
 def test_new_independent_600_transition_grid_cases_do_not_promote_archive() -> None:
-    result = independently_check_new_600_grid_cases(SOURCE)
+    # The standalone historical solver owns its interpreter import state.
+    p = subprocess.run(
+        [sys.executable, "-I", str(ROOT / "tools/hist001b_new600.py"),
+         "--source-root", str(SOURCE)],
+        cwd=ROOT, capture_output=True, text=True, timeout=180,
+    )
+    assert p.returncode == 0, p.stderr + "\n" + p.stdout[-2000:]
+    result = json.loads(p.stdout)
     assert result["status"] == (
         "NEW_SYNTHETIC_600_GRID_CELLS_MATCHED_NOT_ORIGINAL_PRECHECKS"
     )
