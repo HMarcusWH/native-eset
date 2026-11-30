@@ -1,5 +1,7 @@
 # Native ESET — research repository
 
+**New session? Start with [docs/START_HERE.md](docs/START_HERE.md), the [master build plan](docs/BUILD_PLAN.md), and the [source recovery crosswalk](docs/SOURCE_CROSSWALK.md).** These are living engineering navigation, not scientific authority. Run `python tools/project_plan.py` to inspect the machine-readable packet map.
+
 **30 November 2026 source-integration snapshot:** all 28 original closeout PRs have merged, including #7 as diagnostic-only software. Main at this checkpoint is `17f1182c41600bac6dc0aa94ae828d02751c3e3e`; exact tested candidate had 1310 passing tests per platform and 544 manifest entries. Final [postmerge CI](https://github.com/HMarcusWH/native-eset/actions/runs/46425029129) and release/Drive readback remain separate gates. See [the complete integration record](docs/HIST001_PR_INTEGRATION_CLOSEOUT_2026_11_30.md). This is not a new controlling release or a validation of ESET. The original October B2 descriptions below are retained historical context.
 
 ## Retained B2 final predeployment bootstrap (28 October 2026)

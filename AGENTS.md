@@ -6,7 +6,7 @@ These instructions apply to every human/AI contributor (including Codex/Claude) 
 
 ## Mandatory orientation
 
-1. Read `README.md`, `docs/BUILD_STATE.md`, `config/graph_snapshot.lock.json`, `registry/model_lineage.json` and the scoped task receipt.
+1. First read `docs/START_HERE.md`, `docs/BUILD_PLAN.md`, `docs/SOURCE_CROSSWALK.md` and `registry/build_plan.json`; run `python tools/project_plan.py` and inspect the exact selected packet. Then read `README.md`, `docs/BUILD_STATE.md`, `config/graph_snapshot.lock.json`, `registry/model_lineage.json` and the scoped task receipt. Treat the build map as navigation only. Verify live CI/commit/release and actual source bytes; preserve previously built components. Update the packet map and source/acceptance references at each bounded handoff; never turn a planning status into provider authority.
 2. Recover exact current Git commit, input hashes, last known-good archive, and relevant scientific source IDs before editing.
 3. Keep legacy ESET 3/4, historical variable-F Addendum G and fixed-M_P one-map v1.7.2 in separate theory/model identities. An equation substitution is NOT a parameter change.
 4. Work in a PR-sized bounded increment with acceptance tests and explicit non-change zones. Keep archival code and source data byte-identical and read-only; never refit historical comparisons during recovery.

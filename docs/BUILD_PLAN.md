@@ -1,0 +1,440 @@
+# Native ESET — master build packet map v1.0
+
+Date: 30 November 2026. **NONCANONICAL PLANNING ONLY.** Reconciles the October v0.3 build contract and post-STEP89/post-MK112 plans against the merged source and bounded archive audit. The original IDs remain stable. This is an execution-oriented orientation baseline, not a fully reexecuted scientific corpus or final release. `registry/build_plan.json` is the machine-readable mirror and `tools/project_plan.py` checks internal navigation consistency. Update both this document and registry on substantive changes, preserving earlier evidence.
+
+## Goal and sequencing
+
+Build a model-aware reproducibility engine able to execute historical and current ESET identities, compare scoped predictions with independently frozen data and GR/ΛCDM controls, and return SURVIVED_SCOPED, FAILED/KILLED_INSTANCE, INCONCLUSIVE or BLOCKED. Separate (1) frozen historical imports, (2) restricted existing current background/BG8/P2, (3) NEW source-consistent coupled physical candidate and P3/P4, (4) independent validation and optional mechanisms. Do not make the first three depend on a speculative DM-A/CDM replacement, QREG, strong-field or LRE claim.
+
+Planning dependencies below mean acceptance-order dependencies, not canonical scientific entailment. Independent preparatory work may continue while an upstream gate is open. Owner choices are not automatically selected. An INTEGRATED status means scoped software only; READY_FOR_BOUNDED_IMPORT means existing code identified and targeted replay evidence, not full validation or admission. Source recovery may end with documented absence or a separately identified reconstruction, never a false exact-original replay. The private audit has the exact 118 raw requirements and 463 incident relations; the public registry has typed prefix mapping and counts only.
+
+## Packet inventory
+
+| Packet | Workstream | Planning status | Prerequisite packets |
+| --- | --- | --- | --- |
+| RELEASE-001 | GRAPH-NAV | RELEASE_PENDING | Independent |
+| NAV-001 | GRAPH-NAV | INTEGRATION_PENDING | Independent |
+| HIST-001 | HIST-001 | INTEGRATED | Independent |
+| HIST-001B | HIST-001 | SOURCE_RECOVERY | HIST-001 |
+| HIST-001D | HIST-001 | REVIEW_PENDING | HIST-001 |
+| HIST-001E | HIST-001 | SCIENCE_BLOCKED | HIST-001 |
+| HIST-002-RTA | HIST-002 | SOURCE_RECOVERY | RELEASE-001 |
+| HIST-002-GD | HIST-002 | READY_FOR_BOUNDED_IMPORT | RELEASE-001 |
+| HIST-003-GALAXY | HIST-002 | SOURCE_RECOVERY | HIST-001 |
+| NATIVE-001-P1R | NATIVE-001 | READY_FOR_BOUNDED_IMPORT | RELEASE-001 |
+| NATIVE-001-SUCCESSOR | NATIVE-001 | INTEGRATION_PENDING | NATIVE-001-P1R |
+| CTRL-001 | CTRL-001 | IMPLEMENTATION_PENDING | RELEASE-001 |
+| MICRO-001-BG8 | MICRO-001 | SOURCE_RECOVERY | NATIVE-001-SUCCESSOR |
+| MICRO-001-P2 | MICRO-001 | INTEGRATION_PENDING | NATIVE-001-SUCCESSOR, MICRO-001-BG8 |
+| MICRO-002-MK136 | MICRO-001 | RESEARCH_PENDING | Independent |
+| MICRO-002-OWNER | MICRO-001 | OWNER_REQUIRED | Independent |
+| MICRO-002-SUCCESSOR | MICRO-001 | SCIENCE_BLOCKED | MICRO-002-OWNER, MICRO-002-MK136, NATIVE-001-SUCCESSOR |
+| FTH5 | FTH5 | SCIENCE_BLOCKED | Independent |
+| PERT-001-COEFF | PERT-001 | SCIENCE_BLOCKED | MICRO-002-SUCCESSOR |
+| PERT-001-RUNTIME | PERT-001 | SCIENCE_BLOCKED | PERT-001-COEFF, FTH5, CTRL-001 |
+| PERT-001-PSD | PERT-001 | SCIENCE_BLOCKED | PERT-001-COEFF |
+| OBS-001-BACKGROUND | OBS-001 | INTEGRATION_PENDING | NATIVE-001-SUCCESSOR, CTRL-001 |
+| OBS-001-P4 | OBS-001 | SCIENCE_BLOCKED | PERT-001-RUNTIME, PERT-001-PSD, MICRO-002-SUCCESSOR |
+| OBS-001-MEAS | OBS-001 | IMPLEMENTATION_PENDING | Independent |
+| OBS-001-VALIDATION | OBS-001 | VALIDATION_BLOCKED | OBS-001-P4, OBS-001-MEAS, CTRL-001 |
+| DM-A | DM-A | SCIENCE_BLOCKED | Independent |
+| DE-MEM | DE-MEM | SCIENCE_BLOCKED | Independent |
+| BARYOGENESIS | BARYOGENESIS | SCIENCE_BLOCKED | Independent |
+| STRONG-FIELD | STRONG-FIELD | SCIENCE_BLOCKED | Independent |
+| QREG | QREG | SCIENCE_BLOCKED | Independent |
+| LRE | LRE | SCIENCE_BLOCKED | Independent |
+| PUB-001 | GRAPH-NAV | REVIEW_PENDING | HIST-001 |
+
+## Per-packet execution contracts
+
+### RELEASE-001
+
+**Work:** Verify final exact-main six-platform run 46459938124, then this orientation PR's own CI. Audit artifacts and make new immutable release/readback.
+
+**Existing source IDs:** GRAPH-01639, HIST001. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `docs/RELEASE_PROTOCOL.md`, `docs/HIST001_PR_INTEGRATION_CLOSEOUT_2026_11_30.md`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** Exact SHA/tree, all required logs, independent artifact bytes/inventory, archive SHA and authorized Drive readback before pointer advance.
+
+**Stop / nonclaim:** Current controlling software release G4b.1b is separate; do not update START_HERE prematurely.
+
+### NAV-001
+
+**Work:** Maintain this orientation and requirement navigation; reconcile stale generated views and STEP73-137/MK/November evidence via separate reviewed noncanonical overlay.
+
+**Existing source IDs:** GRAPH-01639, BUILD-V03, POST-MK112, STEP137, MK135. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `config/graph_snapshot.lock.json`, `src/native_eset/graph/snapshot.py`, `docs/BUILD_STATE.md`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** All 118 raw typed requirements discoverable; 76 raw open vs generated 75 discrepancy explicit; validate resolver, no inferred promotion, preserve originals.
+
+**Stop / nonclaim:** No raw private graph in public Git; overlay not new canonical release.
+
+### HIST-001
+
+**Work:** Preserve installed frozen fitted regression and all integrated mathematical candidates.
+
+**Existing source IDs:** HIST001. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `docs/HIST001_INTEGRATION_PLAN.md`, `src/native_eset/historical/hist001_backend.py`, `tools/replay_hist001.py`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** Original 46+3 lock, 6/6 fitted and 2/6 spherical controls, exact-source cold replay; source/claim boundaries unchanged.
+
+**Stop / nonclaim:** Not independent lensing validation or current one-map physics.
+
+### HIST-001B
+
+**Work:** Recover original accelerated RangeFinder, original RNG/width schedule and 600 prechecks; retain existing independent diagnostic.
+
+**Existing source IDs:** HIST001, HIST-JUNE-AUDIT. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `tools/hist001b_run.py`, `docs/HIST001B_RELEASE_DECISION.md`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** Original 4000 ordered rows and original 600 cases verified if recovered; otherwise explicit archive-only or failed disposition; #8 stays open.
+
+**Stop / nonclaim:** Diagnostic 328/135/14/4 not archive 323/140/23/3. No retuning.
+
+### HIST-001D
+
+**Work:** Review and replay scoped conditional math; reconcile issues #14/#17/#19/#27/#35; preserve distinct H_new, sampled, PL, selected smooth and D2d models.
+
+**Existing source IDs:** HIST001. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `docs/HIST001_PR_INTEGRATION_CLOSEOUT_2026_11_30.md`, `registry/hist001d_holdout_preregistration_v1.json`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** Independent theorem/source review and finite-domain error accounting; D1 published provenance/rights, D3 correlated likelihood, D4 genuinely disjoint frozen holdout, D6-7 protocols/receipts.
+
+**Stop / nonclaim:** Full global producer and compiled all-R topology not established; 6/6 vs 3/6 retained. No need to redo already merged proofs without concrete defect.
+
+### HIST-001E
+
+**Work:** Prove scoped action/field transport or classify distinct historical theory; D5 same-solution dynamics and Weyl; issue #12.
+
+**Existing source IDs:** HIST001, V172, MK107. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `docs/HIST001_INTEGRATION_PLAN.md`, `src/native_eset/historical/hist001c_crosswalk.py`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** Explicit source equations/units/gauge/domain and independent constraint proof, or documented non-equivalence.
+
+**Stop / nonclaim:** No parameter-only substitution, no Phi=Psi assignment as physical proof.
+
+### HIST-002-RTA
+
+**Work:** Find 420-row original integrator and historical MEM driver. If absent, retain archive-only and separately named reconstruction.
+
+**Existing source IDs:** RTA, HIST-JUNE-AUDIT. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `src/native_eset/backends/legacy_june.py`, `src/native_eset/capabilities.py`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** Original initial conditions, code/source lock, full trajectory compare and residual checks, or explicit unrecovered status.
+
+**Stop / nonclaim:** 927/560-byte registers are not the complete integrators.
+
+### HIST-002-GD
+
+**Work:** Import independent historical variable-F G-D BVP from exact notebook, source-lock and wrap separately.
+
+**Existing source IDs:** GD, HIST-JUNE-AUDIT. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `src/native_eset/backends/legacy_june.py`, `src/native_eset/capabilities.py`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** 601 rows, original BCs, 3 iterations/639 nodes scoped regression, all original residual/positivity gates and full stored row compare; preserve large gravity ratio and low denominator watch.
+
+**Stop / nonclaim:** No v1.7.2 equivalence or physical provider.
+
+### HIST-003-GALAXY
+
+**Work:** Recover full SPARC/RAR and GC1 radial inputs/harness, older E2c and historical MEM/DE workflows as separate model IDs.
+
+**Existing source IDs:** GC1, SSOT-JUNE, HIST-JUNE-AUDIT. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `src/native_eset/backends/legacy_june.py`, `registry/model_lineage.json`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** Exact per-model input/data roles, original response and failure metrics, archived-vs-reconstructed distinction and no refit.
+
+**Stop / nonclaim:** Unsaturated GC1 negative, fitted E2c effective BAO scale not native ruler.
+
+### NATIVE-001-P1R
+
+**Work:** Recover original frozen parent source, implement narrow P1R adapter with current one-map fixed MP, scalar and full pressure-only MEM; retain CDM.
+
+**Existing source IDs:** V172, VC1, GRAPH-01639. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `src/native_eset/backends/v172.py`, `src/native_eset/capabilities.py`, `registry/equation_bindings.json`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** Original normalization, independent solver, 2201x48 archive comparison, energy/Bianchi/entropy and GR/off gates with exact identity; separate authority check.
+
+**Stop / nonclaim:** Targeted parent H/four-state replay is not complete original acceptance; no new P3 or CDM replacement.
+
+### NATIVE-001-SUCCESSOR
+
+**Work:** Recover rerooted lower-baryon successor implementation and normalization under its own identity, not parent copy.
+
+**Existing source IDs:** STEP11, VC1, STEP15-16. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `src/native_eset/backends/v172.py`, `registry/model_lineage.json`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** rho_b0 0.13264757549; m_chi^2 about 0.2785311194501363; H(0)=1 original root rule, source-consistent all gates.
+
+**Stop / nonclaim:** D/H selected baryon normalization; zero heldout validation weight.
+
+### CTRL-001
+
+**Work:** Pin permission-cleared unmodified CLASS and run independent reference, with actual output arrays/units.
+
+**Existing source IDs:** UPSTREAM, STEP133. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `src/native_eset/backends/class_reference.py`, `config/upstream_adapters.json`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** Source/version/license, compile/cold reference execution and numerical comparisons; preserve independent GR role.
+
+**Stop / nonclaim:** Never equate external control with ESET physical predictions.
+
+### MICRO-001-BG8
+
+**Work:** Recover original R30 successor PRIMAT producer and response ledger; integrate scoped BG8 under exact same identity.
+
+**Existing source IDs:** R30, STEP15-16, STEP133, STEP137. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `config/upstream_adapters.json`, `registry/model_lineage.json`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** 67 declared nuisance coordinates; existing scoped composition replay; uncertainty/cross-correlation limits, no new fitted validation.
+
+**Stop / nonclaim:** R30 source not found in bounded search; later PRIMAT fast/reference runs not R30. No generic custom-background NEVO claim.
+
+### MICRO-001-P2
+
+**Work:** Compile exact HYREC-2 external-H driver and source-replay scoped successor P2.
+
+**Existing source IDs:** STEP15-16, MK112. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `config/upstream_adapters.json`, `src/native_eset/backends/v172.py`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** Existing 11/11 scoped gates, 4097-row history, same H/BG8 identity, opacity/visibility/thermal outputs and independent checks.
+
+**Stop / nonclaim:** P2 input only; no physical perturbations; do not extrapolate below N=-ln(8001).
+
+### MICRO-002-MK136
+
+**Work:** Continue bounded microkinetic research from MK136: full Pauli-blocked rate, independent inverse, Compton forward/reverse, sourcewise errors and original CSpack/Geant4 benchmarks where licensed.
+
+**Existing source IDs:** MK135, MK136, STEP137. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `config/upstream_adapters.json`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** <=1% sourcewise combined error only for explicitly owned physical rate; original MK119 sign/half negative preserved; original source execution or explicit blocker.
+
+**Stop / nonclaim:** MK135 0.433% width is unblocked proxy only; no R01-R10 admission. MK136 kinematics not full collision operator.
+
+### MICRO-002-OWNER
+
+**Work:** Obtain explicit STEP137 choice A retain narrow scope or B commission a new finite microkinetic candidate; select physical source and exact constitutive assumptions separately.
+
+**Existing source IDs:** STEP137, POST-MK112, MK135, MK136. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `docs/BUILD_STATE.md`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** Recorded owner authority, chosen source/version/domain and explicit nonpromotion; no automatic continuation if A.
+
+**Stop / nonclaim:** Neither route selected in inspected docket; scoped mathematics may continue separately.
+
+### MICRO-002-SUCCESSOR
+
+**Work:** If owner chooses B, derive and implement same-source EM/e±/neutrino/weak/H/He Q_A^mu, charge/lepton/entropy and full Einstein/material/chi/MEM coupling across pre-P2 and thermal gap; reroot new candidate and BG8/P2.
+
+**Existing source IDs:** STEP137, STEP133, MK112, MK135, V172. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `src/native_eset/backends/v172.py`, `config/upstream_adapters.json`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** Source-owned transfers, conservation, independent physical closure, native PRIMAT spectral input and weak replay, matched recombination and no graft.
+
+**Stop / nonclaim:** A frozen rho_nu*a^4 history cannot receive heating; 9.012678 e-fold gap; A remains valid narrow model path.
+
+### FTH5
+
+**Work:** Select physical NLO/Wilson/Dirac, inclusive IR/RIS/near-degenerate mixed-group policy, material phonon/scalar/gravity/MEM response and overlapping EFT scales.
+
+**Existing source IDs:** V172, STEP21, STEP36, STEP125, FINISH-OCT14, POST-MK112. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `config/graph_snapshot.lock.json`, `src/native_eset/graph/statement_contract.py`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** Scoped theorem with independently justified coefficients and domain; FTH4 recheck if principal equations change; named blockers if unavailable.
+
+**Stop / nonclaim:** FTH4 CLOSED_SCOPED on original amended domain. OD1/OD3 route selection not completion; STEP36 physical choice unselected; no invented k_max.
+
+### PERT-001-COEFF
+
+**Work:** Rebuild actual source coefficient DAE and boundary quotient, all raw constraints and retained families; select STEP27 or retain physical free directions explicitly.
+
+**Existing source IDs:** STEP17, STEP21, STEP27, STEP137, MK110, MK112. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `src/native_eset/backends/v172.py`, `src/native_eset/graph/statement_contract.py`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** M_preP2 and B_start, direct residual substitution and independent kernel/rank tests; valid physical initializer sized to rederived degrees.
+
+**Stop / nonclaim:** STEP21 authorized relative rest only. 156/159 and conditional 159/159 not source-derived full physical closure; 406x86 conditional target.
+
+### PERT-001-RUNTIME
+
+**Work:** Integrate full physical scalar hierarchy, thermal/ionization, polarization, neutrino/CDM/material/chi/full MEM, constraints and handoffs.
+
+**Existing source IDs:** STEP17, MK110, MK112, STEP137. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `src/native_eset/backends/v172.py`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** Independent integration and k/time/multipole convergence; Einstein 00/0i/trace/TF/Bianchi, GR/off and source/units/domain gates.
+
+**Stop / nonclaim:** MK110 synthetic opacity, ell=3 and no photon shear/polarization; no provider from partial tests.
+
+### PERT-001-PSD
+
+**Work:** Define or explicitly assume and freeze physical initial ensemble P_AB(k), including cross spectra and amplitudes.
+
+**Existing source IDs:** STEP27, FINISH-OCT14, POST-MK112. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `registry/model_lineage.json`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** PSD over admitted k, correct physical mode basis and independent provenance, no unowned physical mode discarded.
+
+**Stop / nonclaim:** Transfer basis is not a stochastic ensemble; no CMB score without covariance.
+
+### OBS-001-BACKGROUND
+
+**Work:** Expose narrow admitted background products and separately authorized geometry/AP diagnostic; implement common model-specific runner/receipt dispatch without weakening RUN-000.
+
+**Existing source IDs:** VC1, STEP11, FINISH-OCT14. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `src/native_eset/runner.py`, `src/native_eset/capabilities.py`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** Exact model identity and observable-specific authority, H/distances units, convergence and external controls; unsupported outputs blocked.
+
+**Stop / nonclaim:** No native r_d or physical BAO score from geometry ratio; already viewed DESI development data.
+
+### OBS-001-P4
+
+**Work:** Implement source-native drag ruler, transfer/growth/P(k), CMB TT/TE/EE, Weyl/ISW and lensing with individual output contracts.
+
+**Existing source IDs:** FINISH-OCT14, POST-MK112, STEP137. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `src/native_eset/capabilities.py`, `src/native_eset/runner.py`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** Product-specific source/normalization, independent GR controls, numerical convergence, physical validity, separate provider output admission.
+
+**Stop / nonclaim:** Do not label fitted s_BAO as r_d. No output-class permission inherited from unrelated successful runs.
+
+### OBS-001-MEAS
+
+**Work:** Repair raw KiDS/GAMA measurement chain; source-lock SWELLS/SPARC and cosmology dataset releases, real masks, weights/randoms, signs and covariance.
+
+**Existing source IDs:** R1, SSOT-JUNE, JULY-FINISH, UPSTREAM. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `registry/hist001d_holdout_preregistration_v1.json`, `config/upstream_adapters.json`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** R1 current known-signal, R2 uncertainty, R3 raw stack, null, nonleakage and sign checks; explicit data roles/rights.
+
+**Stop / nonclaim:** M3 narrow underpowered score not whole-model validation; HOTFIX7 footprint metadata not production raw measurement.
+
+### OBS-001-VALIDATION
+
+**Work:** Build unified comparison/test harness, exact likelihood covariance and nuisances, matched LambdaCDM, preregistered frozen candidate and disjoint tests.
+
+**Existing source IDs:** FINISH-OCT14, POST-MK112, UPSTREAM. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `src/native_eset/evidence/data_roles.py`, `src/native_eset/gates.py`, `registry/hist001d_holdout_preregistration_v1.json`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** Independent source/role locks, data and theory uncertainties, preregistered kill/acceptance rules; reproducible survived/failed/inconclusive/blocked receipts.
+
+**Stop / nonclaim:** Preserve killed T2-T5 BAO identity and calibration D/H weight zero. No production scoring without separate authorization.
+
+### DM-A
+
+**Work:** Resolve native F_charge, Q0_activation, W0/ell_W, covariant X and Hilbert stress; same-solution Weyl and dynamics, FRW/local off, galaxy/cluster/merger tests after provider gate.
+
+**Existing source IDs:** GC1, JULY-FINISH, MK107, MK112, V172. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `src/native_eset/historical/hist001c_crosswalk.py`, `registry/model_lineage.json`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** Action-derived law or explicit fail-closed no-go; MK104/107 partial operator and independent 00 obligations; then frozen joint test.
+
+**Stop / nonclaim:** Historical epsilon and rho_shadow_diag not physical halo. Retain conventional CDM in baseline.
+
+### DE-MEM
+
+**Work:** Derive genuine causal entropy-complete memory acceleration with early safety, tensor/null controls and no dominant constant offset; preserve historical candidates.
+
+**Existing source IDs:** OPTIONAL, VC1, STEP125, FINISH-OCT14. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `src/native_eset/backends/v172.py`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** Covariant conservation and stability, source-native pressure, no-refit late-time comparisons and physically justified ruler.
+
+**Stop / nonclaim:** F6 constant U_off dominated 70.32%; older public-paper corrigendum unapproved and not automatically applicable to current action.
+
+### BARYOGENESIS
+
+**Work:** Complete A3 owner/domain and reheating, BG5 susceptibility/rates and visible transfer, BG6 predictive full tuple under one identity.
+
+**Existing source IDs:** OPTIONAL, FINISH-OCT14, GRAPH-01639. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `config/graph_snapshot.lock.json`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** Independent source-owned evolution, two-solver controls and physical handoff; preserve killed BG4A/B.
+
+**Stop / nonclaim:** Calibrated charge bookkeeping not a prediction; optional for CDM-retaining core.
+
+### STRONG-FIELD
+
+**Work:** Select current active realization and parameter domain, derive nonlinear principal/constraints, collapse and spin/exterior leakage.
+
+**Existing source IDs:** OPTIONAL, V172, FINISH-OCT14. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `config/graph_snapshot.lock.json`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** Well-posed active domain, source-constrained collapse/exterior and observation-specific gate.
+
+**Stop / nonclaim:** Historical Addendum E curvature shortcut not current spinning trigger proof; no singularity-resolution claim.
+
+### QREG
+
+**Work:** Build V2 reduced-density and V1 measurement interface, CPTP/instrument and commutation, clock/smearing/calibration and source conservation; connect authorized Lane A/B providers.
+
+**Existing source IDs:** QREG-V7, OPTIONAL, FINISH-OCT14, GRAPH-01639. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `config/graph_snapshot.lock.json`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** Runtime conformance artifacts, independent physical provider and validation gates; One-Field is external host.
+
+**Stop / nonclaim:** No quantum-gravity validation from architectural or CPTP pass.
+
+### LRE
+
+**Work:** Bind current MEM and admitted forward providers, finite source/mode basis and causal retarded inversion, conditioning/posterior and data roles.
+
+**Existing source IDs:** OPTIONAL, V172, FINISH-OCT14, GRAPH-01639. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `config/graph_snapshot.lock.json`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** Retarded forward solver, identifiability/uncertainty and separate low-k/strong-field provider gates.
+
+**Stop / nonclaim:** Retrodiction is not retrocausality or advanced influence.
+
+### PUB-001
+
+**Work:** Prepare separate historical mathematical manuscripts and reviewable reproducible proof kits; independently review sources, math, code, license and data rights.
+
+**Existing source IDs:** HIST001, GRAPH-01639. See [source crosswalk](SOURCE_CROSSWALK.md).
+
+**Repository anchors:** `docs/HIST001_PR_INTEGRATION_CLOSEOUT_2026_11_30.md`, `docs/RELEASE_PROTOCOL.md`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+
+**Acceptance:** Claim/model-specific theorem statements and evidence, independent reviewer and authorized release; record gaps explicitly.
+
+**Stop / nonclaim:** No public protected archive publication or claim of empirical/theory closure.
+
+## Requirement and owner firewall
+
+The 118 raw Requirement records include 76 OPEN/OPEN_BLOCKING/BLOCKED. The previous generated blocker view counted 75, omitting `eset:requirement:fth5-closure` in the branches partition. Count all typed records with verified graph input; do not change a canonical record to reconcile a view. Group counts in the registry are navigation only. STEP21's authorized finite-surface relative-rest convention is distinct from STEP27's conditional higher-order quotient. STEP36's algebraic hard/1PR split is distinct from physical near-degenerate grouping and inclusive IR/RIS prescription. STEP137 retains owner option A narrow current scope or B commission new finite microscopic source; neither selected. Scientific scope is controlled only by the sealed source/resolver and separately authorized decisions.
+
+## Maintenance
+
+At each bounded increment, record exact parent/head/tested tree, source locks, acceptance/negative outputs, actual test receipts, changes in data role and outstanding blockers. If a scientific or source gate fails, retain prior known-good release and record the precise missing proposition; do not silently retune. The current planning map is intentionally bounded; unresolved source locations and rights must remain explicit. No automated plan checker can admit a provider.
