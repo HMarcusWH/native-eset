@@ -228,3 +228,32 @@ G3a certifies the **a posteriori discrepancy** between independent source-locked
 ## HIST-001D/D2e-G3b (DRAFT) — original March 180/120 knot discrepancies
 
 G3b registers 12 distinct **original 180-radial-grid knots** across six previously fitted development lenses *before* measuring any source errors. It then recreates the original March K-matrix sampled-Hernquist bulge and omitted-arc 120-angle trapezoid disk arrays with unchanged original source functions, and computes exact-dyadic a posteriori mass discrepancy bounds against mathematically certified G1/G2b continuum intervals. The original baryon-weighted q_eff is derived from those source-computed arrays using the unchanged original formula; it was not separately returned by the original high-level solver. These are **source-grid knot outputs**, not the off-knot observed or D2d-root anchor outputs and not the independent D2c 1024-angle reference audited in G3a. The G3b implementation is an **unreleased draft** until six-platform exact-head and exact-merge CI, receipt archives and Drive readback have passed; no full-R numerical error, root theorem, exterior shadow mass, Weyl physics, contemporary theory equivalence, or independent empirical validation is admitted. See `docs/HIST001D_D2E_G3B_ORIGINAL_SOURCE_KNOT_POINTWISE_ERRORS.md` and issue #31.
+
+
+## HIST-001B — independent RangeFinder audit (diagnostic only; not source-exact reproduction)
+
+The diagnostic software from [PR #7](https://github.com/HMarcusWH/native-eset/pull/7) contains source-locked,
+isolated HIST-001B diagnostic replay code, independent full-trial CSV comparator
+and a **separate** robustness receipt verifier. The 46 original HIST-001A
+solver/input files and GR/HIST-001A verifiers remain untouched.
+
+The independently replayed 1/2/5/10% 1,000-trial six-pass counts
+`328/135/14/4` **do not match** the historical archived `323/140/23/3`.
+The archived accelerated evaluator, original RNG execution identity and 600
+grid-cell prechecks are **not independently recovered**; no current source-exact
+HIST-001B completion is permitted.
+
+Smoke (software diagnostic only):
+
+```bash
+python tools/hist001b_run.py --source-root research/legacy/hist001 --out runs/hist001b --smoke --trials 3
+```
+
+Full diagnostic: add `--oracle-root /path/to/sha-verified/flat/oracle`,
+omit `--smoke`, and expect **exit 4** until source and precheck authority
+are recovered. Receipts can be checked with `tools/hist001b_verify.py`.
+Neither task grants current Native v1.7.2 physical lensing or validation.
+See `docs/HIST001B_RELEASE_DECISION.md` and
+`docs/HIST001B_SOURCE_AND_RNG_PROVENANCE.md`.
+
+The older draft-status references above describe earlier checkpoints. This section preserves only the diagnostic software scope; the historical source-exact gate remains open in [issue #8](https://github.com/HMarcusWH/native-eset/issues/8). The original 12-file B oracle and protected source-dependent outputs remain external. Full historical evidence workflow is manual and blocked by the original-source gate. Software integration does not authorize a scientific release.
