@@ -98,10 +98,141 @@ The historical source pack is **not** installed with the wheel. The command veri
 
 The repository's actual GitHub CI gates are recorded on PRs; old B2 predeployment notes above describe the original archived B2 ZIP, not the current merged GitHub code.
 
+## HIST-001C read-only historical model crosswalk
 
-## HIST-001B — independent RangeFinder audit (draft, not scientifically admitted)
+HIST-001C adds a separately pinned, noncanonical J2141/SWELLS Set A equation and
+identity descriptor. It source-verifies nine original numerical statements and
+records eight **unresolved** modern Native ESET v1.7.2 compatibility obligations,
+without editing the sealed 31-file Theory-State graph, inferring a modern
+provider, or claiming independent historical validation. Execute:
 
-The separate [draft PR #7](https://github.com/HMarcusWH/native-eset/pull/7) contains source-locked,
+    python tools/hist001c_crosswalk.py --source-root research/legacy/hist001
+
+An optional `--graph-dir` replays the approved sealed graph's original resolver
+read-only if those private files are independently available. See
+`docs/HIST001C_READONLY_EQUATION_CROSSWALK.md`. HIST-001B RangeFinder source-
+exact reproduction remains blocked in draft PR #7.
+
+
+## HIST-001D — frozen-model numerical sensitivity (nonpromoting)
+
+The historical six fitted Set A lenses have an executable no-refit radial/angle
+grid-sensitivity test: the original 180-point/120-angle calculation passes 6/6,
+but radial grids of 90 and 360 points pass 2/6 and 3/6 respectively. This
+exposes **numerical sensitivity of the historical projection**, not new
+observational data, Native v1.7.2 falsification, or a physical Weyl solution.
+Run `python tools/hist001d_convergence.py --source-root
+research/legacy/hist001 --out runs/hist001d_d2`; inspect
+`docs/HIST001D_CONVERGENCE_AND_SOURCE_REGISTER.md`. The independent holdout
+remains unselected and unscored.
+
+## HIST-001D/D2b — source-locked projection/root error attribution
+
+A new strictly historical **nonpromoting** 2×2 density-grid versus radial
+projector/root-grid test identifies why the originally fitted 180-point Set A
+calculation passes 6/6 while its 360-point evaluation passes 3/6: the
+projection/root-grid factor determines those failures in the tested factorial
+comparison, not shadow-density grid resolution alone. Independent finite-domain
+Hernquist integration exposes 180-point bulge-mass underintegration, the
+original first-root interpolation differs from a consistent quadratic-target
+bracket root, and the disc trapezoid omits its final periodic angular interval.
+No old source, model fit, blind holdout, canonical graph or physical-provider
+claim is altered. Run `python tools/hist001d_d2b.py --source-root
+research/legacy/hist001 --out runs/hist001d_d2b`. See
+`docs/HIST001D_D2B_PROJECTION_ROOT_AUDIT.md`. Issue #14 tracks remaining
+quantitative quadrature closure; HIST-001B's source-exact blocker remains open.
+
+## HIST-001D/D2c — independent shadow-mass projection and high-grid diagnostic
+
+On the six **fitted development lenses only**, a new SHA-locked diagnostic
+independently integrates the full finite-domain spherical shadow-density
+cylinder mass with a fixed baryon-derived effective aperture. Source 180-point
+K-matrix results differ by +0.71% to +3.79% from independent piecewise-linear
+density quadrature at the same fixed aperture. Source shadow densities refined
+from 180 to 11,520 points pass a 0.05% empirical late-grid Cauchy screen, but
+**not** a global/root error bound or physical Weyl lensing proof. No holdout is
+selected or scored. See `docs/HIST001D_D2C_INDEPENDENT_SHADOW_PROJECTION.md`
+and `tools/hist001d_d2c.py`; source-exact HIST001B and modern ESET provider
+admission remain blocked.
+
+## HIST-001D/D2d — independently integrated structured-root numerical diagnostic
+
+The historical fitted six-lens Set A **6/6 at the original 180/120 method**
+remains intact. A new source-locked numerical identity evaluates the
+finite-domain Hernquist bulge and full-periodic disc masses at *each* trial
+radius, recomputes the original fitted q_eff(R) map and full independent
+piecewise-linear shadow cylinder mass at R/sqrt(q_eff(R)), then solves the
+quadratic critical-mass root with a bracketed numerical solver. This new,
+nonrefitted finite-domain implementation yields **3/6 on each of seven source
+density grids (180 through 11,520)**; J0822, J1021 and J1111 fail. The last
+two refinements meet a 0.05σ root and 0.05% mass engineering screen, **not** a
+global mathematical or physical-lensing error certificate. All fitted/source
+inputs and archived negatives are untouched; no blind holdout is scored.
+See `docs/HIST001D_D2D_FULL_STRUCTURED_ROOT.md` and
+`tools/hist001d_d2d.py`. Independent receipt verification reexecutes the
+whole calculation. This is not Native ESET v1.7.2 physical-provider admission.
+
+## HIST-001D/D2e-A — sampled root topology, original gradient, in-domain cutoff
+
+Source-locked D2e-A compares 45/181/721-point finite-domain root scans of the
+already-fitted Set A independent structured-shadow numerical identity (D2d);
+each has one sampled crossing but positive-slope intervals, so **global root
+uniqueness is NOT proved**. No source shadow-density clips activate on the
+six lenses at the seven tested original grids. The original 180-point
+interpolated density at 0.1 kpc differs from the 11,520-point reference by
+25,000–53,000x: **root stability is NOT uniform density convergence**.
+Removing known outer shadow shells from 80/100–120 kpc changes the root by at
+most 0.02027/0.00636 observational sigma, but **mass beyond 120 kpc is
+unconstrained**. This is a new numerical diagnostic, not a physical Weyl
+prediction, global error theorem or new blind holdout.
+See `docs/HIST001D_D2E_A_ROOT_GRADIENT_DOMAIN_STRESS.md` and
+`tools/hist001d_d2e.py`. All original fitted 6/6 and new D2d 3/6 identities
+remain distinct; scientific D2e certification remains open.
+
+## HIST-001D/D2e-B — conditional interval root-exclusion diagnostic
+
+D2e-B bounds the positive baryonic and piecewise-linear finite-domain shadow masses over whole radius **intervals**, including conservative corner bounds on the radius-dependent `q_eff`. It adaptively excludes intervals *outside* a deliberately unresolved 2%-wide D2d-root guard, assuming an explicit **unproven** 1e-6 relative numerical mass error. Any zero-containing, budget-exhausted, or unverified interval remains unresolved. This is strictly stronger structurally than counting signs at dense sample nodes, but **does not prove global root uniqueness or certified numerical error**. Six fitted development lenses only; no theory/physical/held-out admission. See `docs/HIST001D_D2E_B_CONDITIONAL_INTERVAL.md` and `tools/hist001d_d2e_interval.py`.
+
+## HIST-001D/D2e-C — gradient and radial-boundary numerical error menu
+
+The source-locked D2e-C tool compares the frozen `np.gradient` shadow density to separately identified edge-order-2 and PCHIP differentiation variants, plus analytic-inner-Hernquist and two explicitly **unauthorized** outer shadow-tail continuation scenarios. It recomputes predicted roots within a fixed ±15% window and projected masses at the observed fitted lens radius, reporting measured shifts in historical observational-sigma units. These are a bounded *menu* of counterfactual numerical sensitivities, not a global or mathematical error bound, physically sourced radial continuation, new observational likelihood or Native ESET provider. Run `tools/hist001d_d2e_error_budget.py`; see `docs/HIST001D_D2E_C_ERROR_MENU.md`.
+
+## Current verified historical D2e software release ledger
+
+The D2e-A/B/C numerical diagnostics have merged with six-platform source-reexecution CI, but **D2e mathematical error certification remains OPEN**. Root uniqueness, global quadrature/derivative error bounds, physical mass beyond 120 kpc, a Weyl lensing field and independent observational validation have not been proved. [Release ledger](docs/HIST001D_D2E_RELEASE_STATUS.md) documents the exact commit chain, authority limits, source hashes and replay commands. Successful `main` GitHub CI now also archives the three D2e report/receipt sets for readback.
+
+## HIST-001D/D2e-D — exact-rational pointwise shadow-mass bounds
+
+A new independent **no-extrapolation, no-refit** mathematical kernel now encloses the finite-domain spherical-shadow cylinder mass for the *exact binary64 nodal density values* and each of 30 fixed effective apertures (five per previously fitted development lens). It uses exact rational shell polynomials, integer-isqrt geometry bounds, alternating rational Machin bounds for pi and directed Decimal accumulation; it compares D2c Gauss24/48 mass against these enclosures and records source-verified receipts. This **only** bounds the discretized shadow-mass integral at those apertures. It cannot certify the baryonic/`q_eff(R)` computation, physical density, mass beyond 120 kpc or global root uniqueness, and it does **not** prove D2e-B's assumed all-radius 1e-6 mass error. See `docs/HIST001D_D2E_D_EXACT_SHADOW_ENCLOSURE.md` and `tools/hist001d_d2e_d_exact_projection.py`.
+
+## HIST-001D/D2e-E — adaptive convex exact-discrete shadow enclosure
+
+D2e-E tightens D2e-D's exact-rational finite shadow-cylinder mass interval using proved convexity of the outer geometry kernel, chord upper bounds, tangent lower bounds, exact affine-cell integrals, adaptive refinement and outward Decimal accumulation. It tests two fixed effective apertures on each of the six fitted development lenses (observed Einstein radius and D2d high-grid root). The target `1e-8` is a **certified interval-width goal for those exact binary64 discrete shadow inputs only**, never a guessed physical/source/total-mass accuracy assumption. An unmet target is recorded explicitly. Original fitted 6/6, independent finite-domain D2d 3/6, frozen source and physical admission blocks are preserved. See `docs/HIST001D_D2E_E_ADAPTIVE_CONVEX_SHADOW.md` and `tools/hist001d_d2e_e_adaptive_projection.py`.
+
+## HIST-001D/D2e-F — all-aperture shadow band, conditional Einstein-radius guard
+
+D2e-F extends E's certified **fixed-aperture** finite discrete shadow mass into a mathematically valid envelope for **every real aperture** between two exact binary64 endpoints, relying only on positive frozen piecewise-linear source density and aperture monotonicity. A separately labeled conditional bridge computes q_eff corner bounds from historical floating baryonic endpoint masses for a ±2% D2d-root radius guard. **Those floating baryonic mass endpoints are NOT certified all-R bounds**, so neither the q_eff radius map nor a complete root residual/uniqueness theorem is admitted. Six previously fitted lenses, original 180/120 6/6 and distinct unrefitted finite-source D2d 3/6 are unchanged. See `docs/HIST001D_D2E_F_SHADOW_INTERVAL_GUARD.md` and `tools/hist001d_d2e_f_shadow_guard.py`.
+
+## HIST-001D/D2e-G1/G2 — rigorous analytic-continuum bulge/disk envelopes
+
+D2e-G1/G2 computes **mathematically enclosed continuous-radius baryonic mass bands** over the pinned D2d ±2% root guard for six historical fitted development lenses. The finite Hernquist bulge uses an exact rational inside primitive and outward convex/monotone geometry-shell integration; the analytic exponential disk receives a valid but **coarse** full-azimuth bound from `1≤g(θ)≤1/q` and rational exponential enclosures. The combined baryonic q_eff/A band is thereby justified for the **frozen-parameter analytic continuum model only**, and is not a numerical-error certificate for the historical SciPy bulge or 1024-angle periodic-disc execution. The source-implemented D2d root, root topology, historical 6/6 and finite D2d 3/6 remain separate and scientifically unpromoted. See `docs/HIST001D_D2E_G1G2_ANALYTIC_BARYON_BOUNDS.md` and `tools/hist001d_d2e_g_baryon_boxes.py`.
+
+## HIST-001D/D2e-G2b — certified full-angular analytic exponential disk
+
+G2b replaces the earlier coarse analytic exponential-disk angular envelope with a registered 1,024-midpoint **rigorously enclosed** full-azimuth analytic disk integral. A quadrant tangent substitution cancels the elliptic geometry Jacobian; exact rational sine/exponential/sqrt enclosures and a proved global composite-midpoint second-derivative bound generate outward mass intervals. The 1% width target is an explicit engineering gate with `target_met=false` on failure, never an assumed error. Refined G2b + frozen G1 bulge analytic continuum bands give tighter **mathematical** q_eff bounds on six historical fitted guards, but historical SciPy bulge and 1,024-angle numerical errors, source-root uniqueness, Weyl physics and independent empirical holdouts remain UNPROVED. See `docs/HIST001D_D2E_G2B_CERTIFIED_FULL_ANGULAR_DISK.md` and `tools/hist001d_d2e_g2b_angular_boxes.py`.
+
+## HIST-001D/D2e-G3a — pointwise numerical-source discrepancy bounds
+
+G3a certifies the **a posteriori discrepancy** between independent source-locked D2c finite-Hernquist / full-period 1024-angle disk / q_eff binary64 reference outputs and independently enclosed exact-parameter mathematical continuum targets, at only the 12 predeclared observed/D2d-root radii for six previously fitted development lenses. Exact dyadic/rational endpoint distance with upward Decimal reporting bounds each registered output error without claiming a universal accuracy theorem for the SciPy/1024-angle source implementation. The original March 120-angle numerical output is NOT bounded by this reference-output certificate. The D2d root, original historical 6/6 vs independent finite-source 3/6, frozen March 46+3 data and all physical/empirical nonadmission gates remain intact. See `docs/HIST001D_D2E_G3A_POINTWISE_SOURCE_BARYON_OUTPUT_ERRORS.md` and `tools/hist001d_d2e_g3a_pointwise_baryons.py`.
+
+## HIST-001D/D2e-G3b (DRAFT) — original March 180/120 knot discrepancies
+
+G3b registers 12 distinct **original 180-radial-grid knots** across six previously fitted development lenses *before* measuring any source errors. It then recreates the original March K-matrix sampled-Hernquist bulge and omitted-arc 120-angle trapezoid disk arrays with unchanged original source functions, and computes exact-dyadic a posteriori mass discrepancy bounds against mathematically certified G1/G2b continuum intervals. The original baryon-weighted q_eff is derived from those source-computed arrays using the unchanged original formula; it was not separately returned by the original high-level solver. These are **source-grid knot outputs**, not the off-knot observed or D2d-root anchor outputs and not the independent D2c 1024-angle reference audited in G3a. The G3b implementation is an **unreleased draft** until six-platform exact-head and exact-merge CI, receipt archives and Drive readback have passed; no full-R numerical error, root theorem, exterior shadow mass, Weyl physics, contemporary theory equivalence, or independent empirical validation is admitted. See `docs/HIST001D_D2E_G3B_ORIGINAL_SOURCE_KNOT_POINTWISE_ERRORS.md` and issue #31.
+
+
+## HIST-001B — independent RangeFinder audit (diagnostic only; not source-exact reproduction)
+
+The diagnostic software from [PR #7](https://github.com/HMarcusWH/native-eset/pull/7) contains source-locked,
 isolated HIST-001B diagnostic replay code, independent full-trial CSV comparator
 and a **separate** robustness receipt verifier. The 46 original HIST-001A
 solver/input files and GR/HIST-001A verifiers remain untouched.
@@ -124,17 +255,5 @@ are recovered. Receipts can be checked with `tools/hist001b_verify.py`.
 Neither task grants current Native v1.7.2 physical lensing or validation.
 See `docs/HIST001B_RELEASE_DECISION.md` and
 `docs/HIST001B_SOURCE_AND_RNG_PROVENANCE.md`.
-## HIST-001C read-only historical model crosswalk
 
-HIST-001C adds a separately pinned, noncanonical J2141/SWELLS Set A equation and
-identity descriptor. It source-verifies nine original numerical statements and
-records eight **unresolved** modern Native ESET v1.7.2 compatibility obligations,
-without editing the sealed 31-file Theory-State graph, inferring a modern
-provider, or claiming independent historical validation. Execute:
-
-    python tools/hist001c_crosswalk.py --source-root research/legacy/hist001
-
-An optional `--graph-dir` replays the approved sealed graph's original resolver
-read-only if those private files are independently available. See
-`docs/HIST001C_READONLY_EQUATION_CROSSWALK.md`. HIST-001B RangeFinder source-
-exact reproduction remains blocked in draft PR #7.
+The older draft-status references above describe earlier checkpoints. This section preserves only the diagnostic software scope; the historical source-exact gate remains open in [issue #8](https://github.com/HMarcusWH/native-eset/issues/8). The original 12-file B oracle and protected source-dependent outputs remain external. Full historical evidence workflow is manual and blocked by the original-source gate. Software integration does not authorize a scientific release.

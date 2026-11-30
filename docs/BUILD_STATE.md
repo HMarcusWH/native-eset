@@ -1,4 +1,17 @@
-# B2 final predeployment build state
+# Native ESET — current GitHub build state (29 October 2026)
+
+**Controlling executable HEAD before this release-ledger PR:** `73fd0cc9e69878c5edd194d0a6a334dd9c2512e2`, merged HIST-001D/D2e-C [PR #22](https://github.com/HMarcusWH/native-eset/pull/22), [postmerge CI #40965990422](https://github.com/HMarcusWH/native-eset/actions/runs/40965990422) **SUCCESS 6/6** Ubuntu/Windows × Python 3.10/3.12/3.13. Earlier HIST-001D/D2e-A [PR #20](https://github.com/HMarcusWH/native-eset/pull/20) and D2e-B [PR #21](https://github.com/HMarcusWH/native-eset/pull/21) also merged with exact-head green pre/postmerge CI. See `docs/HIST001D_D2E_RELEASE_STATUS.md` for exact SHA, tests, scientific limitations and source-reexecution commands. This living source file gets a newer HEAD only after this PR's own postmerge CI is verified.
+
+**Software built and tested:** original historical HIST-001 J2141/Set A installed regression executor, source-locked read-only graph reader, immutable receipts, historical D2/D2b/D2c/D2d and D2e-A/B/C numerical diagnostics. Six previously fitted development lenses retain historical 180/120 6/6; D2d independently integrated finite-domain proxy retains 3/6 across all seven source-density grids without refitting. D2e-A sampled root topology/gradient/clipping, D2e-B **conditional** root-exclusion with unproved mass error, D2e-C distinct derivative/inner/outer mass-continuation counterfactuals are complete as **scoped numerical diagnostics only**.
+
+**Scientific gates still BLOCKED:** no global/rigorous numerical error or root-uniqueness certificate, no source-backed outside-[0.02,120] kpc mass continuation, no physically sourced same-metric Weyl lensing, no truly disjoint masked holdout, no source-justified observational covariance, no current v1.7.2 equivalence, no full native P1R/P2/P3 integrated physical runtime, no no-particle-CDM cosmology or empirical validation. HIST-001B original RangeFinder/RNG/600 prechecks remain blocked in draft [PR #7](https://github.com/HMarcusWH/native-eset/pull/7). [D2e scientific issue #19](https://github.com/HMarcusWH/native-eset/issues/19) and parent [HIST-001D issue #11](https://github.com/HMarcusWH/native-eset/issues/11) stay OPEN.
+
+**Next executable scientific work:** independently validated interval/quadrature/root error enclosures or explicit failure to establish them, followed by D3 primary published covariance and D4 preregistered disjoint holdout. D5 sourced same-solution dynamics+lensing and HIST-001E modern-theory compatibility require their separate action/field/provider proofs. **Next software/release step:** this PR adds only release receipts and current-state documentation; the CI uploads source-reexecuted D2e-A/B/C numerical report/receipt sets for every successful `main` matrix job, allowing immutable Drive readback without promoting science.
+
+---
+
+## Retained historical B2 predeployment build-state snapshot (28 October 2026)
+
 
 Date: 2026-10-28. Package: `native-eset==0.1.0`. Scope: verified local research infrastructure, not deployed GitHub or ESET physical validation.
 
@@ -42,11 +55,11 @@ The original B2 archive and its historical NOT_RUN claims above refer to the fro
 See `docs/HIST001A_3_CLI_RELEASE.md`. Only actual green PR and post-merge CI receipts can advance the GitHub known-good pointer.
 
 
-## HIST-001B — post-A/3 independent robustness investigation (current GitHub draft)
+## HIST-001B — post-A/3 independent robustness investigation (diagnostic software scope)
 
 The original B2 bootstrap and earlier "historical not imported" notices above
 are archived release-state history. HIST-001A/3 remains merged and installed.
-**HIST-001B is a separate, unmerged draft PR #7**.
+**The diagnostic software from PR #7 is distinct from scientific HIST-001B completion.**
 
 The independently implemented four-width no-refit sensitivity replay gives
 6/6 `328/135/14/4` against archived `323/140/23/3`.
@@ -65,3 +78,5 @@ Current scientific disposition:
 Native ESET physical outputs, holdouts, current v1.7.2 equivalence and
 Theory-State promotion remain blocked. See
 `docs/HIST001B_RELEASE_DECISION.md`.
+
+Reconciliation on 30 November 2026 preserves the October records as historical evidence, not fresh execution receipts. The original four archived width distributions and the reproducible independent diagnostic remain separate identities; 0/4000 original ordered rows matched all fields within 1e-8 in the October audit. The 600 newly generated grid checks are not the original 600 prechecks. Issue #8 remains open. Neither this reconciliation nor green CI advances the controlling scientific or software-release pointer.
