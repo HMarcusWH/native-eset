@@ -142,7 +142,6 @@
     "VALIDATION_BLOCKED"
   ],
   "recommended_after_release": [
-    "HIST-002-GD",
     "NATIVE-001-P1R",
     "CTRL-001",
     "OBS-001-MEAS"
@@ -220,8 +219,10 @@
       "title": "addendum_g_gravity_chi_background_residual_solver_v0_1.ipynb",
       "sha256": "a0380d6584c022349c6e59201fae3efb09b91a9b8b5a6b2f66f3d425aa2e099f",
       "location": "Cosmology / stage c / addendumG; search exact title",
-      "evidence": "TARGETED_REPLAY of both original code cells; reported 601-row metrics match; not full row or independent algorithm review",
-      "members": []
+      "evidence": "RAW_PIN_AND_FRESH_FULL_REPLAY: both original code cells; 601 x 20 cells matched binary64 hex exactly on local Linux; no continuum or physical claim.",
+      "members": [
+        "See docs/HIST002_GD_INTEGRATION.md; six exact external source/oracle files required"
+      ]
     },
     {
       "id": "V172",
@@ -438,6 +439,46 @@
       "location": "config/upstream_adapters.json; existing pinned STEP/MK sources",
       "evidence": "REPO_REGISTRY_READ; all listed planned until adapter actually implemented; source rights and pins required",
       "members": []
+    },
+    {
+      "id": "GD-CSV",
+      "title": "addendum_g_gravity_chi_background_residual_solver_v0_1.csv",
+      "sha256": "998a868d75e20335806f297093c66f56658f11b1030648665a50ad280ed2cf12",
+      "location": "Cosmology / stage c / addendumG; search exact title in authorized Drive",
+      "evidence": "RAW_BYTES_VERIFIED (220267 bytes). Original complete 601 x 20 numerical oracle; external regression only.",
+      "members": []
+    },
+    {
+      "id": "GD-RESULT",
+      "title": "addendum_g_gravity_chi_background_residual_solver_v0_1.json",
+      "sha256": "03d6b4a9308b2970759fbae585efe6c9c0fb8189fcf04539ed1546f975801011",
+      "location": "Cosmology / stage c / addendumG; search exact title in authorized Drive",
+      "evidence": "RAW_BYTES_VERIFIED (6737 bytes). Original solver metadata, gates and scope; byte-matched both historical JSON/MD bundles.",
+      "members": []
+    },
+    {
+      "id": "GD-AUDIT",
+      "title": "addendum_g_gravity_chi_background_solution_audit_v0_1.json",
+      "sha256": "888cae3fafc379c2152a0d50774384b3682788f8cfee2822538973959a224d7e",
+      "location": "Cosmology / stage c / addendumG; search exact title in authorized Drive",
+      "evidence": "RAW_BYTES_VERIFIED (8772 bytes). Original independent gate report and watch flags; byte-matched v0.12 bundle.",
+      "members": []
+    },
+    {
+      "id": "GD-SPEC",
+      "title": "addendum_g_gravity_chi_background_residual_solver_spec_v0_1.json",
+      "sha256": "9b300b9da71f68bcbbd029130f097954adcf467f2102ac275a62fb417011c684",
+      "location": "Cosmology / stage c / addendumG; search exact title in authorized Drive",
+      "evidence": "RAW_BYTES_VERIFIED (6727 bytes). Earlier specification; proposed log state, not the actual executed z-state discretization.",
+      "members": []
+    },
+    {
+      "id": "GD-REALIZATION",
+      "title": "addendum_g_gravity_chi_background_realization_contract_v0_1.json",
+      "sha256": "650790c661870a33d6683c969cbdb8e4d8aac4950a2397491221925fbc4b9eaf",
+      "location": "Cosmology / stage c / addendumG; search exact title in authorized Drive",
+      "evidence": "RAW_BYTES_VERIFIED (15911 bytes). GD-RC-BASELINE-01 contract; historical lineage, not v1.7.2 authority.",
+      "members": []
     }
   ],
   "packets": [
@@ -575,21 +616,31 @@
     {
       "id": "HIST-002-GD",
       "group": "HIST-002",
-      "status": "READY_FOR_BOUNDED_IMPORT",
+      "status": "REVIEW_PENDING",
       "depends_on": [
         "RELEASE-001"
       ],
       "source_ids": [
         "GD",
+        "GD-CSV",
+        "GD-RESULT",
+        "GD-AUDIT",
+        "GD-SPEC",
+        "GD-REALIZATION",
         "HIST-JUNE-AUDIT"
       ],
       "repo_paths": [
-        "src/native_eset/backends/legacy_june.py",
-        "src/native_eset/capabilities.py"
+        "src/native_eset/historical/hist002_gd.py",
+        "tests/historical/test_hist002_gd.py",
+        "src/native_eset/capabilities.py",
+        "src/native_eset/cli.py",
+        "registry/model_lineage.json",
+        "registry/equation_bindings.json",
+        "docs/HIST002_GD_INTEGRATION.md"
       ],
-      "action": "Import independent historical variable-F G-D BVP from exact notebook, source-lock and wrap separately.",
-      "acceptance": "601 rows, original BCs, 3 iterations/639 nodes scoped regression, all original residual/positivity gates and full stored row compare; preserve large gravity ratio and low denominator watch.",
-      "limit": "No v1.7.2 equivalence or physical provider."
+      "action": "Candidate implemented: source-lock six external June artifacts, run exactly two notebook code cells, emit fixed 601-row/20-column regression and immutable receipt; verify by fresh replay and independent arithmetic. Review and merge only after RELEASE-001 and exact CI/review gates. Do not rebuild this adapter from scratch.",
+      "acceptance": "Local 12,020/12,020 binary64 cells equal, 3 iterations/639 nodes, original residual/positivity and watch flags, 13 source-free tests plus external-source run/negative test passed and installed-wheel cold replay passed. Exact-head and exact-new-main CI, source rights/review and release readback remain distinct acceptance gates.",
+      "limit": "No v1.7.2 equivalence, physical provider, H0 normalization, retuning or unrestricted output; prior spec log-state versus executed z-state preserved. Public CI does not contain the private notebook/oracle."
     },
     {
       "id": "HIST-003-GALAXY",

@@ -66,7 +66,43 @@
 - Title: addendum_g_gravity_chi_background_residual_solver_v0_1.ipynb
 - Location: Cosmology / stage c / addendumG; search exact title
 - SHA-256: `a0380d6584c022349c6e59201fae3efb09b91a9b8b5a6b2f66f3d425aa2e099f`
-- Evidence: TARGETED_REPLAY of both original code cells; reported 601-row metrics match; not full row or independent algorithm review
+- Evidence: RAW_PIN_AND_FRESH_FULL_REPLAY: both original code cells; 601 x 20 cells matched binary64 hex exactly on local Linux; no continuum or physical claim.
+- Key members or identifiers: `See docs/HIST002_GD_INTEGRATION.md; six exact external source/oracle files required`
+
+### GD-CSV
+
+- Title: addendum_g_gravity_chi_background_residual_solver_v0_1.csv
+- Location: Cosmology / stage c / addendumG; search exact title in authorized Drive
+- SHA-256: `998a868d75e20335806f297093c66f56658f11b1030648665a50ad280ed2cf12`
+- Evidence: RAW_BYTES_VERIFIED (220267 bytes). Original complete 601 x 20 numerical oracle; external regression only.
+
+### GD-RESULT
+
+- Title: addendum_g_gravity_chi_background_residual_solver_v0_1.json
+- Location: Cosmology / stage c / addendumG; search exact title in authorized Drive
+- SHA-256: `03d6b4a9308b2970759fbae585efe6c9c0fb8189fcf04539ed1546f975801011`
+- Evidence: RAW_BYTES_VERIFIED (6737 bytes). Original solver metadata, gates and scope; byte-matched both historical JSON/MD bundles.
+
+### GD-AUDIT
+
+- Title: addendum_g_gravity_chi_background_solution_audit_v0_1.json
+- Location: Cosmology / stage c / addendumG; search exact title in authorized Drive
+- SHA-256: `888cae3fafc379c2152a0d50774384b3682788f8cfee2822538973959a224d7e`
+- Evidence: RAW_BYTES_VERIFIED (8772 bytes). Original independent gate report and watch flags; byte-matched v0.12 bundle.
+
+### GD-SPEC
+
+- Title: addendum_g_gravity_chi_background_residual_solver_spec_v0_1.json
+- Location: Cosmology / stage c / addendumG; search exact title in authorized Drive
+- SHA-256: `9b300b9da71f68bcbbd029130f097954adcf467f2102ac275a62fb417011c684`
+- Evidence: RAW_BYTES_VERIFIED (6727 bytes). Earlier specification; proposed log state, not the actual executed z-state discretization.
+
+### GD-REALIZATION
+
+- Title: addendum_g_gravity_chi_background_realization_contract_v0_1.json
+- Location: Cosmology / stage c / addendumG; search exact title in authorized Drive
+- SHA-256: `650790c661870a33d6683c969cbdb8e4d8aac4950a2397491221925fbc4b9eaf`
+- Evidence: RAW_BYTES_VERIFIED (15911 bytes). GD-RC-BASELINE-01 contract; historical lineage, not v1.7.2 authority.
 
 ### V172
 
@@ -249,3 +285,7 @@
 - R1 v1.9 archive selected no usable raw stack or known-signal input, and no sign/nonleakage report. Do not label its missing-input gate as a new measured failure or substitute M3 arithmetic. Later HOTFIX7 and source chains must be audited under their own measurement identities.
 
 Private companion: `ESET_Source_to_Implementation_Audit_Checkpoint_v0_2_PRIVATE_2026-11-30.json` SHA-256 `7de711064408a80e5a46db42a66e85a0f4ced648bfd336d79712f052e6322713`. It is not a public release or a required CI input. Use authorized access or regenerate private details; no protected arrays, graph partitions, raw source-dependent results, third-party code or credentials in this PR.
+
+### HIST-002-GD follow-up, 30 November 2026
+
+Recovered the exact six externally held source/oracle objects; see [integration contract](HIST002_GD_INTEGRATION.md). Historical JSON/MD bundles v0.11 SHA-256 `1dea5b451e3080afa531ef0f534ffab32d2c1fefc45b56b1563fbf4fcfadf07a` and v0.12 SHA-256 `c4ab7e33b4b768db3489da5e2b533569100337fdbb511308cb57d10351f67a15` independently supply identical original realization, solver specification and solver-result JSON bytes; v0.12 also supplies identical audit JSON. They do not contain the notebook or full trajectory. The external source-only policy is retained.

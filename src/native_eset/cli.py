@@ -41,6 +41,10 @@ def _parser() -> argparse.ArgumentParser:
     j2141.add_argument("--strict",action="store_true",required=True,help="Required frozen no-refit regression")
     j2141.add_argument("--ablation",choices=("spherical",),default=None,
                        help="Optional fixed no-refit spherical negative; never recalibrates")
+    gd=hist_sub.add_parser("gd",help="Frozen June 27 historical variable-F G-D background regression")
+    gd.add_argument("--source-root", required=True, help="Six exact external G-D source/oracle files")
+    gd.add_argument("--out", default="runs", help="New immutable run root outside frozen source")
+    gd.add_argument("--strict", action="store_true", required=True, help="Required frozen no-refit regression")
     graph=sub.add_parser("graph",help="Read-only sealed ESET graph")
     g=graph.add_subparsers(dest="graph_command",required=True)
     for cmd in ("status","validate","node","neighbors","path","impact","blockers","explain","diff","prepare"):
@@ -123,6 +127,10 @@ def _verified_historical_source(root: str) -> dict:
 
 
 def _run_historical(args: argparse.Namespace) -> None:
+    if args.historical_command == "gd" and args.strict:
+        from native_eset.historical.hist002_gd import LegacyGDBackend
+        emit(LegacyGDBackend().run(source_root=Path(args.source_root), output_root=Path(args.out)))
+        return
     from native_eset.capabilities import require_capability
     from native_eset.historical.hist001_backend import LegacyHistJ2141Backend
     from native_eset.historical.hist001_spec import (
@@ -154,6 +162,11 @@ def _verify_receipt(args: argparse.Namespace) -> None:
         from native_eset.historical.hist001_receipt import verify_hist001_receipt
         emit(verify_hist001_receipt(receipt, source_root=Path(args.source_root),
                                    expected_sha256=args.expected_sha256))
+    elif schema == "NATIVE_ESET_HIST002_GD_RECEIPT_V1":
+        if not args.source_root:
+            raise ValueError("G-D receipt requires an independently verified --source-root")
+        from native_eset.historical.hist002_gd import verify_gd_receipt
+        emit(verify_gd_receipt(receipt, source_root=args.source_root, expected_sha256=args.expected_sha256))
     elif schema == "NATIVE_ESET_RUN_RECEIPT_V2":
         if args.source_root is not None:
             raise ValueError("GR reference-control receipt forbids a historical --source-root")
@@ -168,7 +181,7 @@ def main() -> int:
     try:
         if args.command=="status":
             emit({"repo":"Native ESET bootstrap infrastructure v0.1.0",
-                  "science_status":"HISTORICAL_FITTED_REGRESSION_ONLY_CURRENT_NATIVE_ESET_PHYSICS_NOT_IMPLEMENTED",
+                  "science_status":"HISTORICAL_REGRESSIONS_ONLY_CURRENT_NATIVE_ESET_PHYSICS_NOT_IMPLEMENTED",
                   "backend_capabilities":{k:{"executable":v.executable,"observables":list(v.observables),
                                              "role":v.model_role} for k,v in sorted(CAPABILITIES.items())},
                   "physical_outputs_authorized":[]})
@@ -181,7 +194,8 @@ def main() -> int:
                   "graph_lock_available": True, "graph_source_files_embedded": False,
                   "resolver_script_source_verified": True, "resolver_policy_bytes_verified": True,
                   "approved_graph_sha256": lock["graph_sha256"], "package_sha256": source_tree_digest(),
-                  "historical_ESET_backends": "HIST001_INSTALLED_HISTORICAL_REGRESSION_ONLY_OTHER_BACKENDS_BLOCKED",
+                  "historical_ESET_backends": "HIST001_AND_HIST002_GD_HISTORICAL_REGRESSION_ONLY_OTHER_BACKENDS_BLOCKED",
+                  "hist002_gd_executable_registered": CAPABILITIES["legacy-june-gd-variable-f"].executable,
                   "hist001_executable_registered": CAPABILITIES["legacy-hist001-j2141-seta"].executable,
                   "hist001_external_source": (
                       "NOT_CHECKED_SOURCE_ROOT_NOT_SUPPLIED" if args.historical_source_root is None
@@ -209,7 +223,7 @@ def main() -> int:
         elif type(exc).__name__ == "NumericalNonconvergence":
             category = "NUMERICAL_NONCONVERGENCE"
         elif type(exc).__name__ in {"GraphIntegrityError", "ReceiptIntegrityError",
-                                    "HistoricalReceiptIntegrityError", "HistoricalSourceIntegrityError"}:
+                                    "HistoricalReceiptIntegrityError", "HistoricalSourceIntegrityError", "HistoricalGDIntegrityError"}:
             category = "INTEGRITY_FAILURE"
         elif type(exc).__name__ == "InvalidHistoricalRunSpec":
             category = "INVALID_HISTORICAL_SPEC"

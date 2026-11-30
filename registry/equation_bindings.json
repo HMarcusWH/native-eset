@@ -29,6 +29,17 @@
       "source_sha256": "5bc08440958f8c9c6dd41cb71c2bfc7d7ff6d7d3e9eb24ba1020c24c8e86e57b",
       "theory_id": "GR_LCDM_REFERENCE",
       "unit_output": "1"
+    },
+    {
+      "equation_id": "historical:gd:variable-f-z-bvp-regression",
+      "frame": "HISTORICAL_VARIABLE_F_FLRW",
+      "implementation": "native_eset.historical.hist002_gd.execute_original",
+      "implementation_status": "EXECUTABLE_HISTORICAL_REGRESSION_EXTERNAL_SOURCE_ONLY",
+      "source_path": "src/native_eset/historical/hist002_gd.py",
+      "source_sha256": "e97031c25947635ee897fd78717521fe68d0d2293882fef8337363cdd26287cb",
+      "equation_source_sha256": "a0380d6584c022349c6e59201fae3efb09b91a9b8b5a6b2f66f3d425aa2e099f",
+      "theory_id": "HISTORICAL_VARIABLE_F",
+      "unit_output": "dimensionless archived E and E2; no physical H0"
     }
   ],
   "schema": "NATIVE_ESET_EQUATION_BINDINGS_V1"
