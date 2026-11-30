@@ -25,7 +25,8 @@ CAPABILITIES = MappingProxyType({
         "LEGACY_ESET3_DM_A_FITTED_STRUCTURED_PROJECTION", True,
         ("historical_rotation_lensing_regression", "historical_setA_portability"),
         "HIST001_FITTED_HISTORICAL_REGRESSION_ONLY_NOT_PHYSICAL_PROVIDER"),
-    "legacy-june-gd-variable-f": Capability("legacy-june-gd-variable-f", "HISTORICAL_VARIABLE_F", False, (), "ARCHIVED_RESULT_NOT_IMPORTED"),
+    "legacy-june-gd-variable-f": Capability("legacy-june-gd-variable-f", "HISTORICAL_VARIABLE_F", True,
+        ("historical_gd_background_regression",), "HIST002_GD_HISTORICAL_REGRESSION_ONLY_NOT_PHYSICAL_PROVIDER"),
     "native-v1.7.2-one-map": Capability("native-v1.7.2-one-map", "NATIVE_ESET_V172", False, (), "CURRENT_PHYSICS_NOT_IMPORTED"),
 })
 

@@ -20,7 +20,7 @@
 
 ## 3. Where the next work lives
 
-The original October build contract identifiers survive. After exact release verification, prioritize HIST-002-GD, NATIVE-001-P1R, CTRL-001 and measurement-chain preparation. HIST-002-RTA source recovery and scoped mathematical work can continue without waiting for a full physical cosmology. See the packet registry for actual prerequisites and stop conditions. Never claim a task is ready merely because the planning dependency graph is acyclic.
+The original October build contract identifiers survive. HIST-002-GD now has a source-locked adapter candidate and local full replay; see its packet and [integration contract](HIST002_GD_INTEGRATION.md). Verify exact CI, release and review gates before declaring integration complete. After that, prioritize NATIVE-001-P1R, CTRL-001 and measurement-chain preparation. HIST-002-RTA source recovery and scoped mathematical work can continue without waiting for a full physical cosmology. See the packet registry for actual prerequisites and stop conditions. Never claim a task is ready merely because the planning dependency graph is acyclic.
 
 ## 4. Authoritative vs derived records
 

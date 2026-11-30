@@ -19,7 +19,7 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 | HIST-001D | HIST-001 | REVIEW_PENDING | HIST-001 |
 | HIST-001E | HIST-001 | SCIENCE_BLOCKED | HIST-001 |
 | HIST-002-RTA | HIST-002 | SOURCE_RECOVERY | RELEASE-001 |
-| HIST-002-GD | HIST-002 | READY_FOR_BOUNDED_IMPORT | RELEASE-001 |
+| HIST-002-GD | HIST-002 | REVIEW_PENDING | RELEASE-001 |
 | HIST-003-GALAXY | HIST-002 | SOURCE_RECOVERY | HIST-001 |
 | NATIVE-001-P1R | NATIVE-001 | READY_FOR_BOUNDED_IMPORT | RELEASE-001 |
 | NATIVE-001-SUCCESSOR | NATIVE-001 | INTEGRATION_PENDING | NATIVE-001-P1R |
@@ -133,15 +133,15 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### HIST-002-GD
 
-**Work:** Import independent historical variable-F G-D BVP from exact notebook, source-lock and wrap separately.
+**Work:** Candidate implemented: source-lock six external June artifacts, run exactly two notebook code cells, emit fixed 601-row/20-column regression and immutable receipt; verify by fresh replay and independent arithmetic. Review and merge only after RELEASE-001 and exact CI/review gates. Do not rebuild this adapter from scratch.
 
-**Existing source IDs:** GD, HIST-JUNE-AUDIT. See [source crosswalk](SOURCE_CROSSWALK.md).
+**Existing source IDs:** GD, GD-CSV, GD-RESULT, GD-AUDIT, GD-SPEC, GD-REALIZATION, HIST-JUNE-AUDIT. See [source crosswalk](SOURCE_CROSSWALK.md).
 
-**Repository anchors:** `src/native_eset/backends/legacy_june.py`, `src/native_eset/capabilities.py`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+**Repository anchors:** `src/native_eset/historical/hist002_gd.py`, `tests/historical/test_hist002_gd.py`, `src/native_eset/capabilities.py`, `src/native_eset/cli.py`, `registry/model_lineage.json`, `registry/equation_bindings.json`, `docs/HIST002_GD_INTEGRATION.md`. The implementation is a scoped external-source historical adapter.
 
-**Acceptance:** 601 rows, original BCs, 3 iterations/639 nodes scoped regression, all original residual/positivity gates and full stored row compare; preserve large gravity ratio and low denominator watch.
+**Acceptance:** Local 12,020/12,020 binary64 cells equal, 3 iterations/639 nodes, original residual/positivity and watch flags, 13 source-free tests plus external-source run/negative test passed and installed-wheel cold replay passed. Exact-head and exact-new-main CI, source rights/review and release readback remain distinct acceptance gates.
 
-**Stop / nonclaim:** No v1.7.2 equivalence or physical provider.
+**Stop / nonclaim:** No v1.7.2 equivalence, physical provider, H0 normalization, retuning or unrestricted output; prior spec log-state versus executed z-state preserved. Public CI does not contain the private notebook/oracle.
 
 ### HIST-003-GALAXY
 

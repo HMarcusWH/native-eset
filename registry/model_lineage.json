@@ -15,9 +15,18 @@
     {
       "admission": "NOT_AUTHORIZED_BY_THIS_BOOTSTRAP",
       "backend_id": "legacy-june-gd-variable-f",
-      "mode": "ARCHIVED_GD_601_ROW_CANDIDATE",
+      "mode": "HIST002_GD_EXTERNAL_SOURCE_REGRESSION_IMPLEMENTED_REVIEW_PENDING",
       "no_parameter_only_to_native": true,
-      "theory_identity": "HISTORICAL_VARIABLE_F"
+      "theory_identity": "HISTORICAL_VARIABLE_F",
+      "finite_model_id": "GD-RC-BASELINE-01-JUNE27-EXECUTED-Z-BVP",
+      "historical_data_role": "REGRESSION_NOT_HELD_OUT",
+      "source_notebook_sha256": "a0380d6584c022349c6e59201fae3efb09b91a9b8b5a6b2f66f3d425aa2e099f",
+      "original_grid_csv_sha256": "998a868d75e20335806f297093c66f56658f11b1030648665a50ad280ed2cf12",
+      "implementation": "native_eset.historical.hist002_gd.LegacyGDBackend",
+      "provider_blocking_watches": [
+        "G_D_SOL_A_LOW_DENOMINATOR_MARGIN_FLAG",
+        "G_D_SOL_A_GRAVITY_DRIFT_FLAG"
+      ]
     },
     {
       "admission": "NOT_AUTHORIZED_BY_THIS_BOOTSTRAP",
