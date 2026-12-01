@@ -15,7 +15,7 @@
     {
       "admission": "NOT_AUTHORIZED_BY_THIS_BOOTSTRAP",
       "backend_id": "legacy-june-gd-variable-f",
-      "mode": "HIST002_GD_EXTERNAL_SOURCE_REGRESSION_MERGED_POSTMERGE_CI_PENDING",
+      "mode": "HIST002_GD_EXTERNAL_SOURCE_REGRESSION_MERGED_ARCHIVE_VERIFIED",
       "no_parameter_only_to_native": true,
       "theory_identity": "HISTORICAL_VARIABLE_F",
       "finite_model_id": "GD-RC-BASELINE-01-JUNE27-EXECUTED-Z-BVP",
@@ -31,7 +31,7 @@
     {
       "admission": "NOT_AUTHORIZED_BY_THIS_BOOTSTRAP",
       "backend_id": "native-v1.7.2-one-map",
-      "mode": "P1R_FROZEN_INTERNAL_BACKGROUND_REGRESSION_IMPLEMENTED_REVIEW_PENDING",
+      "mode": "P1R_FROZEN_INTERNAL_BACKGROUND_REGRESSION_MERGED_POSTMERGE_CI_PENDING",
       "no_parameter_only_to_native": false,
       "theory_identity": "NATIVE_ESET_V172",
       "finite_model_id": "eset:instance:vc1-base-mem-p1r-cdm-v0.1",
@@ -47,6 +47,26 @@
       "mode": "ANALYTIC_AND_NUMERICAL_REFERENCE_CONTROL",
       "no_parameter_only_to_native": true,
       "theory_identity": "GR_LCDM_REFERENCE"
+    },
+    {
+      "backend_id": "native-v1.7.2-one-map-lower-baryon-successor",
+      "theory_identity": "NATIVE_ESET_V172",
+      "mode": "P1R_SUCCESSOR_SOURCE_DERIVED_INTERNAL_EXECUTION_REVIEW_PENDING",
+      "admission": "NOT_AUTHORIZED_BY_THIS_BOOTSTRAP",
+      "recorded_finite_instance": "eset:instance:p1r-rerooted-lowerbaryon-successor-2026-09-26",
+      "recorded_candidate_identity_sha256": "110d6d25fc8fe01132f686706e4ec8fd8c574972672aa1e708e82b557be2c0d2",
+      "original_identity_payload_verified": false,
+      "original_trajectory_recovered": false,
+      "adapter_scientific_identity_sha256": "7a85b12893936069ee5f377f4136cd026fdf3aead63d7c5a8ecad1ef842e3306",
+      "derived_core_sha256": "60244895d8898ae3da455723eef81a871590a4fd98c08bbe6b079d036834993b",
+      "derived_family_sha256": "26801e9df2ccd6c8770a2e44fd43f4bc84cfe0f0b62329208208de17cb88eed7",
+      "parent_candidate_identity_sha256": "50ad36b0d0cfb008dcf3bd15a4e3b1c608cb00282eb640a460f348abad2ce9ef",
+      "source_archive_sha256": "bd012cab32cc3023196eb0f870781e8517afb31346e33c41d5201f9531993d21",
+      "implementation": "native_eset.backends.v172_successor.NativeV172SuccessorBackend",
+      "data_role": "CALIBRATION_CONDITIONED_INTERNAL_EXECUTION_NOT_HELD_OUT",
+      "D_over_H_validation_weight": 0,
+      "conventional_cdm_retained": true,
+      "downstream_authority_inherited": false
     }
   ],
   "schema": "NATIVE_ESET_MODEL_LINEAGE_V1"

@@ -1,5 +1,8 @@
 # Native ESET — research repository
 
+**1 December 2026 implementation checkpoint (nonpromoting):** PR #73 merged into `b2fa7e5f96e11071c696ead20340c40054be3b18`; exact-main CI/archive remain pending. PR #72 exact-main archival/readback is complete. New [successor integration contract](docs/NATIVE001_SUCCESSOR_INTEGRATION.md): Source-derived internal successor campaign 31/31 original gates, 5/5 homogeneous controls, 2201x48 newly generated. Exact archived STEP11 trajectory and identity payload NOT_RECOVERED. Sealed recorded graph identity and new adapter identity remain distinct; D/H validation weight zero. No provider or downstream authority inheritance.
+
+
 **1 December 2026 implementation checkpoint:** PR #72 historical GD merged into `69beeeae6b42b010490e66216ba4737ed3bb1912`; postmerge CI/archive remain pending. The frozen native P1R internal background adapter is now implemented in this candidate, see [integration contract](docs/NATIVE001_P1R_INTEGRATION.md). Exact VC1 archive and original fixed-mass Radau replay (2,201 × 48; 105,648 binary64 equal locally). Prior segmented original 31/31 acceptance, new homogeneous off controls, strict dedicated CLI and fresh receipt verification. No current physical-output admission; conventional CDM retained. Independent external review and full CI remain outstanding.
 
 
