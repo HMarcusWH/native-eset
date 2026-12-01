@@ -113,13 +113,27 @@ def test_historical_status_and_doctor_do_not_claim_modern_physics() -> None:
     assert set(hist["observables"]) == {
         "historical_rotation_lensing_regression", "historical_setA_portability",
     }
-    assert "CURRENT_NATIVE_ESET_PHYSICS_NOT_IMPLEMENTED" in status["science_status"]
+    assert status["science_status"] == "HISTORICAL_AND_FROZEN_P1R_INTERNAL_BACKGROUND_REGRESSIONS_ONLY"
     assert status["physical_outputs_authorized"] == []
+    native = status["backend_capabilities"]["native-v1.7.2-one-map"]
+    assert native == {
+        "executable": True,
+        "observables": ["p1r_frozen_internal_background_regression"],
+        "role": "P1R_INTERNAL_BACKGROUND_REGRESSION_ONLY_NOT_PHYSICAL_PROVIDER",
+    }
     doctor = parsed(cmd("doctor"))
     assert doctor["hist001_executable_registered"] is True
     assert doctor["hist001_external_source"] == "NOT_CHECKED_SOURCE_ROOT_NOT_SUPPLIED"
     verified = parsed(cmd("doctor", "--historical-source-root", str(SOURCE)))
     assert verified["hist001_external_source"]["frozen_files"] == 46
     assert verified["hist001_external_source"]["source_preflight_is_execution"] is False
-    assert verified["native_ESET_physics"] == "NOT_IMPLEMENTED"
-    assert CAPABILITIES["native-v1.7.2-one-map"].executable is False
+    assert verified["hist001_external_source"]["physical_provider_admitted"] is False
+    assert verified["hist001_external_source"]["current_native_v172_equivalence_proved"] is False
+    for report in (doctor, verified):
+        assert report["native_ESET_physics"] == "P1R_INTERNAL_BACKGROUND_REGRESSION_EXTERNAL_SOURCE_ONLY"
+        assert report["native_p1r_executable_registered"] is True
+    assert verified["package_sha256"] == doctor["package_sha256"]
+    cap = CAPABILITIES["native-v1.7.2-one-map"]
+    assert cap.executable is True
+    assert cap.observables == tuple(native["observables"])
+    assert cap.model_role == native["role"]
