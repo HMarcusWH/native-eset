@@ -140,8 +140,49 @@
 
 - Title: STEP_14_R30_Rerooted_Successor_PRIMAT_p_Transport_2026-09-26
 - Location: Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1
-- SHA-256: NOT_PINNED_BY_THIS_AUDIT
-- Evidence: OUTPUT_CHUNKS_AND_REPORT_LOCATED; original producer not located in bounded search; do not confuse later PRIMAT upstream tests with R30 source replay
+- SHA-256: `2425b962dc4b7ac345f0955f9613cc150601154c216764c2ed84944b764170d8`
+- Evidence: RAW_STEP14_REPORT_AND_MERGE_STDOUT_VERIFIED; original successor executable/full nuisance response oracle not recovered; new source-derived execution via R31 distinct. MERGE_STDOUT SHA 1046350d476fbc51ccd03fc0b615538bb91aff0678a03d16a07d0ba10d19834f
+- Key members or identifiers: `R30_Rerooted_Successor_Provider_Audit_Report_v0_1.md`; `MERGE_STDOUT.txt`
+
+### R31-BG8
+
+- Title: Native_ESET_Round16_Round14R31_BG8_Mass7_Richardson_Tail_Resolution_Audit_v0_1.zip
+- Location: Authorized Drive R31 release 1LLrvD3b26HSqGfMKVTJSfLn98cX0Qjhs
+- SHA-256: `52e3cfeecb16f1f5b86bd3f2f6d8db8c8f847d002a48b14ab296b81f32a954cf`
+- Evidence: RAW_ARCHIVE_17_HASHES_PLUS_NESTED_R14_23_HASHES; exact PRIMAT wheel; fresh parent/successor execution and archived parent response comparison passed
+- Key members or identifiers: `source/r31_bridge_base.py`; `source/r31_mass7_extend.py`; `inputs/primat-0.3.3-exact-commit.whl`; `inputs/R30_ESET_Background_PRIMAT_p_Robust_Envelope_Execution_v0_1.json`
+
+### R32-BG8
+
+- Title: Native_ESET_Round16_Round14R32_BG8_Physical_Abundance_Authority_Admission_v0_1.zip
+- Location: Authorized Drive R32 release 1Gafo5dAw4WjdEb5AUDxp1U6FX8SIeZfe
+- SHA-256: `3cc43bf7e7a0c3b764ad2ad9f921893cdaa273d647f8a0959c1b5938225e64e7`
+- Evidence: RAW_ARCHIVE_16_HASHES; original parent scoped composition reference, no new admission
+- Key members or identifiers: `results/BG8_Current_BBN_Composition_Authority_v0_1.json`
+
+### R6-BG8
+
+- Title: Native_ESET_Round16_Round14R6_BG8_Predecoupling_Weak_History_Internal_Bridge_v0_1.zip
+- Location: Authorized Drive R6 release 1oTx_yDCyVG5gorihTN221CyrqC55bGLl
+- SHA-256: `ce07fe91dfa0fc321cc582e6bbbddcb02515e09e82eca8bd2d5c3fde7a58f1b3`
+- Evidence: RAW_ARCHIVE_6_HASHES; inherited conditional Xn at N=-22 only; predecoupling campaign not reexecuted
+- Key members or identifiers: `BG8_Predecoupling_Weak_History_Execution_Audit_v0_1.json`
+
+### STEP12-BG8
+
+- Title: BG8_Rerooted_LowerBaryon_Successor_Replay_Report_v0_1.md
+- Location: Authorized Drive STEP12 report 1oeYwxFBfRoqjm70UgaGcBbbww5dgzhe1
+- SHA-256: `e2187aa2a404ad78e495e233bf834194db8101011db1249f83888d6df75a9785`
+- Evidence: RAW_REPORT_VERIFIED; fresh conditional successor weak handoff agrees; historical R14 AlterBBN central crosscheck distinct
+- Key members or identifiers: Report only
+
+### STEP15-BG8
+
+- Title: BG8_Rerooted_Successor_Physical_Abundance_Authority_Report_v0_1.md
+- Location: Authorized Drive STEP15 report 1X6mXmWeh78TMNuqtyXRlrtBmJTxr8P8T
+- SHA-256: `b93cb090c9ebc3533a6d50ba31b2884bacfb9374df85ecafc539d6aed67bdfbf`
+- Evidence: RAW_REPORT_VERIFIED; historical scoped authority retained on original identity, no inheritance
+- Key members or identifiers: Report only
 
 ### STEP15-16
 

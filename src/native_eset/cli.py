@@ -47,7 +47,16 @@ def _parser() -> argparse.ArgumentParser:
     successor.add_argument("--successor-source-root",required=True,help="Exact sealed branches partition and STEP11 report")
     successor.add_argument("--out",default="runs")
     successor.add_argument("--strict",action="store_true",required=True)
-    vr.add_argument("--source-archive",default=None,help="Exact VC1 archive for parent or successor P1R receipts")
+    bg8=native_sub.add_parser("bg8",help="Pinned R31 PRIMAT internal composition/response campaign")
+    bg8.add_argument("--source-archive",required=True,help="Exact VC1 archive")
+    bg8.add_argument("--bg8-source-root",required=True,help="Exact R31/R32/R6 archives and successor reports")
+    bg8.add_argument("--instance",required=True,choices=("parent","successor"))
+    bg8.add_argument("--successor-source-root",default=None)
+    bg8.add_argument("--out",default="runs")
+    bg8.add_argument("--strict",action="store_true",required=True)
+    vr.add_argument("--bg8-source-root",default=None,help="Exact BG8 external sources for BG8 receipts only")
+    vr.add_argument("--instance",choices=("parent","successor"),default=None,help="Required only for BG8 receipts")
+    vr.add_argument("--source-archive",default=None,help="Exact VC1 archive for P1R or BG8 receipts")
     vr.add_argument("--successor-source-root",default=None,help="Exact successor authority files for successor receipts only")
     hist=sub.add_parser("historical",help="Source-locked historical regressions, NOT Native ESET physical predictions")
     hist_sub=hist.add_subparsers(dest="historical_command",required=True)
@@ -172,11 +181,20 @@ def _verify_receipt(args: argparse.Namespace) -> None:
     if not isinstance(record, dict):
         raise ValueError("receipt must be a JSON object with a supported exact schema")
     schema = record.get("schema")
-    if schema not in {"NATIVE_ESET_P1R_RECEIPT_V1", "NATIVE_ESET_P1R_SUCCESSOR_RECEIPT_V1"} and args.source_archive is not None:
-        raise ValueError("--source-archive is only for P1R receipts")
-    if schema != "NATIVE_ESET_P1R_SUCCESSOR_RECEIPT_V1" and args.successor_source_root is not None:
-        raise ValueError("--successor-source-root is only for successor receipts")
-    if schema == "NATIVE_ESET_P1R_SUCCESSOR_RECEIPT_V1":
+    bg8_schema = "NATIVE_ESET_BG8_R31_INTERNAL_RECEIPT_V1"
+    if schema != bg8_schema and (args.bg8_source_root is not None or args.instance is not None):
+        raise ValueError("--bg8-source-root and --instance are only for BG8 receipts")
+    if schema not in {"NATIVE_ESET_P1R_RECEIPT_V1", "NATIVE_ESET_P1R_SUCCESSOR_RECEIPT_V1", bg8_schema} and args.source_archive is not None:
+        raise ValueError("--source-archive is only for P1R receipts or BG8 receipts")
+    if schema not in {"NATIVE_ESET_P1R_SUCCESSOR_RECEIPT_V1", bg8_schema} and args.successor_source_root is not None:
+        raise ValueError("--successor-source-root is only for successor receipts or BG8 receipts")
+    if schema == bg8_schema:
+        if not args.source_archive or not args.bg8_source_root or not args.instance or args.source_root is not None:
+            raise ValueError("BG8 receipt requires --source-archive, --bg8-source-root, --instance; forbids --source-root")
+        from native_eset.backends.bg8_primat import verify_bg8_receipt
+        emit(verify_bg8_receipt(args.source_archive,args.bg8_source_root,args.instance,receipt,
+                                successor_source_root=args.successor_source_root,expected_sha256=args.expected_sha256))
+    elif schema == "NATIVE_ESET_P1R_SUCCESSOR_RECEIPT_V1":
         if not args.source_archive or not args.successor_source_root or args.source_root is not None:
             raise ValueError("successor receipt requires exact --source-archive and --successor-source-root; forbids --source-root")
         from native_eset.backends.v172_successor import successor_identity, verify_successor_receipt
@@ -219,6 +237,7 @@ def main() -> int:
                   "backend_capabilities":{k:{"executable":v.executable,"observables":list(v.observables),
                                              "role":v.model_role} for k,v in sorted(CAPABILITIES.items())},
                   "native_successor_scope":"SOURCE_DERIVED_INTERNAL_EXECUTION_ONLY_NOT_HISTORICAL_ORACLE_REPLAY",
+                  "bg8_scope":"PINNED_R31_INTERNAL_COMPOSITION_RESPONSE_NOT_PROVIDER",
                   "physical_outputs_authorized":[]})
         elif args.command=="doctor":
             from native_eset.graph.resolver_adapter import approved_lock
@@ -240,6 +259,8 @@ def main() -> int:
                   "native_p1r_executable_registered": CAPABILITIES["native-v1.7.2-one-map"].executable,
                   "native_p1r_successor_executable_registered": CAPABILITIES["native-v1.7.2-one-map-lower-baryon-successor"].executable,
                   "native_p1r_successor_oracle_recovered": False,
+                  "bg8_internal_executable_registered": CAPABILITIES["native-bg8-primat-r31-internal"].executable,
+                  "bg8_physical_provider_admitted": False,
                   "GitHub_CI": "NOT_VERIFIED_BY_LOCAL_DOCTOR"})
         elif args.command=="control":
             ctl=FlatGRLambdaCDM()
@@ -263,6 +284,12 @@ def main() -> int:
                 from native_eset.backends.v172_successor import successor_identity, run_successor
                 root=Path(args.successor_source_root)
                 emit(run_successor(archive,root,successor_identity(archive,root),Path(args.out)))
+            elif args.native_command=="bg8":
+                from native_eset.backends.bg8_primat import run_bg8
+                result=run_bg8(archive,args.bg8_source_root,args.instance,args.out,successor_source_root=args.successor_source_root)
+                emit(result)
+                if not result["numerical_gates_pass"] or not result["archived_comparison_pass"]:
+                    return 2
             else:
                 raise ValueError("unsupported native command")
         elif args.command=="graph":return _graph(args)
@@ -275,7 +302,7 @@ def main() -> int:
             category = "NUMERICAL_NONCONVERGENCE"
         elif type(exc).__name__ in {"GraphIntegrityError", "ReceiptIntegrityError",
                                     "HistoricalReceiptIntegrityError", "HistoricalSourceIntegrityError", "HistoricalGDIntegrityError",
-                                    "P1RIntegrityError", "SuccessorIntegrityError"}:
+                                    "P1RIntegrityError", "SuccessorIntegrityError", "BG8IntegrityError"}:
             category = "INTEGRITY_FAILURE"
         elif type(exc).__name__ == "InvalidHistoricalRunSpec":
             category = "INVALID_HISTORICAL_SPEC"

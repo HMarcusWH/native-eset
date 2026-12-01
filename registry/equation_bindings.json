@@ -62,6 +62,17 @@
       "equation_source_sha256": "9ce8b93036fb145a18666d4d54f74b90141faf1849ab33e5dbbab12e989b43d4",
       "theory_id": "NATIVE_ESET_V172",
       "unit_output": "H/H_star, source-anchored internal unit only"
+    },
+    {
+      "equation_id": "native:vc1:bg8:r31:source-native-primat-internal-network",
+      "frame": "NATIVE_V172_EINSTEIN_FIXED_MP",
+      "implementation": "native_eset.backends.bg8_primat.replay_bg8",
+      "implementation_status": "EXECUTABLE_INTERNAL_SOURCE_DERIVED_BG8_EXTERNAL_SOURCE_ONLY",
+      "source_path": "src/native_eset/backends/bg8_primat.py",
+      "source_sha256": "2830e683f2d5b4320941df788b77214fc626443001b299ddcc2b0f34bdcca4e0",
+      "equation_source_sha256": "0472d21a22db3e7af7cd7597694418a00230926c80ab208bc519a8692862a43c",
+      "theory_id": "NATIVE_ESET_V172",
+      "unit_output": "internal nuclear abundance ratios and local linearized log-gradient norms"
     }
   ],
   "schema": "NATIVE_ESET_EQUATION_BINDINGS_V1"

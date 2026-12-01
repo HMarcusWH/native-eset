@@ -31,7 +31,7 @@
     {
       "admission": "NOT_AUTHORIZED_BY_THIS_BOOTSTRAP",
       "backend_id": "native-v1.7.2-one-map",
-      "mode": "P1R_FROZEN_INTERNAL_BACKGROUND_REGRESSION_MERGED_POSTMERGE_CI_PENDING",
+      "mode": "P1R_FROZEN_INTERNAL_BACKGROUND_REGRESSION_MERGED_ARCHIVE_VERIFIED",
       "no_parameter_only_to_native": false,
       "theory_identity": "NATIVE_ESET_V172",
       "finite_model_id": "eset:instance:vc1-base-mem-p1r-cdm-v0.1",
@@ -51,7 +51,7 @@
     {
       "backend_id": "native-v1.7.2-one-map-lower-baryon-successor",
       "theory_identity": "NATIVE_ESET_V172",
-      "mode": "P1R_SUCCESSOR_SOURCE_DERIVED_INTERNAL_EXECUTION_REVIEW_PENDING",
+      "mode": "P1R_SUCCESSOR_SOURCE_DERIVED_INTERNAL_EXECUTION_MERGED_POSTMERGE_CI_PENDING",
       "admission": "NOT_AUTHORIZED_BY_THIS_BOOTSTRAP",
       "recorded_finite_instance": "eset:instance:p1r-rerooted-lowerbaryon-successor-2026-09-26",
       "recorded_candidate_identity_sha256": "110d6d25fc8fe01132f686706e4ec8fd8c574972672aa1e708e82b557be2c0d2",
@@ -67,6 +67,26 @@
       "D_over_H_validation_weight": 0,
       "conventional_cdm_retained": true,
       "downstream_authority_inherited": false
+    },
+    {
+      "backend_id": "native-bg8-primat-r31-internal",
+      "theory_identity": "NATIVE_ESET_V172",
+      "mode": "BG8_SOURCE_DERIVED_INTERNAL_COMPOSITION_RESPONSE_REVIEW_PENDING",
+      "admission": "NOT_AUTHORIZED_BY_THIS_BOOTSTRAP",
+      "parent_background_adapter_identity_sha256": "7779f64815791ef3e69e2c89e7231facd119b256dd8a89610ae764d660d44df7",
+      "successor_background_adapter_identity_sha256": "7a85b12893936069ee5f377f4136cd026fdf3aead63d7c5a8ecad1ef842e3306",
+      "original_successor_recorded_identity_sha256": "110d6d25fc8fe01132f686706e4ec8fd8c574972672aa1e708e82b557be2c0d2",
+      "original_successor_payload_verified": false,
+      "original_step14_full_oracle_recovered": false,
+      "source_archive_sha256": "52e3cfeecb16f1f5b86bd3f2f6d8db8c8f847d002a48b14ab296b81f32a954cf",
+      "primat_commit": "4bf97d5082eee54b9df50d88f43182bb651fea80",
+      "primat_wheel_sha256": "43e835865331ac93322907a2a5ff531ccf2163b43c9b8b94f0c75012f1f3d4ee",
+      "implementation": "native_eset.backends.bg8_primat.replay_bg8",
+      "data_role": "CALIBRATION_CONDITIONED_INTERNAL_EXECUTION_NOT_HELD_OUT",
+      "D_over_H_validation_weight": 0,
+      "conventional_cdm_retained": true,
+      "downstream_authority_inherited": false,
+      "cross_reaction_covariance": "UNKNOWN_NOT_ZERO"
     }
   ],
   "schema": "NATIVE_ESET_MODEL_LINEAGE_V1"
