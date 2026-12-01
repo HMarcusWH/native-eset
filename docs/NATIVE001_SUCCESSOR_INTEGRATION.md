@@ -1,0 +1,41 @@
+# NATIVE-001-SUCCESSOR — source-derived lower-baryon background execution
+
+**1 December 2026. Nonpromoting bounded software candidate.** Base main `b2fa7e5f96e11071c696ead20340c40054be3b18`, tree `943539c66ba6d81192f67d0455208f2321e65ce2`. PR #73 is merged; its exact-head 7/7 checks passed, and PR #72 exact-main archive/readback is recorded. PR #73 exact-main workflow [46649693473](https://github.com/HMarcusWH/native-eset/actions/runs/46649693473) and new archive/readback remain outstanding. This candidate may be reviewed but not treated as an accepted release.
+
+## Source and scientific identity
+
+The original VC1 archive (1,491,961 bytes, SHA `bd012cab32cc3023196eb0f870781e8517afb31346e33c41d5201f9531993d21`) and nine individually required members are verified by the unchanged parent adapter. The original 30,013-byte Python producer SHA is `4fcb69bd02f3a7d80a152ddd68b550b2922fcd1cce0c5574f1f9c30cc2b8c055`. Dependencies remain NumPy 2.3.5 / SciPy 1.17.0.
+
+The external successor authority directory must supply exactly the pinned bytes (additional directory entries are not used):
+
+- Sealed v0.16.39 `branches.jsonl`, 42,351 bytes, SHA `1db3c8e89eefba7475d77cbe99457c02fd3dca4e0140105970b9a6e5745a26e6`, locatable by the existing graph lock. Only this partition is checked in this execution; this is NOT full graph/resolver replay.
+- Original STEP11 normalization report, 1,473 bytes, SHA `7893c70fcfa02ca9abec1a4527818d4f6ebf3696689335b2554418383a770627`, authorized Drive / STEP_11_P1R_LowerBaryon_Successor_Normalization_2026-09-25.
+
+The exact sealed graph record identifies `eset:instance:p1r-rerooted-lowerbaryon-successor-2026-09-26`, recorded identity `110d6d25fc8fe01132f686706e4ec8fd8c574972672aa1e708e82b557be2c0d2`. The STEP11 locator has no ZIP ID; bounded folder/name searches recovered the report but not the original identity payload, executable wrapper or complete trajectory. The adapter does **not** recompute or claim equality to that original identity. Its independently derived scientific identity is `7a85b12893936069ee5f377f4136cd026fdf3aead63d7c5a8ecad1ef842e3306`, family `26801e9df2ccd6c8770a2e44fd43f4bc84cfe0f0b62329208208de17cb88eed7`, core `60244895d8898ae3da455723eef81a871590a4fd98c08bbe6b079d036834993b`. The graph remains unchanged. The parent finite identity and implementation remain byte-preserved. The source family hash includes the parameter registry, so it must be recomputed, not inherited.
+
+Only rho_b_0=0.13264757549 and the normalized scalar mass differ from parent. Recorded binary64 mass 0.2785311194501363 (0x1.1d374303d3904p-2) is used for the finite-grid execution; the original fresh root is independently reexecuted (0.27853111945013626, 0x1.1d374303d3903p-2 locally). This one-ULP difference is preserved. The log-space root comparison uses the original Brent absolute and relative tolerances 2e-12; the finite report/endpoint comparison is a separate 1e-10 engineering check, not a certified continuum bound. No retuning or arbitrary overrides. D/H selected rho_b_0; validation weight is zero. Retain the same conventional CDM, thermal history and pressure-only MEM law. No BG8/P2/P3 authority is inherited.
+
+## Execution
+
+The wrapper invokes the exact original SHA-locked source. It supplies the fixed successor Parameters object, executes the original family construction and root normalization, and then evaluates the unchanged original main statements through all 31 gate expressions at the recorded graph mass. It stops before the original summary/output writer. The source-derived family/core digest is independently computed and compared with original serialization. This is execution of trusted pinned source, not a sandbox and not caller-selected code. The original diagnostic fixed-parent-mass branch is separately solved and remains diagnostic only. Independent differentiated constraint/continuity, density rebound, entropy and five homogeneous recovery controls also run. No later 99-point root/thermal hardening claim or mathematical root uniqueness theorem.
+
+```bash
+python -m pip install '.[p1r]'
+python -m native_eset native p1r-successor --source-archive /secure/VC1.zip --successor-source-root /secure/step11 --out /work/successor-runs --strict
+python -m native_eset verify --source-archive /secure/VC1.zip --successor-source-root /secure/step11 --receipt /work/successor-runs/p1r-successor-<run-id>/receipt.json --expected-sha256 <printed-digest>
+```
+
+Receipts bind exact derived core/identity, recorded source reference, source archive/member hashes, graph partition and STEP11 report hashes, full package code digest, environment and complete output file bytes. A new complete campaign (including root, scan, original gates and controls) verifies the receipt; no overwriting, self-rehashed claim or output substitution. Receipt schema is distinct from parent, historical and GR controls. The generic RUN-000 interface still rejects dedicated internal backends. Legacy parent status fields are retained for compatibility; explicit successor scope and registration fields report the new source-derived execution, not archived regression or provider admission.
+
+## Bounded local evidence
+
+- Fresh Linux CPython 3.13.5 / NumPy 2.3.5 / SciPy 1.17.0: 2201 × 48 newly generated cells; original successor oracle comparison NOT_RUN_ORACLE_NOT_RECOVERED. Fresh root and recorded-mass H(0)=0.9999999999999559; fixed-parent-mass H(0)=0.9968368978672654. Original 25-point scan strictly increasing with one sampled sign crossing; max relative H difference early N<=-18 zero; full 0.003163102132690693. Actual density rebound max ratio error 2.220446049250313e-16.
+- All original 31/31 gates pass; five homogeneous off-controls pass (max constraint/h residual 6.661338147750939e-16). Radau–DOP853 endpoint max 9.494210972960104e-13, Radau–RK4 9.520509380855913e-13, RK4 refinement 3.5083047578154947e-14.
+- Original Friedmann 4.393459362939768e-16, total Bianchi 1.8253592766760074e-15, full MEM 7.14329204129632e-20, material work 1.296807167853665e-15, thermal continuity 8.5339244073957e-12. Differentiated constraint/continuity retains the finite thermal interpolation defect (5.044458459219318e-12 normalized continuity). Entropy correction 0.016034801104274278. All original thresholds retained.
+- Source-free combined targeted suite 27 passed / 9 intentionally skipped; authorized sources combined targeted suite 36/36 passed, including parent/child/fixed-mass identity substitution rejection and full fresh receipt verification. Synthetic receipt mechanics tests are not physical execution. Parent rerun independently reproduced 105,648/105,648 binary64-equal original cells, zero scaled difference. Parent module SHA unchanged.
+- Local installed wheel contains all 67 expected package .py/.json source files byte-identically, source tree digest `c8854242377890c199fda5828827d4a3ec38a653e87ba121d7de1c540b178105`. Isolated installed CLI outside checkout produced trajectory and acceptance bytes identical to first fresh execution, then verified with full fresh campaign and external receipt digest `0fed3166ecc783862b336974f3e143ef5aaacdc991cee8744ab01484bc98fa03` (locator only). First missing-dependency attempt failed closed exit 2 with no run; pinned libraries supplied through explicit base site path. Local wheel README metadata is minimal, not final repo distribution. No original protected bytes, sealed graph bytes, generated scientific tables or private receipts are published.
+- Full repository Ruff and CI not executed locally. New exact-head CI and software review, preceding #73 exact-main CI and archive/readback, and original STEP11 oracle/payload recovery remain separate. Existing graph scientific/provider/validation blockers and external review accounting remain open.
+
+## Next dependency
+
+Recover original R30 PRIMAT producer and nuisance responses; reconcile its historical successor identity and trajectory against this derived execution before any downstream authority binding. R14 AlterBBN-central crosscheck is not R30. Correlations UNKNOWN_NOT_ZERO; D/H zero validation weight. Do not copy parent composition, or the prior STEP15/16 authority across this new runtime identity. Keep P2 and P3 physical output gates blocked.

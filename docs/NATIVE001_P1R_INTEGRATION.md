@@ -1,5 +1,8 @@
 # NATIVE-001-P1R — frozen VC1 current-native background integration
 
+**1 December 2026 implementation checkpoint (nonpromoting):** PR #73 merged into `b2fa7e5f96e11071c696ead20340c40054be3b18`; exact-main CI/archive remain pending. PR #72 exact-main archival/readback is complete. New [successor integration contract](NATIVE001_SUCCESSOR_INTEGRATION.md): Source-derived internal successor campaign 31/31 original gates, 5/5 homogeneous controls, 2201x48 newly generated. Exact archived STEP11 trajectory and identity payload NOT_RECOVERED. Sealed recorded graph identity and new adapter identity remain distinct; D/H validation weight zero. No provider or downstream authority inheritance.
+
+
 **1 December 2026. Nonpromoting bounded software candidate.** Base main `69beeeae6b42b010490e66216ba4737ed3bb1912`, exact base tree `39eb07864d50a94974428ca6df40c80b56e31bf2`. Historical variable-F GD and the current fixed-MP one-map VC1 candidate are distinct. The controlling graph is read-only v0.16.39; this PR does not mutate any scientific verdict, output admission, F7 holdout, provider normalization or validation flag.
 
 ## Exact source contract

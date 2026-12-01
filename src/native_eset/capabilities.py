@@ -29,6 +29,10 @@ CAPABILITIES = MappingProxyType({
         ("historical_gd_background_regression",), "HIST002_GD_HISTORICAL_REGRESSION_ONLY_NOT_PHYSICAL_PROVIDER"),
     "native-v1.7.2-one-map": Capability("native-v1.7.2-one-map", "NATIVE_ESET_V172", True,
         ("p1r_frozen_internal_background_regression",), "P1R_INTERNAL_BACKGROUND_REGRESSION_ONLY_NOT_PHYSICAL_PROVIDER"),
+    "native-v1.7.2-one-map-lower-baryon-successor": Capability(
+        "native-v1.7.2-one-map-lower-baryon-successor", "NATIVE_ESET_V172", True,
+        ("p1r_successor_internal_background_execution",),
+        "P1R_SUCCESSOR_SOURCE_DERIVED_INTERNAL_EXECUTION_ONLY_NOT_PHYSICAL_PROVIDER"),
 })
 
 

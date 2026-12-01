@@ -124,8 +124,17 @@
 
 - Title: P1R_LowerBaryon_Successor_Normalization_Report_v0_1.md
 - Location: Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1 / STEP_11_P1R_LowerBaryon_Successor_Normalization_2026-09-25
-- SHA-256: NOT_PINNED_BY_THIS_AUDIT
-- Evidence: REPORT_READ; rerooted successor 110d6d25fc8fe01132f686706e4ec8fd8c574972672aa1e708e82b557be2c0d2; original full successor replay outstanding
+- SHA-256: `7893c70fcfa02ca9abec1a4527818d4f6ebf3696689335b2554418383a770627`
+- Evidence: RAW_REPORT_VERIFIED_1473_BYTES; recorded graph successor identity 110d6d25fc8fe01132f686706e4ec8fd8c574972672aa1e708e82b557be2c0d2; original locator zip ID null; exact original wrapper, identity payload, trajectory not recovered; new source-derived execution separate.
+- Key members or identifiers: `Original STEP11 report; no original trajectory/payload recovered`
+
+### STEP11-GRAPH-BRANCHES
+
+- Title: Sealed graph v0.16.39 branches.jsonl
+- Location: Canonical graph source referenced by config/graph_snapshot.lock.json
+- SHA-256: `1db3c8e89eefba7475d77cbe99457c02fd3dca4e0140105970b9a6e5745a26e6`
+- Evidence: RAW_PARTITION_42351_BYTES_VERIFIED; unique FiniteInstance record identifies lower-baryon normalized successor; not full graph/resolver replay or original candidate-payload recomputation.
+- Key members or identifiers: `eset:instance:p1r-rerooted-lowerbaryon-successor-2026-09-26`
 
 ### R30
 

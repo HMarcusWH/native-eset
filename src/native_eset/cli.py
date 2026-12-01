@@ -42,7 +42,13 @@ def _parser() -> argparse.ArgumentParser:
     off=native_sub.add_parser("p1r-off-controls",help="Fixed homogeneous off-state diagnostic controls")
     off.add_argument("--source-archive",required=True)
     off.add_argument("--strict",action="store_true",required=True)
-    vr.add_argument("--source-archive",default=None,help="Exact VC1 archive for P1R receipts only")
+    successor=native_sub.add_parser("p1r-successor",help="Fixed lower-baryon successor, internal execution only")
+    successor.add_argument("--source-archive",required=True)
+    successor.add_argument("--successor-source-root",required=True,help="Exact sealed branches partition and STEP11 report")
+    successor.add_argument("--out",default="runs")
+    successor.add_argument("--strict",action="store_true",required=True)
+    vr.add_argument("--source-archive",default=None,help="Exact VC1 archive for parent or successor P1R receipts")
+    vr.add_argument("--successor-source-root",default=None,help="Exact successor authority files for successor receipts only")
     hist=sub.add_parser("historical",help="Source-locked historical regressions, NOT Native ESET physical predictions")
     hist_sub=hist.add_subparsers(dest="historical_command",required=True)
     j2141=hist_sub.add_parser("j2141",help="Frozen March 2026 J2141 and six-lens Set A regression")
@@ -166,9 +172,19 @@ def _verify_receipt(args: argparse.Namespace) -> None:
     if not isinstance(record, dict):
         raise ValueError("receipt must be a JSON object with a supported exact schema")
     schema = record.get("schema")
-    if schema != "NATIVE_ESET_P1R_RECEIPT_V1" and args.source_archive is not None:
+    if schema not in {"NATIVE_ESET_P1R_RECEIPT_V1", "NATIVE_ESET_P1R_SUCCESSOR_RECEIPT_V1"} and args.source_archive is not None:
         raise ValueError("--source-archive is only for P1R receipts")
-    if schema == "NATIVE_ESET_P1R_RECEIPT_V1":
+    if schema != "NATIVE_ESET_P1R_SUCCESSOR_RECEIPT_V1" and args.successor_source_root is not None:
+        raise ValueError("--successor-source-root is only for successor receipts")
+    if schema == "NATIVE_ESET_P1R_SUCCESSOR_RECEIPT_V1":
+        if not args.source_archive or not args.successor_source_root or args.source_root is not None:
+            raise ValueError("successor receipt requires exact --source-archive and --successor-source-root; forbids --source-root")
+        from native_eset.backends.v172_successor import successor_identity, verify_successor_receipt
+        archive=Path(args.source_archive)
+        root=Path(args.successor_source_root)
+        emit(verify_successor_receipt(archive,root,successor_identity(archive,root),receipt,
+                                      expected_sha256=args.expected_sha256))
+    elif schema == "NATIVE_ESET_P1R_RECEIPT_V1":
         if not args.source_archive or args.source_root is not None:
             raise ValueError("P1R receipt requires exact --source-archive and forbids --source-root")
         from native_eset.backends.v172 import frozen_identity, verify_p1r_receipt
@@ -202,6 +218,7 @@ def main() -> int:
                   "science_status":"HISTORICAL_AND_FROZEN_P1R_INTERNAL_BACKGROUND_REGRESSIONS_ONLY",
                   "backend_capabilities":{k:{"executable":v.executable,"observables":list(v.observables),
                                              "role":v.model_role} for k,v in sorted(CAPABILITIES.items())},
+                  "native_successor_scope":"SOURCE_DERIVED_INTERNAL_EXECUTION_ONLY_NOT_HISTORICAL_ORACLE_REPLAY",
                   "physical_outputs_authorized":[]})
         elif args.command=="doctor":
             from native_eset.graph.resolver_adapter import approved_lock
@@ -221,6 +238,8 @@ def main() -> int:
                   ),
                   "native_ESET_physics": "P1R_INTERNAL_BACKGROUND_REGRESSION_EXTERNAL_SOURCE_ONLY",
                   "native_p1r_executable_registered": CAPABILITIES["native-v1.7.2-one-map"].executable,
+                  "native_p1r_successor_executable_registered": CAPABILITIES["native-v1.7.2-one-map-lower-baryon-successor"].executable,
+                  "native_p1r_successor_oracle_recovered": False,
                   "GitHub_CI": "NOT_VERIFIED_BY_LOCAL_DOCTOR"})
         elif args.command=="control":
             ctl=FlatGRLambdaCDM()
@@ -238,8 +257,14 @@ def main() -> int:
             archive=Path(args.source_archive)
             if args.native_command=="p1r":
                 emit(run_frozen(archive,frozen_identity(archive),Path(args.out)))
-            else:
+            elif args.native_command=="p1r-off-controls":
                 emit(audit_off_controls(archive))
+            elif args.native_command=="p1r-successor":
+                from native_eset.backends.v172_successor import successor_identity, run_successor
+                root=Path(args.successor_source_root)
+                emit(run_successor(archive,root,successor_identity(archive,root),Path(args.out)))
+            else:
+                raise ValueError("unsupported native command")
         elif args.command=="graph":return _graph(args)
         return 0
     except (OSError, ValueError, RuntimeError, KeyError, TypeError, ArithmeticError, PermissionError) as exc:
@@ -250,7 +275,7 @@ def main() -> int:
             category = "NUMERICAL_NONCONVERGENCE"
         elif type(exc).__name__ in {"GraphIntegrityError", "ReceiptIntegrityError",
                                     "HistoricalReceiptIntegrityError", "HistoricalSourceIntegrityError", "HistoricalGDIntegrityError",
-                                    "P1RIntegrityError"}:
+                                    "P1RIntegrityError", "SuccessorIntegrityError"}:
             category = "INTEGRITY_FAILURE"
         elif type(exc).__name__ == "InvalidHistoricalRunSpec":
             category = "INVALID_HISTORICAL_SPEC"

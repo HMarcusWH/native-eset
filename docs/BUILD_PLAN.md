@@ -21,8 +21,8 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 | HIST-002-RTA | HIST-002 | SOURCE_RECOVERY | RELEASE-001 |
 | HIST-002-GD | HIST-002 | INTEGRATED | RELEASE-001 |
 | HIST-003-GALAXY | HIST-002 | SOURCE_RECOVERY | HIST-001 |
-| NATIVE-001-P1R | NATIVE-001 | REVIEW_PENDING | RELEASE-001 |
-| NATIVE-001-SUCCESSOR | NATIVE-001 | INTEGRATION_PENDING | NATIVE-001-P1R |
+| NATIVE-001-P1R | NATIVE-001 | INTEGRATED | RELEASE-001 |
+| NATIVE-001-SUCCESSOR | NATIVE-001 | REVIEW_PENDING | NATIVE-001-P1R |
 | CTRL-001 | CTRL-001 | IMPLEMENTATION_PENDING | RELEASE-001 |
 | MICRO-001-BG8 | MICRO-001 | SOURCE_RECOVERY | NATIVE-001-SUCCESSOR |
 | MICRO-001-P2 | MICRO-001 | INTEGRATION_PENDING | NATIVE-001-SUCCESSOR, MICRO-001-BG8 |
@@ -49,7 +49,7 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### RELEASE-001
 
-**Work:** PR #71 exact-main 46492725245 passed 6/6; independent six-ZIP 72/72-stage and 216/216-member audit and authenticated Drive archive/readback complete. PR #72 merged normally under explicit owner direction after exact-head 7/7 and fresh protected GD replay. Verify exact-new-main 46539585343 and immutable artifact/Drive readback; external review accounting remains open.
+**Work:** PR #72 exact-main 46539585343 passed 6/6 and its six-ZIP 72/72-stage and 216/216-member audit and authenticated Drive archive/readback are complete. PR #73 merged on exact repaired 7/7 green head. Verify exact-new-main 46649693473 and archive/readback; external review accounting remains open.
 
 **Existing source IDs:** GRAPH-01639, HIST001. See [source crosswalk](SOURCE_CROSSWALK.md).
 
@@ -57,7 +57,7 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 **Acceptance:** Exact SHA/tree, all required logs, independent artifact bytes/inventory, archive SHA and authorized Drive readback before pointer advance.
 
-**Stop / nonclaim:** G4b.1b remains the prior controlling fully verified release; PR #71 archive checkpoint is recorded separately. Do not promote scientific status or advance the controlling release before all applicable gates.
+**Stop / nonclaim:** G4b.1b remains the prior controlling fully verified release; #72 archived checkpoint recorded separately. No scientific promotion or release-pointer advance before all applicable gates.
 
 ### NAV-001
 
@@ -157,27 +157,27 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### NATIVE-001-P1R
 
-**Work:** Candidate implemented: exact external VC1 archive and source lock, fixed original P1R Radau backend, native CLI, whole-package immutable receipt, fresh replay, independent algebra and five homogeneous recovery controls.
+**Work:** Merged #73 after exact-head 7/7 and fresh protected parent replay; original solver and frozen identity retained. Exact-new-main CI/archives outstanding.
 
 **Existing source IDs:** V172, VC1, GRAPH-01639. See [source crosswalk](SOURCE_CROSSWALK.md).
 
 **Repository anchors:** `src/native_eset/backends/v172.py`, `src/native_eset/capabilities.py`, `src/native_eset/cli.py`, `src/native_eset/runner.py`, `tests/test_v172_p1r.py`, `registry/equation_bindings.json`, `registry/model_lineage.json`, `docs/NATIVE001_P1R_INTEGRATION.md`.
 
-**Acceptance:** Previous segmented original 31/31 gates; 105,648/105,648 binary64 exact trajectory; 18/18 local targeted tests, installed wheel cold replay, 5/5 homogeneous off controls. Full repository lint/CI, exact-head review and later 99-point root/thermal hardening replay remain distinct.
+**Acceptance:** Prior segmented original 31/31 and 18/18 targeted tests; exact-head 1346 passed, 10 skipped, 32 subtests per platform; fresh parent 105648/105648 binary64 exact. External review and later 99-point thermal/root replay remain separate.
 
 **Stop / nonclaim:** No provider, P3, physical observables, validation or CDM replacement; original root uniqueness not proved. Per-run receipt is fixed-mass Radau, not the full original campaign.
 
 ### NATIVE-001-SUCCESSOR
 
-**Work:** Recover rerooted lower-baryon successor implementation and normalization under its own identity, not parent copy.
+**Work:** Implemented separate source-derived lower-baryon backend using exact parent producer, sealed graph partition and STEP11 report. Reexecute original normalization, fixed-mass negative, original 31 gates, and five off controls; bind fresh receipts to derived identity.
 
-**Existing source IDs:** STEP11, VC1, STEP15-16. See [source crosswalk](SOURCE_CROSSWALK.md).
+**Existing source IDs:** STEP11, STEP11-GRAPH-BRANCHES, VC1, V172, GRAPH-01639, STEP15-16. See [source crosswalk](SOURCE_CROSSWALK.md).
 
-**Repository anchors:** `src/native_eset/backends/v172.py`, `registry/model_lineage.json`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+**Repository anchors:** `src/native_eset/backends/v172_successor.py`, `src/native_eset/backends/v172.py`, `src/native_eset/capabilities.py`, `src/native_eset/cli.py`, `tests/test_v172_successor.py`, `registry/equation_bindings.json`, `registry/model_lineage.json`, `docs/NATIVE001_SUCCESSOR_INTEGRATION.md`.
 
-**Acceptance:** rho_b0 0.13264757549; m_chi^2 about 0.2785311194501363; H(0)=1 original root rule, source-consistent all gates.
+**Acceptance:** Original graph mass 0.2785311194501363; fresh root 0.27853111945013626 one ULP difference preserved; H(0)=0.9999999999999559, all 31/31 and 5/5, 2201x48 fresh cells. 36/36 combined authorized-source tests, local installed-wheel full fresh verification. Original oracle and payload not recovered; exact-head CI, review, prior archive pending.
 
-**Stop / nonclaim:** D/H selected baryon normalization; zero heldout validation weight.
+**Stop / nonclaim:** Source-derived execution is not archived STEP11 full replay. Separate adapter identity; reconcile historical BG8/P2 identity before handoff; D/H zero validation weight, CDM retained, no provider or validation.
 
 ### CTRL-001
 
@@ -193,15 +193,15 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### MICRO-001-BG8
 
-**Work:** Recover original R30 successor PRIMAT producer and response ledger; integrate scoped BG8 under exact same identity.
+**Work:** Recover original R30 successor PRIMAT producer and response ledger; reconcile its original historical successor identity/trajectory with the new derived background before binding scoped BG8. Do not graft existing authority.
 
 **Existing source IDs:** R30, STEP15-16, STEP133, STEP137. See [source crosswalk](SOURCE_CROSSWALK.md).
 
-**Repository anchors:** `config/upstream_adapters.json`, `registry/model_lineage.json`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+**Repository anchors:** `config/upstream_adapters.json`, `registry/model_lineage.json`.
 
 **Acceptance:** 67 declared nuisance coordinates; existing scoped composition replay; uncertainty/cross-correlation limits, no new fitted validation.
 
-**Stop / nonclaim:** R30 source not found in bounded search; later PRIMAT fast/reference runs not R30. No generic custom-background NEVO claim.
+**Stop / nonclaim:** R30 original producer not found in bounded search; later PRIMAT fast/reference runs not R30. Original STEP11 identity payload/trajectory missing; no automatic BG8/P2 inheritance or generic custom-background NEVO claim.
 
 ### MICRO-001-P2
 
