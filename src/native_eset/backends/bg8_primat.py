@@ -108,7 +108,11 @@ def _zip_members(raw, *, max_total=64_000_000):
         require(len(infos) <= 5000 and len({i.filename for i in infos}) == len(infos), "duplicate or excessive ZIP members")
         require(sum(i.file_size for i in infos) <= max_total, "BG8 ZIP extraction budget exceeded")
         for i in infos:
-            require_relative_path(i.filename.rstrip("/"))
+            # ZipInfo.filename is already normalized (including Windows separators
+            # and NUL truncation). Validate the original name before using it.
+            raw_name = i.orig_filename
+            require_relative_path(raw_name[:-1] if raw_name.endswith("/") else raw_name)
+            require(raw_name == i.filename, "BG8 ZIP filename normalization denied")
             mode = (i.external_attr >> 16) & 0xFFFF
             require(not stat.S_ISLNK(mode), "BG8 ZIP symlink denied")
             if i.is_dir():

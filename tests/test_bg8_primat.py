@@ -40,11 +40,48 @@ def test_same_size_wrong_hash(tmp_path):
         bg8._pinned(tmp_path,n,pin)
 
 
-@pytest.mark.parametrize("name",["../escape.py","a/../../escape","/absolute.py","a\\b.py"])
+def _literal_zip_name(name):
+    """Place exact ASCII bytes in both ZIP filename headers on every host."""
+    literal = name.encode("ascii")
+    placeholder = b"q" * len(literal)
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w") as z:
+        z.writestr(placeholder.decode("ascii"), b"x")
+    raw = b.getvalue()
+    assert raw.count(placeholder) == 2  # local and central directory filenames
+    raw = raw.replace(placeholder, literal)
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        assert z.infolist()[0].orig_filename == name
+    return raw
+
+
+@pytest.mark.parametrize("name", ["../escape.py", "a/../../escape", "/absolute.py", "a\\b.py",
+                                   "a\x00b.py", "a//b.py", "dir//", "C:/absolute.py"])
 def test_unsafe_zip_path(name):
-    b=io.BytesIO()
-    with zipfile.ZipFile(b,"w") as z:z.writestr(name,b"x")
-    with pytest.raises(ValueError):bg8._zip_members(b.getvalue())
+    raw = _literal_zip_name(name)
+    with pytest.raises(ValueError):
+        bg8._zip_members(raw)
+
+
+def test_original_zip_name_validated_before_windows_normalization(monkeypatch):
+    # Exercise the Windows ZipInfo normalization on Linux as well as Windows.
+    raw = _literal_zip_name("a\\b.py")
+    with monkeypatch.context() as m:
+        m.setattr(zipfile.os, "sep", "\\")
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            info = z.infolist()[0]
+            assert info.orig_filename == "a\\b.py"
+            assert info.filename == "a/b.py"
+        with pytest.raises(ValueError, match="invalid relative artifact path"):
+            bg8._zip_members(raw)
+
+
+def test_valid_zip_names_and_directory_entries():
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w") as z:
+        z.writestr("a/", b"")
+        z.writestr("a/b.py", b"x")
+    assert bg8._zip_members(b.getvalue()) == {"a/b.py": b"x"}
 
 
 def test_manifest_mismatch():
