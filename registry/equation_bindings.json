@@ -26,7 +26,7 @@
       "implementation": "native_eset.runner.run_control",
       "implementation_status": "EXECUTABLE_REFERENCE_ONLY_NOT_ESET",
       "source_path": "src/native_eset/runner.py",
-      "source_sha256": "5bc08440958f8c9c6dd41cb71c2bfc7d7ff6d7d3e9eb24ba1020c24c8e86e57b",
+      "source_sha256": "4853894c64ef67256e5e1821ea7381006069c3506cd5170c5a27998c3b6be17d",
       "theory_id": "GR_LCDM_REFERENCE",
       "unit_output": "1"
     },
@@ -40,6 +40,17 @@
       "equation_source_sha256": "a0380d6584c022349c6e59201fae3efb09b91a9b8b5a6b2f66f3d425aa2e099f",
       "theory_id": "HISTORICAL_VARIABLE_F",
       "unit_output": "dimensionless archived E and E2; no physical H0"
+    },
+    {
+      "equation_id": "native:vc1:p1r:fixed-mp-flrw-background-regression",
+      "frame": "NATIVE_V172_EINSTEIN_FIXED_MP",
+      "implementation": "native_eset.backends.v172.replay_frozen",
+      "implementation_status": "EXECUTABLE_INTERNAL_BACKGROUND_REGRESSION_EXTERNAL_SOURCE_ONLY",
+      "source_path": "src/native_eset/backends/v172.py",
+      "source_sha256": "5bdc2d369be745accdb56763384d51c572ad1e12a533ed9f44d8f39ba9ae2983",
+      "equation_source_sha256": "9ce8b93036fb145a18666d4d54f74b90141faf1849ab33e5dbbab12e989b43d4",
+      "theory_id": "NATIVE_ESET_V172",
+      "unit_output": "H/H_star, source-anchored internal unit only"
     }
   ],
   "schema": "NATIVE_ESET_EQUATION_BINDINGS_V1"

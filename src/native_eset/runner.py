@@ -42,6 +42,8 @@ def _validate(obj: Any) -> dict[str, Any]:
         raise InvalidRunSpec("reference model IDs must be in the control: namespace")
     require_sha256(obj["equation_source_sha256"], "equation source SHA-256")
     require_capability(obj["backend_id"], obj["theory_id"], obj["observable"])
+    if obj["backend_id"] != "external-gr-lcdm-control" or obj["observable"] not in CONTROL_EQUATIONS:
+        raise InvalidRunSpec("RUN-000 cannot execute a dedicated historical or native internal backend")
     if obj["frame"] != "GR_REFERENCE_FLRW":
         raise InvalidRunSpec("reference backend cannot run in an ESET gravitational frame")
     check_convention(obj["frame"], obj["gauge"], obj["coordinate"])

@@ -1,19 +1,21 @@
 {
   "schema": "NATIVE_ESET_BUILD_NAVIGATION_V1",
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-01",
   "authority": "NONCANONICAL_PLANNING_ONLY",
   "baseline": {
-    "repo_commit": "c9919a22f25840ec6028721fa20670f16b18d0aa",
-    "tree": "cf2040dfe1c60e4d209a8ccd500a30e950860e5d",
-    "manifest_entries": 545,
+    "repo_commit": "69beeeae6b42b010490e66216ba4737ed3bb1912",
+    "tree": "39eb07864d50a94974428ca6df40c80b56e31bf2",
+    "manifest_entries": 554,
     "original_integration_prs": 28,
     "documentation_followup_pr": 70,
-    "prior_final_ci": 46459938124,
+    "prior_final_ci": 46492725245,
     "controlling_software_release": "G4b.1b",
     "theory": "public-native v1.7.2",
     "canonical_graph_release": "0.16.39",
     "canonical_graph_sha256": "163de068decc50d5339daa0a3fa4d38441f2441bf414a3131267ea02b312bc31",
-    "conventional_cdm_retained": true
+    "conventional_cdm_retained": true,
+    "latest_main_ci": 46539585343,
+    "last_archived_main": "1f45d06601fd0e9c7cff956e9295c46edf0336bd"
   },
   "audit_checkpoint": {
     "private_companion": "ESET_Source_to_Implementation_Audit_Checkpoint_v0_2_PRIVATE_2026-11-30.json",
@@ -142,7 +144,7 @@
     "VALIDATION_BLOCKED"
   ],
   "recommended_after_release": [
-    "NATIVE-001-P1R",
+    "NATIVE-001-SUCCESSOR",
     "CTRL-001",
     "OBS-001-MEAS"
   ],
@@ -226,20 +228,23 @@
     },
     {
       "id": "V172",
-      "title": "Public-native v1.7.2 fixed-MP one-map written authority",
-      "sha256": null,
+      "title": "Native ESET 4.0 public-native v1.7.2 reproducible build and authority integration patch PDF",
+      "sha256": "9ce8b93036fb145a18666d4d54f74b90141faf1849ab33e5dbbab12e989b43d4",
       "location": "Authorized ESET Drive; locate exact written authority via graph and Post-MK112 plan",
-      "evidence": "SOURCE_AUTHORITY_LOCATOR; fetch exact bytes and verify before coding; earlier v1.3.4 is distinct",
-      "members": []
+      "evidence": "RAW_BYTES_VERIFIED; exact written authority and machine-state SSOT match frozen VC1 archive pins. Earlier v1.3.4 distinct. Later 99-point root/thermal hardening replay NOT_RUN in this integration.",
+      "members": [
+        "THEORY_STATE_SSOT_v1_7_2.json SHA 309c7e36166741d7fb0aa97d17fe834594b3da5e1afef4621c82e0de4e207e04"
+      ]
     },
     {
       "id": "VC1",
       "title": "Native_ESET_VC1_BASE_MEM_P1R_CDM_Candidate_Freeze_v0_1_RELEASE_PACKAGE.zip",
       "sha256": "bd012cab32cc3023196eb0f870781e8517afb31346e33c41d5201f9531993d21",
       "location": "Cosmology / stage c / ESET4closurephase2",
-      "evidence": "TARGETED_PARENT_REPLAY; 2201 rows and H/four states compared; original full acceptance not rerun",
+      "evidence": "RAW_ARCHIVE_VERIFIED; previous segmented full 31/31 acceptance; original 2201x48 table binary64 exact, 3 original output files byte-identical; integrated fixed-mass Radau and five homogeneous controls replayed locally.",
       "members": [
-        "Original 30,013-byte Python P1R probe; identify member from SHA 4fcb69bd02f3a7d80a152ddd68b550b2922fcd1cce0c5574f1f9c30cc2b8c055"
+        "inputs/p1r_new_core_probe.py SHA 4fcb69bd02f3a7d80a152ddd68b550b2922fcd1cce0c5574f1f9c30cc2b8c055",
+        "Nine exact member pins in src/native_eset/backends/v172.py"
       ]
     },
     {
@@ -495,9 +500,9 @@
         "docs/RELEASE_PROTOCOL.md",
         "docs/HIST001_PR_INTEGRATION_CLOSEOUT_2026_11_30.md"
       ],
-      "action": "Verify final exact-main six-platform run 46459938124, then this orientation PR's own CI. Audit artifacts and make new immutable release/readback.",
+      "action": "PR #71 exact-main 46492725245 passed 6/6; independent six-ZIP 72/72-stage and 216/216-member audit and authenticated Drive archive/readback complete. PR #72 merged normally under explicit owner direction after exact-head 7/7 and fresh protected GD replay. Verify exact-new-main 46539585343 and immutable artifact/Drive readback; external review accounting remains open.",
       "acceptance": "Exact SHA/tree, all required logs, independent artifact bytes/inventory, archive SHA and authorized Drive readback before pointer advance.",
-      "limit": "Current controlling software release G4b.1b is separate; do not update START_HERE prematurely."
+      "limit": "G4b.1b remains the prior controlling fully verified release; PR #71 archive checkpoint is recorded separately. Do not promote scientific status or advance the controlling release before all applicable gates."
     },
     {
       "id": "NAV-001",
@@ -616,7 +621,7 @@
     {
       "id": "HIST-002-GD",
       "group": "HIST-002",
-      "status": "REVIEW_PENDING",
+      "status": "INTEGRATED",
       "depends_on": [
         "RELEASE-001"
       ],
@@ -638,8 +643,8 @@
         "registry/equation_bindings.json",
         "docs/HIST002_GD_INTEGRATION.md"
       ],
-      "action": "Candidate implemented: source-lock six external June artifacts, run exactly two notebook code cells, emit fixed 601-row/20-column regression and immutable receipt; verify by fresh replay and independent arithmetic. Review and merge only after RELEASE-001 and exact CI/review gates. Do not rebuild this adapter from scratch.",
-      "acceptance": "Local 12,020/12,020 binary64 cells equal, 3 iterations/639 nodes, original residual/positivity and watch flags, 13 source-free tests plus external-source run/negative test passed and installed-wheel cold replay passed. Exact-head and exact-new-main CI, source rights/review and release readback remain distinct acceptance gates.",
+      "action": "Merged PR #72 on exact tested tree as historical regression software under explicit owner direction; do not rebuild. Exact-new-main CI and archive remain pending.",
+      "acceptance": "Exact-head 7/7 green, 1,336 passed per platform; six original source hashes reverified and 12,020/12,020 exact private replay. Previous release archived. Independent external review/rights accounting remains open; postmerge verification/readback required.",
       "limit": "No v1.7.2 equivalence, physical provider, H0 normalization, retuning or unrestricted output; prior spec log-state versus executed z-state preserved. Public CI does not contain the private notebook/oracle."
     },
     {
@@ -665,7 +670,7 @@
     {
       "id": "NATIVE-001-P1R",
       "group": "NATIVE-001",
-      "status": "READY_FOR_BOUNDED_IMPORT",
+      "status": "REVIEW_PENDING",
       "depends_on": [
         "RELEASE-001"
       ],
@@ -677,11 +682,16 @@
       "repo_paths": [
         "src/native_eset/backends/v172.py",
         "src/native_eset/capabilities.py",
-        "registry/equation_bindings.json"
+        "src/native_eset/cli.py",
+        "src/native_eset/runner.py",
+        "tests/test_v172_p1r.py",
+        "registry/equation_bindings.json",
+        "registry/model_lineage.json",
+        "docs/NATIVE001_P1R_INTEGRATION.md"
       ],
-      "action": "Recover original frozen parent source, implement narrow P1R adapter with current one-map fixed MP, scalar and full pressure-only MEM; retain CDM.",
-      "acceptance": "Original normalization, independent solver, 2201x48 archive comparison, energy/Bianchi/entropy and GR/off gates with exact identity; separate authority check.",
-      "limit": "Targeted parent H/four-state replay is not complete original acceptance; no new P3 or CDM replacement."
+      "action": "Candidate implemented: exact external VC1 archive and source lock, fixed original P1R Radau backend, native CLI, whole-package immutable receipt, fresh replay, independent algebra and five homogeneous recovery controls.",
+      "acceptance": "Previous segmented original 31/31 gates; 105,648/105,648 binary64 exact trajectory; 18/18 local targeted tests, installed wheel cold replay, 5/5 homogeneous off controls. Full repository lint/CI, exact-head review and later 99-point root/thermal hardening replay remain distinct.",
+      "limit": "No provider, P3, physical observables, validation or CDM replacement; original root uniqueness not proved. Per-run receipt is fixed-mass Radau, not the full original campaign."
     },
     {
       "id": "NATIVE-001-SUCCESSOR",

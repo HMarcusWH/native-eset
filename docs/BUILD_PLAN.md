@@ -19,9 +19,9 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 | HIST-001D | HIST-001 | REVIEW_PENDING | HIST-001 |
 | HIST-001E | HIST-001 | SCIENCE_BLOCKED | HIST-001 |
 | HIST-002-RTA | HIST-002 | SOURCE_RECOVERY | RELEASE-001 |
-| HIST-002-GD | HIST-002 | REVIEW_PENDING | RELEASE-001 |
+| HIST-002-GD | HIST-002 | INTEGRATED | RELEASE-001 |
 | HIST-003-GALAXY | HIST-002 | SOURCE_RECOVERY | HIST-001 |
-| NATIVE-001-P1R | NATIVE-001 | READY_FOR_BOUNDED_IMPORT | RELEASE-001 |
+| NATIVE-001-P1R | NATIVE-001 | REVIEW_PENDING | RELEASE-001 |
 | NATIVE-001-SUCCESSOR | NATIVE-001 | INTEGRATION_PENDING | NATIVE-001-P1R |
 | CTRL-001 | CTRL-001 | IMPLEMENTATION_PENDING | RELEASE-001 |
 | MICRO-001-BG8 | MICRO-001 | SOURCE_RECOVERY | NATIVE-001-SUCCESSOR |
@@ -49,15 +49,15 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### RELEASE-001
 
-**Work:** Verify final exact-main six-platform run 46459938124, then this orientation PR's own CI. Audit artifacts and make new immutable release/readback.
+**Work:** PR #71 exact-main 46492725245 passed 6/6; independent six-ZIP 72/72-stage and 216/216-member audit and authenticated Drive archive/readback complete. PR #72 merged normally under explicit owner direction after exact-head 7/7 and fresh protected GD replay. Verify exact-new-main 46539585343 and immutable artifact/Drive readback; external review accounting remains open.
 
 **Existing source IDs:** GRAPH-01639, HIST001. See [source crosswalk](SOURCE_CROSSWALK.md).
 
-**Repository anchors:** `docs/RELEASE_PROTOCOL.md`, `docs/HIST001_PR_INTEGRATION_CLOSEOUT_2026_11_30.md`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+**Repository anchors:** `docs/RELEASE_PROTOCOL.md`, `docs/HIST001_PR_INTEGRATION_CLOSEOUT_2026_11_30.md`.
 
 **Acceptance:** Exact SHA/tree, all required logs, independent artifact bytes/inventory, archive SHA and authorized Drive readback before pointer advance.
 
-**Stop / nonclaim:** Current controlling software release G4b.1b is separate; do not update START_HERE prematurely.
+**Stop / nonclaim:** G4b.1b remains the prior controlling fully verified release; PR #71 archive checkpoint is recorded separately. Do not promote scientific status or advance the controlling release before all applicable gates.
 
 ### NAV-001
 
@@ -133,13 +133,13 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### HIST-002-GD
 
-**Work:** Candidate implemented: source-lock six external June artifacts, run exactly two notebook code cells, emit fixed 601-row/20-column regression and immutable receipt; verify by fresh replay and independent arithmetic. Review and merge only after RELEASE-001 and exact CI/review gates. Do not rebuild this adapter from scratch.
+**Work:** Merged PR #72 on exact tested tree as historical regression software under explicit owner direction; do not rebuild. Exact-new-main CI and archive remain pending.
 
 **Existing source IDs:** GD, GD-CSV, GD-RESULT, GD-AUDIT, GD-SPEC, GD-REALIZATION, HIST-JUNE-AUDIT. See [source crosswalk](SOURCE_CROSSWALK.md).
 
-**Repository anchors:** `src/native_eset/historical/hist002_gd.py`, `tests/historical/test_hist002_gd.py`, `src/native_eset/capabilities.py`, `src/native_eset/cli.py`, `registry/model_lineage.json`, `registry/equation_bindings.json`, `docs/HIST002_GD_INTEGRATION.md`. The implementation is a scoped external-source historical adapter.
+**Repository anchors:** `src/native_eset/historical/hist002_gd.py`, `tests/historical/test_hist002_gd.py`, `src/native_eset/capabilities.py`, `src/native_eset/cli.py`, `registry/model_lineage.json`, `registry/equation_bindings.json`, `docs/HIST002_GD_INTEGRATION.md`.
 
-**Acceptance:** Local 12,020/12,020 binary64 cells equal, 3 iterations/639 nodes, original residual/positivity and watch flags, 13 source-free tests plus external-source run/negative test passed and installed-wheel cold replay passed. Exact-head and exact-new-main CI, source rights/review and release readback remain distinct acceptance gates.
+**Acceptance:** Exact-head 7/7 green, 1,336 passed per platform; six original source hashes reverified and 12,020/12,020 exact private replay. Previous release archived. Independent external review/rights accounting remains open; postmerge verification/readback required.
 
 **Stop / nonclaim:** No v1.7.2 equivalence, physical provider, H0 normalization, retuning or unrestricted output; prior spec log-state versus executed z-state preserved. Public CI does not contain the private notebook/oracle.
 
@@ -157,15 +157,15 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### NATIVE-001-P1R
 
-**Work:** Recover original frozen parent source, implement narrow P1R adapter with current one-map fixed MP, scalar and full pressure-only MEM; retain CDM.
+**Work:** Candidate implemented: exact external VC1 archive and source lock, fixed original P1R Radau backend, native CLI, whole-package immutable receipt, fresh replay, independent algebra and five homogeneous recovery controls.
 
 **Existing source IDs:** V172, VC1, GRAPH-01639. See [source crosswalk](SOURCE_CROSSWALK.md).
 
-**Repository anchors:** `src/native_eset/backends/v172.py`, `src/native_eset/capabilities.py`, `registry/equation_bindings.json`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+**Repository anchors:** `src/native_eset/backends/v172.py`, `src/native_eset/capabilities.py`, `src/native_eset/cli.py`, `src/native_eset/runner.py`, `tests/test_v172_p1r.py`, `registry/equation_bindings.json`, `registry/model_lineage.json`, `docs/NATIVE001_P1R_INTEGRATION.md`.
 
-**Acceptance:** Original normalization, independent solver, 2201x48 archive comparison, energy/Bianchi/entropy and GR/off gates with exact identity; separate authority check.
+**Acceptance:** Previous segmented original 31/31 gates; 105,648/105,648 binary64 exact trajectory; 18/18 local targeted tests, installed wheel cold replay, 5/5 homogeneous off controls. Full repository lint/CI, exact-head review and later 99-point root/thermal hardening replay remain distinct.
 
-**Stop / nonclaim:** Targeted parent H/four-state replay is not complete original acceptance; no new P3 or CDM replacement.
+**Stop / nonclaim:** No provider, P3, physical observables, validation or CDM replacement; original root uniqueness not proved. Per-run receipt is fixed-mass Radau, not the full original campaign.
 
 ### NATIVE-001-SUCCESSOR
 

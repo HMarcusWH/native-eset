@@ -1,5 +1,7 @@
 # HIST-002-GD — frozen June 27 variable-F background backend
 
+**1 December 2026 update:** PR #72 merged under explicit owner direction as historical software at `69beeeae6b42b010490e66216ba4737ed3bb1912`, exact tested candidate tree. Exact-head 7/7 and fresh protected 12,020/12,020 replay passed; prior PR #71 release archive/readback passed. Independent external review accounting and exact-new-main CI/archives remain outstanding; the following is the original draft record, not scientific promotion.
+
 **30 November 2026. Nonpromoting historical regression.** Build packet HIST-002-GD. Baseline main `1f45d06601fd0e9c7cff956e9295c46edf0336bd`. This is a draft integration candidate, not an accepted controlling release or a physical provider. RELEASE-001, preceding exact-main postmerge [46492725245](https://github.com/HMarcusWH/native-eset/actions/runs/46492725245), new exact-head and exact-main CI, review and artifact/Drive readback are separate gates.
 
 ## Source and execution identity
