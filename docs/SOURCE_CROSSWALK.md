@@ -106,18 +106,19 @@
 
 ### V172
 
-- Title: Public-native v1.7.2 fixed-MP one-map written authority
+- Title: Native ESET 4.0 public-native v1.7.2 reproducible build and authority integration patch PDF
 - Location: Authorized ESET Drive; locate exact written authority via graph and Post-MK112 plan
-- SHA-256: NOT_PINNED_BY_THIS_AUDIT
-- Evidence: SOURCE_AUTHORITY_LOCATOR; fetch exact bytes and verify before coding; earlier v1.3.4 is distinct
+- SHA-256: `9ce8b93036fb145a18666d4d54f74b90141faf1849ab33e5dbbab12e989b43d4`
+- Evidence: RAW_BYTES_VERIFIED; exact written authority and machine-state SSOT match frozen VC1 archive pins. Earlier v1.3.4 distinct. Later 99-point root/thermal hardening replay NOT_RUN in this integration.
+- Key members or identifiers: `THEORY_STATE_SSOT_v1_7_2.json SHA 309c7e36166741d7fb0aa97d17fe834594b3da5e1afef4621c82e0de4e207e04`
 
 ### VC1
 
 - Title: Native_ESET_VC1_BASE_MEM_P1R_CDM_Candidate_Freeze_v0_1_RELEASE_PACKAGE.zip
 - Location: Cosmology / stage c / ESET4closurephase2
 - SHA-256: `bd012cab32cc3023196eb0f870781e8517afb31346e33c41d5201f9531993d21`
-- Evidence: TARGETED_PARENT_REPLAY; 2201 rows and H/four states compared; original full acceptance not rerun
-- Key members or identifiers: `Original 30,013-byte Python P1R probe; identify member from SHA 4fcb69bd02f3a7d80a152ddd68b550b2922fcd1cce0c5574f1f9c30cc2b8c055`
+- Evidence: RAW_ARCHIVE_VERIFIED; previous segmented full 31/31 acceptance; original 2201x48 table binary64 exact, 3 original output files byte-identical; integrated fixed-mass Radau and five homogeneous controls replayed locally.
+- Key members or identifiers: `inputs/p1r_new_core_probe.py SHA 4fcb69bd02f3a7d80a152ddd68b550b2922fcd1cce0c5574f1f9c30cc2b8c055`; `Nine exact member pins in src/native_eset/backends/v172.py`
 
 ### STEP11
 

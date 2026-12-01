@@ -32,6 +32,7 @@ def test_pinned_overlay_and_plan_source_identity() -> None:
 
 
 def test_frozen_source_inspection_and_nonpromotion() -> None:
+    capabilities_before = dict(CAPABILITIES)
     result = inspect_noncanonical_crosswalk(SOURCE)
     assert result["status"] == "HIST001C_NONCANONICAL_HISTORICAL_CROSSWALK_VERIFIED_NO_ADMISSION"
     assert result["source_verification"]["frozen_files"] == 46
@@ -42,7 +43,13 @@ def test_frozen_source_inspection_and_nonpromotion() -> None:
     assert result["graph_binding"]["canonical_edges_written"] == 0
     assert result["theory_state_mutated"] is False
     assert result["claim_ceiling"] == NO_GRANT
-    assert CAPABILITIES["native-v1.7.2-one-map"].executable is False
+    assert result["claim_ceiling"]["physical_provider_admitted"] is False
+    assert result["claim_ceiling"]["native_v172_equivalence_proved"] is False
+    assert dict(CAPABILITIES) == capabilities_before
+    cap = CAPABILITIES["native-v1.7.2-one-map"]
+    assert cap.executable is True
+    assert cap.observables == ("p1r_frozen_internal_background_regression",)
+    assert cap.model_role == "P1R_INTERNAL_BACKGROUND_REGRESSION_ONLY_NOT_PHYSICAL_PROVIDER"
     assert set(CAPABILITIES["legacy-hist001-j2141-seta"].observables) == {
         "historical_rotation_lensing_regression", "historical_setA_portability",
     }

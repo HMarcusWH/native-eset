@@ -33,6 +33,16 @@ def _parser() -> argparse.ArgumentParser:
     vr.add_argument("--expected-sha256", default=None)
     vr.add_argument("--source-root", default=None,
                     help="Required for historical receipts; forbidden for GR reference-control receipts")
+    native=sub.add_parser("native",help="Source-locked current native internal background regression only")
+    native_sub=native.add_subparsers(dest="native_command",required=True)
+    p1r=native_sub.add_parser("p1r",help="Frozen VC1 P1R background, no physical outputs")
+    p1r.add_argument("--source-archive",required=True,help="Exact external VC1 release archive")
+    p1r.add_argument("--out",default="runs",help="New immutable run root")
+    p1r.add_argument("--strict",action="store_true",required=True)
+    off=native_sub.add_parser("p1r-off-controls",help="Fixed homogeneous off-state diagnostic controls")
+    off.add_argument("--source-archive",required=True)
+    off.add_argument("--strict",action="store_true",required=True)
+    vr.add_argument("--source-archive",default=None,help="Exact VC1 archive for P1R receipts only")
     hist=sub.add_parser("historical",help="Source-locked historical regressions, NOT Native ESET physical predictions")
     hist_sub=hist.add_subparsers(dest="historical_command",required=True)
     j2141=hist_sub.add_parser("j2141",help="Frozen March 2026 J2141 and six-lens Set A regression")
@@ -156,7 +166,15 @@ def _verify_receipt(args: argparse.Namespace) -> None:
     if not isinstance(record, dict):
         raise ValueError("receipt must be a JSON object with a supported exact schema")
     schema = record.get("schema")
-    if schema == "NATIVE_ESET_HIST001_RUN_RECEIPT_V1":
+    if schema != "NATIVE_ESET_P1R_RECEIPT_V1" and args.source_archive is not None:
+        raise ValueError("--source-archive is only for P1R receipts")
+    if schema == "NATIVE_ESET_P1R_RECEIPT_V1":
+        if not args.source_archive or args.source_root is not None:
+            raise ValueError("P1R receipt requires exact --source-archive and forbids --source-root")
+        from native_eset.backends.v172 import frozen_identity, verify_p1r_receipt
+        archive=Path(args.source_archive)
+        emit(verify_p1r_receipt(archive,frozen_identity(archive),receipt,expected_sha256=args.expected_sha256))
+    elif schema == "NATIVE_ESET_HIST001_RUN_RECEIPT_V1":
         if not args.source_root:
             raise ValueError("historical receipt requires an independently verified --source-root")
         from native_eset.historical.hist001_receipt import verify_hist001_receipt
@@ -181,7 +199,7 @@ def main() -> int:
     try:
         if args.command=="status":
             emit({"repo":"Native ESET bootstrap infrastructure v0.1.0",
-                  "science_status":"HISTORICAL_REGRESSIONS_ONLY_CURRENT_NATIVE_ESET_PHYSICS_NOT_IMPLEMENTED",
+                  "science_status":"HISTORICAL_AND_FROZEN_P1R_INTERNAL_BACKGROUND_REGRESSIONS_ONLY",
                   "backend_capabilities":{k:{"executable":v.executable,"observables":list(v.observables),
                                              "role":v.model_role} for k,v in sorted(CAPABILITIES.items())},
                   "physical_outputs_authorized":[]})
@@ -201,7 +219,8 @@ def main() -> int:
                       "NOT_CHECKED_SOURCE_ROOT_NOT_SUPPLIED" if args.historical_source_root is None
                       else _verified_historical_source(args.historical_source_root)
                   ),
-                  "native_ESET_physics": "NOT_IMPLEMENTED",
+                  "native_ESET_physics": "P1R_INTERNAL_BACKGROUND_REGRESSION_EXTERNAL_SOURCE_ONLY",
+                  "native_p1r_executable_registered": CAPABILITIES["native-v1.7.2-one-map"].executable,
                   "GitHub_CI": "NOT_VERIFIED_BY_LOCAL_DOCTOR"})
         elif args.command=="control":
             ctl=FlatGRLambdaCDM()
@@ -214,6 +233,13 @@ def main() -> int:
             _verify_receipt(args)
         elif args.command=="historical":
             _run_historical(args)
+        elif args.command=="native":
+            from native_eset.backends.v172 import frozen_identity, run_frozen, audit_off_controls
+            archive=Path(args.source_archive)
+            if args.native_command=="p1r":
+                emit(run_frozen(archive,frozen_identity(archive),Path(args.out)))
+            else:
+                emit(audit_off_controls(archive))
         elif args.command=="graph":return _graph(args)
         return 0
     except (OSError, ValueError, RuntimeError, KeyError, TypeError, ArithmeticError, PermissionError) as exc:
@@ -223,7 +249,8 @@ def main() -> int:
         elif type(exc).__name__ == "NumericalNonconvergence":
             category = "NUMERICAL_NONCONVERGENCE"
         elif type(exc).__name__ in {"GraphIntegrityError", "ReceiptIntegrityError",
-                                    "HistoricalReceiptIntegrityError", "HistoricalSourceIntegrityError", "HistoricalGDIntegrityError"}:
+                                    "HistoricalReceiptIntegrityError", "HistoricalSourceIntegrityError", "HistoricalGDIntegrityError",
+                                    "P1RIntegrityError"}:
             category = "INTEGRITY_FAILURE"
         elif type(exc).__name__ == "InvalidHistoricalRunSpec":
             category = "INVALID_HISTORICAL_SPEC"

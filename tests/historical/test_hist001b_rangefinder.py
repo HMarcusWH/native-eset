@@ -148,8 +148,18 @@ def test_duplicate_or_reordered_lens_identity_rejected(prepared):
 
 
 def test_physical_outputs_and_current_native_remain_blocked():
-    from native_eset.capabilities import CAPABILITIES
-    assert CAPABILITIES["native-v1.7.2-one-map"].executable is False
+    from native_eset.capabilities import CAPABILITIES, UnsupportedCapability, require_capability
+    cap = CAPABILITIES["native-v1.7.2-one-map"]
+    assert cap.executable is True
+    assert cap.theory_id == "NATIVE_ESET_V172"
+    assert cap.observables == ("p1r_frozen_internal_background_regression",)
+    assert cap.model_role == "P1R_INTERNAL_BACKGROUND_REGRESSION_ONLY_NOT_PHYSICAL_PROVIDER"
+    assert require_capability(cap.backend_id, cap.theory_id, cap.observables[0]) is cap
+    for observable in ("E_of_z", "CMB_TT", "growth", "lensing", "Weyl", "ISW", "rd"):
+        with pytest.raises(UnsupportedCapability):
+            require_capability(cap.backend_id, cap.theory_id, observable)
+    with pytest.raises(UnsupportedCapability):
+        require_capability(cap.backend_id, "HISTORICAL_ESET3_4", cap.observables[0])
     assert "CMB_TT" not in CAPABILITIES[
         "legacy-hist001-j2141-seta"
     ].observables

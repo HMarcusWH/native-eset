@@ -15,7 +15,7 @@
     {
       "admission": "NOT_AUTHORIZED_BY_THIS_BOOTSTRAP",
       "backend_id": "legacy-june-gd-variable-f",
-      "mode": "HIST002_GD_EXTERNAL_SOURCE_REGRESSION_IMPLEMENTED_REVIEW_PENDING",
+      "mode": "HIST002_GD_EXTERNAL_SOURCE_REGRESSION_MERGED_POSTMERGE_CI_PENDING",
       "no_parameter_only_to_native": true,
       "theory_identity": "HISTORICAL_VARIABLE_F",
       "finite_model_id": "GD-RC-BASELINE-01-JUNE27-EXECUTED-Z-BVP",
@@ -31,9 +31,15 @@
     {
       "admission": "NOT_AUTHORIZED_BY_THIS_BOOTSTRAP",
       "backend_id": "native-v1.7.2-one-map",
-      "mode": "P1R_PHYSICS_NOT_IMPORTED",
+      "mode": "P1R_FROZEN_INTERNAL_BACKGROUND_REGRESSION_IMPLEMENTED_REVIEW_PENDING",
       "no_parameter_only_to_native": false,
-      "theory_identity": "NATIVE_ESET_V172"
+      "theory_identity": "NATIVE_ESET_V172",
+      "finite_model_id": "eset:instance:vc1-base-mem-p1r-cdm-v0.1",
+      "candidate_identity_sha256": "50ad36b0d0cfb008dcf3bd15a4e3b1c608cb00282eb640a460f348abad2ce9ef",
+      "source_archive_sha256": "bd012cab32cc3023196eb0f870781e8517afb31346e33c41d5201f9531993d21",
+      "implementation": "native_eset.backends.v172.NativeV172Backend",
+      "data_role": "REGRESSION_NOT_HELD_OUT",
+      "conventional_cdm_retained": true
     },
     {
       "admission": "NEVER_AN_ESET_PHYSICAL_PROVIDER",

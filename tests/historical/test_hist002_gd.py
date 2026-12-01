@@ -21,7 +21,7 @@ def toy_rows():
 def test_scope_and_fixed_spec():
     cap = require_capability(gd.BACKEND, gd.THEORY, gd.OBSERVABLE)
     assert cap.observables == (gd.OBSERVABLE,)
-    assert not CAPABILITIES["native-v1.7.2-one-map"].executable
+    assert CAPABILITIES["native-v1.7.2-one-map"].observables == ("p1r_frozen_internal_background_regression",)
     assert not CAPABILITIES["legacy-june-eset3-4"].executable
     spec = gd.run_spec()
     spec["parameters"]["K0"] = "2"

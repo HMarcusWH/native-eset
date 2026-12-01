@@ -1,5 +1,8 @@
 # Native ESET — start here (living engineering navigation)
 
+**1 December 2026 implementation checkpoint:** PR #72 historical GD merged into `69beeeae6b42b010490e66216ba4737ed3bb1912`; postmerge CI/archive remain pending. The frozen native P1R internal background adapter is now implemented in this candidate, see [integration contract](NATIVE001_P1R_INTEGRATION.md). Exact VC1 archive and original fixed-mass Radau replay (2,201 × 48; 105,648 binary64 equal locally). Prior segmented original 31/31 acceptance, new homogeneous off controls, strict dedicated CLI and fresh receipt verification. No current physical-output admission; conventional CDM retained. Independent external review and full CI remain outstanding.
+
+
 **Read this before any new build or research turn.** This is a navigation map, NOT scientific authority. It is intentionally short. Do not recover the project from chat memory or restart the historical PR sequence.
 
 ## 1. Orientation in a fresh checkout
