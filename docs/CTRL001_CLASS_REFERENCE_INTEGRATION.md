@@ -2,6 +2,28 @@
 
 **2 December 2026 — implementation pending real upstream execution.** Base main `62dfcf1d48f643b5fc957de286c3b94f0a090cc1`, tree `154ee9af1d173be0a7bde8b8975ddb9156be232d`. PR #76 merged after 7/7 exact-head green; prior #75 exact-main CI, six historical ZIPs, detached checksum, Drive readback and archive checkpoint verified. #76 exact-main [46878130756](https://github.com/HMarcusWH/native-eset/actions/runs/46878130756) and archive/readback pending. No native scientific admission.
 
+## 2 December 2026 — actual CLASS execution and narrow lint repair
+
+Exact-head workflow [46880807036](https://github.com/HMarcusWH/native-eset/actions/runs/46880807036) completed both real upstream jobs, parent-density and successor-density, successfully. Tested PR merge commit `352fb939733398162b9f6666c0afc3038bd79164` has the same tree `1670f3379766316b5b6bf28d502dd34577244936` as original head `546816e52954f180b8e2267877929bf7fc89d98f`, with exact main/head parents. Both obtained the pinned upstream tree, compiled unmodified CLASS, generated the requested primary/refined arrays from the installed wheel and freshly recompiled/reexecuted for receipt verification. The original package digest is `8460c7f0941eaac6b076012937a267aeabc95b34faf88aebf66007f6c9c6bbb2`. No native scientific authority or physical admission.
+
+| Archived GR evidence | Parent density | Successor density |
+|---|---:|---:|
+| Background rows (primary) | 40000 | 40000 |
+| Thermodynamics rows (primary) | 28333 | 28333 |
+| Visibility peak redshift | 1086.79 | 1089.775 |
+| Visibility integral | 1.000000179079292 | 1.000000178416563 |
+| Analytic H relative max | 1.144314606153827e-12 | 1.1503841192981147e-12 |
+| Distance quadrature relative max | 2.781378066148638e-9 | 2.8303694185308705e-9 |
+| Maximum precision relative/scaled discrepancy | 0.004657406903448207 | 0.004489151056850313 |
+| Numerical gates (7 primary + 7 refined + 1 precision) | 15/15 PASS | 15/15 PASS |
+
+Original artifact IDs [15606450741](https://github.com/HMarcusWH/native-eset/actions/runs/46880807036/artifacts/15606450741) and [15602998801](https://github.com/HMarcusWH/native-eset/actions/runs/46880807036/artifacts/15602998801), bytes 16331472 and 16359781, SHA-256 `5eba3ee0774ae531875263fecbda939b0b91d7a884e89031a4b6bf07ec482b26` and `65e38c9a3a2bf496f7b03b46605b61448276516ed68e7dded9ff460da088fa4f`. Original code-bound receipts `5eb31603abf43f19d20a7afdc9c73f03b598bfc7d3c8464a96592f20b3c46b6c` and `0b2ec04d305f84e6a6a64ba55af1248f1e9a55a3d6850ce6ae49ea8c006bd4f2`. Both downloads matched published archive hashes, both receipt hashes and all 42 receipt-listed file hashes. The historical diagnostic [46880806746](https://github.com/HMarcusWH/native-eset/actions/runs/46880806746) passed fail-closed as designed.
+
+All six ordinary cross-platform jobs in [46880807031](https://github.com/HMarcusWH/native-eset/actions/runs/46880807031) passed security and manifest verification, but stopped on the same two F401 unused imports (`sys` in the adapter and `math` in its test). No full regression-suite result on that head. Narrow repair removes exactly those two lines. ASTs identical after excluding the respective imports; numerical functions, acceptance thresholds, upstream pin, fixed presets, source checks and receipt schema unchanged. Binding and manifest hashes regenerated. The repaired package digest is `a0b49ba6771d707b76877c78001759b238eff6b2817dba63a125d800f9ac62eb`.
+
+Local repair verification on Linux CPython 3.13.5: exact 69-file candidate package recovered from diagnostic source artifact 15611721654 and compared against the prior package inventory; 61 targeted tests passed, 10 protected-source skips, including CLASS, P1R parent/successor, P2 and blocker tests. Repaired output auditor re-read both actual archived CLASS array sets and recomputed every primary/refined audit object and precision-difference dictionary exactly equal to their original recorded values (30/30 prior gate results reproduced). This is an independent local **output audit**, not a new CLASS integration or fresh receipt verification on repaired code. Installed wheel all 69 package source bytes match; cold help/doctor and missing-archive fail-closed exit 2 with no output pass. Local wheel used minimal README metadata. Ruff unavailable locally, full repository lint/CI still required; no new local upstream execution. The original code-bound receipts remain distinct from the repaired package. Both actual CLASS jobs must regenerate and freshly verify new receipts on the repaired exact head, in addition to the six-platform matrix and diagnostic. Prior #76 exact-main CI/archive/readback, external review and scientific gates remain outstanding.
+
+
 ## Upstream source and permission boundary
 
 [CLASS public v3.3.4](https://github.com/lesgourg/class_public/tree/e85808324f51fc694d12e3ed7439552a3c3f9540) is fixed to commit `e85808324f51fc694d12e3ed7439552a3c3f9540` and Git tree `7b82d7154267ff90d5208e3f49915086d27ce642` (tag resolved and full recursive tree inspected: 284 regular blobs, 20,531,481 bytes; 281 ordinary and 3 executable). The exact upstream README (Git blob c3efae43b2924110fbb90cbe7cf1113f030d0844) permits use with publication citation of CLASS II: Approximation schemes, Lesgourgues & Tram collaborators, [arXiv:1104.2933](https://arxiv.org/abs/1104.2933). The repository API has no SPDX license record; general redistribution clearance is not asserted. Do not vendor upstream code, bundled third-party source, source archive or executable. Cite the upstream authors and paper in published use.

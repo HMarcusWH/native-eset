@@ -1,7 +1,6 @@
 """CTRL-001 source and receipt contracts. Synthetic arrays are not CLASS outputs."""
 import io
 import json
-import math
 from pathlib import Path
 import subprocess
 import sys
