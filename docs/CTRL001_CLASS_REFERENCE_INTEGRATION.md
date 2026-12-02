@@ -1,0 +1,61 @@
+# CTRL-001 — independent unmodified CLASS GR reference candidate
+
+**2 December 2026 — implementation pending real upstream execution.** Base main `62dfcf1d48f643b5fc957de286c3b94f0a090cc1`, tree `154ee9af1d173be0a7bde8b8975ddb9156be232d`. PR #76 merged after 7/7 exact-head green; prior #75 exact-main CI, six historical ZIPs, detached checksum, Drive readback and archive checkpoint verified. #76 exact-main [46878130756](https://github.com/HMarcusWH/native-eset/actions/runs/46878130756) and archive/readback pending. No native scientific admission.
+
+## Upstream source and permission boundary
+
+[CLASS public v3.3.4](https://github.com/lesgourg/class_public/tree/e85808324f51fc694d12e3ed7439552a3c3f9540) is fixed to commit `e85808324f51fc694d12e3ed7439552a3c3f9540` and Git tree `7b82d7154267ff90d5208e3f49915086d27ce642` (tag resolved and full recursive tree inspected: 284 regular blobs, 20,531,481 bytes; 281 ordinary and 3 executable). The exact upstream README (Git blob c3efae43b2924110fbb90cbe7cf1113f030d0844) permits use with publication citation of CLASS II: Approximation schemes, Lesgourgues & Tram collaborators, [arXiv:1104.2933](https://arxiv.org/abs/1104.2933). The repository API has no SPDX license record; general redistribution clearance is not asserted. Do not vendor upstream code, bundled third-party source, source archive or executable. Cite the upstream authors and paper in published use.
+
+The adapter requires an explicit uncompressed `git archive --format=tar` of the pinned tree. It reconstructs the full Git SHA-1 tree from every actual file byte and executable bit, checks exact count/size, rejects unsafe paths, symlinks, duplicate/colliding names and unexpected directories, and records the actual archive SHA-256 and per-file SHA-256 inventory. The Git identity is an upstream content pin, not a modern collision-resistance claim. It materializes the verified source in a fresh temporary directory, builds unmodified `make -j2 class`, checks tracked bytes before/after execution, and records compiler/make identities, flags and thread count. Source is trusted pinned upstream execution, not a sandbox. No hidden network acquisition. Linux x86_64 compilation only; source-free package/tests remain portable.
+
+## Two fixed reference cases (not a fit)
+
+| Input | parent-density | successor-density |
+|---|---:|---:|
+| H0 [km/s/Mpc] | 70.3367952334475 | 70.3367952334475 |
+| Omega_b | 0.05 | 0.04421585849666667 |
+| Omega_cdm | 0.25 | 0.25 |
+| T_CMB [K] | 2.7255 | 2.7255 |
+| massless N_ur | 3.046 | 3.046 |
+| massive neutrinos | 0 | 0 |
+| YHe (explicit GR diagnostic input) | 0.245 | 0.245 |
+| A_s | 2.1e-9 | 2.1e-9 |
+| n_s | 0.965 | 0.965 |
+
+These are newly frozen standard-GR comparison controls, not posterior estimates or ESET realizations. Match only normalized baryon/CDM densities and source Hstar input anchor; fixed helium and primordial amplitudes are independent diagnostic choices. Flat LambdaCDM, scalar adiabatic, linear matter power, HyRec, no reionization. No native BG8/P2 identity or composition inherited; no validation weight for selected D/H. No inference, likelihood or parameter override. Standard GR H and radiation density are independently reconstructed using the actual pinned upstream constants and photon/neutrino formula, not P1R. No assertion of matched physical SI density convention.
+
+## Output/acceptance contract
+
+For each case execute primary default precision and original upstream `cl_permille.pre`, requesting actual background, thermodynamics, unlensed and lensed spectra, linear matter power at z=0 and 1, plus read/unused parameter records. Fixed ell range 2..600 (unlensed may extend for lensing) and k coverage to 1 h/Mpc. Check exact indexed column names, row dimensions, finite values, increasing/decreasing grids, required multipole and wavenumber coverage, actual version and core input consumption. Retain the source-native raw output files, no synthesized replacement spectra.
+
+- Independent analytic Friedmann H, present species densities and H² closure: relative tolerance 1e-6.
+- Flat distance duality and Simpson comoving-distance checks at six low-redshift points: scaled/relative tolerance 3e-5.
+- Thomson visibility identity and conformal integral: 1e-7 scaled identity, 2% integral tolerance, peak 800..1400; check positive thermal state. These are engineering checks on the no-reionization reference, not P2 per-N visibility.
+- CMB positivity and TT/EE/TE covariance PSD excess <1%; compare primary/refined TT, EE, phiphi and scaled TE on common ell 30..600, and P(k) on common 0.001..0.8 h/Mpc, maximum 5% engineering envelope. No uniform error certification or data fitting. Require matter power growth at k=0.1 h/Mpc.
+- Units are CLASS source-native: H/c in 1/Mpc, distances in Mpc, densities scaled by 8piG/3 in Mpc^-2, conformal visibility in Mpc^-1, Tb in K, P(k) in (Mpc/h)^3 with k in h/Mpc, dimensionless CLASS-format ell(ell+1)C_ell/(2pi) including phiphi. No silent CAMB conversion or drag-horizon claim.
+
+Each immutable receipt binds source inventory, exact fixed input bytes, complete package digest, toolchain environment and all raw artifacts. Verifier requires an externally supplied receipt SHA-256 and fresh full build/execution; complete bytes must agree. A completed numerical failure remains a failed campaign and exits 2. Missing source/compile/output integrity failures cannot finalize a run.
+
+## Commands
+
+Obtain the exact upstream checkout independently (respect the citation and rights boundary):
+
+```bash
+git clone https://github.com/lesgourg/class_public /secure/class_public
+git -C /secure/class_public checkout --detach e85808324f51fc694d12e3ed7439552a3c3f9540
+git -C /secure/class_public archive --format=tar --output=/secure/class-source.tar HEAD
+python -m native_eset class-reference --class-source-tar /secure/class-source.tar --class-preset parent-density --out /work/class-reference --strict
+python -m native_eset verify --class-source-tar /secure/class-source.tar --class-preset parent-density --receipt <receipt.json> --expected-sha256 <digest>
+```
+
+Select `successor-density` for the other fixed reference. Generic GR RUN-000, native P1R/BG8/P2 and CLASS receipt options remain separate. The registered capability is an implemented adapter, not confirmation of successful upstream execution.
+
+## Actual local and pending execution evidence
+
+- Base 69 source files matched the merged manifest. Targeted Linux suite 86 passed / 11 protected-source skips, including 19 new CLASS tests. The Git tree algorithm is tested against an independently computed two-blob Git tree; synthetic output tests cover parser, identities and numerical gate mechanics, not actual CLASS spectra. Existing exact repaired BG8 test source was used.
+- Local wheel with minimal README metadata includes all 69 package .py/.json sources byte-identically, code digest `8460c7f0941eaac6b076012937a267aeabc95b34faf88aebf66007f6c9c6bbb2`. Isolated installed CLI help/doctor pass; missing archive fails closed with exit 2 and no finalized output. Full repository Ruff unavailable locally, full repository CI not executed locally.
+- Direct local git source acquisition failed DNS; binary archive access not available via the repository connector. Upstream commit/tree, README, Makefile, constants, input/output routines and tracked example output headers were inspected; no full source compilation, real output arrays or numerical gate passes are claimed locally. Dedicated `.github/workflows/class_reference.yaml` obtains the exact upstream checkout, verifies commit/tree, builds installed wheel, executes both real reference presets and freshly verifies their receipts. Required 2/2 real-source jobs plus ordinary six-platform and historical diagnostic, prior #76 exact-main archive and external review before software merge. Only generated GR arrays and receipts (not upstream bytes) are archived by CI. Fresh full reexecution may reveal defects; retain failures.
+
+## Subsequent work
+
+Once reference execution passes, inspect actual arrays/units and archive receipts; prepare OBS-001-BACKGROUND comparison with independent identity/claim boundaries and the raw measurement-chain work. P3 coefficient/initializer, FTH5, STEP137 owner decision, physical thermal transfers and stochastic ensemble remain separate science blockers. No canonical graph, physical-provider admission, independent validation or release-pointer promotion.

@@ -23,9 +23,9 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 | HIST-003-GALAXY | HIST-002 | SOURCE_RECOVERY | HIST-001 |
 | NATIVE-001-P1R | NATIVE-001 | INTEGRATED | RELEASE-001 |
 | NATIVE-001-SUCCESSOR | NATIVE-001 | INTEGRATED | NATIVE-001-P1R |
-| CTRL-001 | CTRL-001 | IMPLEMENTATION_PENDING | RELEASE-001 |
+| CTRL-001 | CTRL-001 | REVIEW_PENDING | RELEASE-001 |
 | MICRO-001-BG8 | MICRO-001 | INTEGRATED | NATIVE-001-SUCCESSOR |
-| MICRO-001-P2 | MICRO-001 | REVIEW_PENDING | NATIVE-001-SUCCESSOR, MICRO-001-BG8 |
+| MICRO-001-P2 | MICRO-001 | INTEGRATED | NATIVE-001-SUCCESSOR, MICRO-001-BG8 |
 | MICRO-002-MK136 | MICRO-001 | RESEARCH_PENDING | Independent |
 | MICRO-002-OWNER | MICRO-001 | OWNER_REQUIRED | Independent |
 | MICRO-002-SUCCESSOR | MICRO-001 | SCIENCE_BLOCKED | MICRO-002-OWNER, MICRO-002-MK136, NATIVE-001-SUCCESSOR |
@@ -49,7 +49,7 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### RELEASE-001
 
-**Work:** PR #74 exact-main 46699224154 passed 6/6; six ZIPs, 72 receipt stages, 216 members, detached SHA and authenticated Drive readback verified. Repaired PR #75 merged on exact 7/7 green head. Verify #75 exact-new-main 46792011281 and archive/readback; external review accounting remains open.
+**Work:** PR #75 exact-main 46792011281 6/6 PASS; six ZIPs, 72 receipt stages, 216 members, detached SHA and authenticated Drive readback verified. PR #76 merged on exact 7/7 green head. Verify #76 exact-new-main 46878130756 and archive/readback; external review remains open.
 
 **Existing source IDs:** GRAPH-01639, HIST001. See [source crosswalk](SOURCE_CROSSWALK.md).
 
@@ -57,7 +57,7 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 **Acceptance:** Exact SHA/tree, all required logs, independent artifact bytes/inventory, archive SHA and authorized Drive readback before pointer advance.
 
-**Stop / nonclaim:** G4b.1b remains the prior controlling fully verified release; #74 archived checkpoint recorded separately. No scientific promotion or release-pointer advance before all applicable gates.
+**Stop / nonclaim:** G4b.1b remains the prior controlling fully verified release; #75 archive checkpoint recorded separately. No scientific promotion or release-pointer advance before all applicable gates.
 
 ### NAV-001
 
@@ -181,19 +181,19 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### CTRL-001
 
-**Work:** Pin permission-cleared unmodified CLASS and run independent reference, with actual output arrays/units.
+**Work:** Pinned upstream CLASS v3.3.4 exact commit/tree; implemented fixed independent GR reference, strict actual source validation/build/output array audit and fresh receipts; dedicated real-source CI for two presets.
 
-**Existing source IDs:** UPSTREAM, STEP133. See [source crosswalk](SOURCE_CROSSWALK.md).
+**Existing source IDs:** UPSTREAM, CLASS-V334, STEP133. See [source crosswalk](SOURCE_CROSSWALK.md).
 
-**Repository anchors:** `src/native_eset/backends/class_reference.py`, `config/upstream_adapters.json`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+**Repository anchors:** `src/native_eset/backends/class_reference.py`, `src/native_eset/capabilities.py`, `src/native_eset/cli.py`, `tests/test_class_reference.py`, `.github/workflows/class_reference.yaml`, `config/upstream_adapters.json`, `registry/model_lineage.json`, `registry/equation_bindings.json`, `docs/CTRL001_CLASS_REFERENCE_INTEGRATION.md`.
 
-**Acceptance:** Source/version/license, compile/cold reference execution and numerical comparisons; preserve independent GR role.
+**Acceptance:** 86 local targeted pass/11 protected skips; 19 new contract tests; installed wheel source equality and missing-input fail-closed. Actual CLASS compilation, numerical array gates and fresh full receipt verification remain REQUIRED and NOT_RUN locally. Require both dedicated real-source jobs and ordinary CI before merge.
 
-**Stop / nonclaim:** Never equate external control with ESET physical predictions.
+**Stop / nonclaim:** Source acquisition DNS blocked locally; no actual Boltzmann execution claim until real workflow. README citation condition observed, no redistribution clearance or vendored bytes. GR comparison only, not ESET provider/validation/authority.
 
 ### MICRO-001-BG8
 
-**Work:** Merged repaired #75 after 7/7 exact-head green; both protected full campaigns freshly rerun on repaired package, campaign bytes identical to original. Exact-new-main CI/archives outstanding.
+**Work:** Merged repaired #75; exact-main CI and archive/checksum/readback verified. Both protected full campaigns rerun on repaired package, campaign bytes identical. Prior receipts tied to prior code, fresh execution separately recorded.
 
 **Existing source IDs:** R30, R31-BG8, R32-BG8, R6-BG8, STEP12-BG8, STEP15-BG8, STEP15-16, STEP133, STEP137, VC1, STEP11-GRAPH-BRANCHES. See [source crosswalk](SOURCE_CROSSWALK.md).
 
@@ -205,13 +205,13 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### MICRO-001-P2
 
-**Work:** Implemented source-locked R34 external-H HYREC-2, fresh same-instance full BG8 and P1R trajectory verification, coarse/fine, new matched direct/external H control, independent Peebles, immutable receipts.
+**Work:** Merged #76 after 7/7 exact-head green. Both installed-wheel full fresh BG8→P2 receipt verifications recorded. Exact-new-main CI/archives outstanding.
 
 **Existing source IDs:** R34-P2, STEP16-P2, STEP15-16, MK112, R31-BG8, VC1, STEP11-GRAPH-BRANCHES. See [source crosswalk](SOURCE_CROSSWALK.md).
 
 **Repository anchors:** `src/native_eset/backends/p2_hyrec.py`, `src/native_eset/capabilities.py`, `src/native_eset/cli.py`, `tests/test_p2_hyrec.py`, `config/upstream_adapters.json`, `registry/model_lineage.json`, `registry/equation_bindings.json`, `requirements/p2-constraints.txt`, `docs/MICRO001_P2_INTEGRATION.md`.
 
-**Acceptance:** 48 source manifest hashes and 16 runtime source hashes; original parent raw and table byte-exact; both fresh 4097-row histories pass 12/12 new internal gates; successor archived headline max relative 5.07e-5; installed-wheel successor full fresh receipt verified. Actual CI/review pending.
+**Acceptance:** 48 source manifest hashes and 16 runtime source hashes; original parent raw/table exact; both 4097-row histories pass 12/12 new scoped gates; both cold installed receipts fresh verified; exact-head 1402 passed, 14 skipped, 32 subtests per platform.
 
 **Stop / nonclaim:** Original stock reference and full STEP16 oracle unrecovered; historical 11/11 source-reported not all freshly replayed. R34/BG8 SI density offset 0.0265693% retained; no physical transfer closure or authority inheritance, no extrapolation below N=-ln(8001), no P3/observables.
 

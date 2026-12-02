@@ -336,6 +336,14 @@
 - SHA-256: NOT_PINNED_BY_THIS_AUDIT
 - Evidence: SELECTED_TEXT_REVIEW; historical or optional contracts; consult current action before implementation
 
+### CLASS-V334
+
+- Title: CLASS public v3.3.4 exact upstream tree
+- Location: https://github.com/lesgourg/class_public/tree/e85808324f51fc694d12e3ed7439552a3c3f9540
+- SHA-256: not yet recovered as complete raw archive; exact Git commit and tree pinned
+- Evidence: TAG_COMMIT_AND_RECURSIVE_TREE_INSPECTED; commit e85808324f51fc694d12e3ed7439552a3c3f9540; Git tree 7b82d7154267ff90d5208e3f49915086d27ce642; 284 blobs / 20531481 bytes; README use/citation notice inspected; raw full tar acquisition unavailable locally, actual SHA256 inventory produced only by real execution; no redistribution clearance
+- Key members: `README.md`; `Makefile`; `include/background.h`; `include/common.h`; `source/input.c`; `source/output.c`; `source/background.c`; `source/thermodynamics.c`; `cl_permille.pre`
+
 ### UPSTREAM
 
 - Title: Original external reference repositories

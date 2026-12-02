@@ -1,5 +1,8 @@
 # MICRO-001-P2 — source-locked R34 HYREC-2 internal recombination and visibility
 
+**2 December 2026 implementation checkpoint (nonpromoting):** PR #76 merged into `62dfcf1d48f643b5fc957de286c3b94f0a090cc1`; exact-main CI/archive remain pending. PR #75 exact-main archive/readback complete. New [CLASS reference integration contract](CTRL001_CLASS_REFERENCE_INTEGRATION.md): CLASS v3.3.4 exact upstream commit/tree pinned; independent GR-only adapter, source-tree validation, actual output parser/comparators and receipts implemented. Local 86 targeted tests pass (11 skipped), 19 new CLASS contract tests. Actual upstream compilation and Boltzmann execution NOT_RUN locally (source acquisition unavailable); new dedicated installed-wheel upstream CI for both fixed GR presets is required. No scientific promotion.
+
+
 **2 December 2026 — nonpromoting software candidate.** Base main `ba6d0c130736762c37e90b7bc943278f2c2c02b1`, tree `e5e577ac28064d1de5ae01072a2afc939cf1f1e4`. PR #75 repaired exact-head 7/7 green and merged; previous #74 archive/checksum/readback verified. #75 exact-main [46792011281](https://github.com/HMarcusWH/native-eset/actions/runs/46792011281) and archive/readback pending. No P3/observables/physical provider, validation, production scoring, old authority transfer or canonical graph mutation.
 
 ## Source lock and recovery boundary

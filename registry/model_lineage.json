@@ -71,7 +71,7 @@
     {
       "backend_id": "native-bg8-primat-r31-internal",
       "theory_identity": "NATIVE_ESET_V172",
-      "mode": "BG8_SOURCE_DERIVED_INTERNAL_COMPOSITION_RESPONSE_MERGED_POSTMERGE_CI_PENDING",
+      "mode": "BG8_SOURCE_DERIVED_INTERNAL_COMPOSITION_RESPONSE_MERGED_ARCHIVE_VERIFIED",
       "admission": "NOT_AUTHORIZED_BY_THIS_BOOTSTRAP",
       "parent_background_adapter_identity_sha256": "7779f64815791ef3e69e2c89e7231facd119b256dd8a89610ae764d660d44df7",
       "successor_background_adapter_identity_sha256": "7a85b12893936069ee5f377f4136cd026fdf3aead63d7c5a8ecad1ef842e3306",
@@ -91,7 +91,7 @@
     {
       "backend_id": "native-p2-hyrec2-r34-internal",
       "theory_identity": "NATIVE_ESET_V172",
-      "mode": "P2_SOURCE_DERIVED_INTERNAL_RECOMBINATION_REVIEW_PENDING",
+      "mode": "P2_SOURCE_DERIVED_INTERNAL_RECOMBINATION_MERGED_POSTMERGE_CI_PENDING",
       "admission": "NOT_AUTHORIZED_BY_THIS_BOOTSTRAP",
       "parent_background_adapter_identity_sha256": "7779f64815791ef3e69e2c89e7231facd119b256dd8a89610ae764d660d44df7",
       "successor_background_adapter_identity_sha256": "7a85b12893936069ee5f377f4136cd026fdf3aead63d7c5a8ecad1ef842e3306",
@@ -105,6 +105,18 @@
       "conventional_cdm_retained": true,
       "downstream_authority_inherited": false,
       "SI_density_offset_R34_vs_BG8": 0.00026569336711301794
+    },
+    {
+      "backend_id": "external-class-v3.3.4-reference",
+      "theory_identity": "GR_LCDM_REFERENCE",
+      "mode": "CLASS_SOURCE_LOCKED_REFERENCE_ADAPTER_IMPLEMENTED_ACTUAL_EXECUTION_PENDING",
+      "admission": "NEVER_AN_ESET_PHYSICAL_PROVIDER",
+      "upstream_commit": "e85808324f51fc694d12e3ed7439552a3c3f9540",
+      "upstream_git_tree": "7b82d7154267ff90d5208e3f49915086d27ce642",
+      "implementation": "native_eset.backends.class_reference.replay_class",
+      "data_role": "FIXED_SYNTHETIC_GR_CONTROL_NO_FIT_NO_HELD_OUT_SCORE",
+      "native_authority_inherited": false,
+      "D_over_H_validation_weight": 0
     }
   ],
   "schema": "NATIVE_ESET_MODEL_LINEAGE_V1"

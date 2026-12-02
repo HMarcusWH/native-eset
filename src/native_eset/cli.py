@@ -25,12 +25,19 @@ def _parser() -> argparse.ArgumentParser:
                         help="Optional separately verified HIST-001 source pack for read-only preflight")
     co=sub.add_parser("control",help="Independent GR-LambdaCDM comparison only")
     co.add_argument("--z",nargs="+",type=float,default=[0.0,1.0,3.0])
+    cref=sub.add_parser("class-reference",help="Pinned independent CLASS GR reference only")
+    cref.add_argument("--class-source-tar",required=True)
+    cref.add_argument("--class-preset",required=True,choices=("parent-density","successor-density"))
+    cref.add_argument("--out",default="runs")
+    cref.add_argument("--strict",action="store_true",required=True)
     run=sub.add_parser("run",help="Execute source-locked control RunSpec")
     run.add_argument("--spec",required=True)
     run.add_argument("--out",default="runs")
     vr=sub.add_parser("verify",help="Verify locally stored run receipt/artifact hashes")
     vr.add_argument("--receipt",required=True)
     vr.add_argument("--expected-sha256", default=None)
+    vr.add_argument("--class-source-tar",default=None)
+    vr.add_argument("--class-preset",choices=("parent-density","successor-density"),default=None)
     vr.add_argument("--source-root", default=None,
                     help="Required for historical receipts; forbidden for GR reference-control receipts")
     native=sub.add_parser("native",help="Source-locked current native internal background regression only")
@@ -192,6 +199,17 @@ def _verify_receipt(args: argparse.Namespace) -> None:
     schema = record.get("schema")
     bg8_schema = "NATIVE_ESET_BG8_R31_INTERNAL_RECEIPT_V1"
     p2_schema = "NATIVE_ESET_P2_R34_INTERNAL_RECEIPT_V1"
+    class_schema = "NATIVE_ESET_CLASS_REFERENCE_RECEIPT_V1"
+    if schema == class_schema:
+        if not args.class_source_tar or not args.class_preset or not args.expected_sha256 or any(
+            x is not None for x in (args.source_root,args.source_archive,args.successor_source_root,args.bg8_source_root,args.p2_source_root,args.instance)
+        ):
+            raise ValueError("CLASS verify requires explicit --class-source-tar, --class-preset and --expected-sha256 only")
+        from native_eset.backends.class_reference import verify_class_receipt
+        emit(verify_class_receipt(args.class_source_tar,args.class_preset,receipt,expected_sha256=args.expected_sha256))
+        return
+    if args.class_source_tar is not None or args.class_preset is not None:
+        raise ValueError("CLASS options only for CLASS reference receipts")
     if schema != p2_schema and args.p2_source_root is not None:
         raise ValueError("--p2-source-root is only for P2 receipts")
     if schema not in {bg8_schema,p2_schema} and (args.bg8_source_root is not None or args.instance is not None):
@@ -257,6 +275,7 @@ def main() -> int:
                   "native_successor_scope":"SOURCE_DERIVED_INTERNAL_EXECUTION_ONLY_NOT_HISTORICAL_ORACLE_REPLAY",
                   "bg8_scope":"PINNED_R31_INTERNAL_COMPOSITION_RESPONSE_NOT_PROVIDER",
                   "p2_scope":"PINNED_R34_INTERNAL_RECOMBINATION_VISIBILITY_NOT_PROVIDER",
+                  "class_reference_scope":"PINNED_EXTERNAL_GR_REFERENCE_ONLY_NOT_ESET",
                   "physical_outputs_authorized":[]})
         elif args.command=="doctor":
             from native_eset.graph.resolver_adapter import approved_lock
@@ -281,8 +300,16 @@ def main() -> int:
                   "bg8_internal_executable_registered": CAPABILITIES["native-bg8-primat-r31-internal"].executable,
                   "bg8_physical_provider_admitted": False,
                   "p2_internal_executable_registered": CAPABILITIES["native-p2-hyrec2-r34-internal"].executable,
+                  "class_reference_adapter_registered": CAPABILITIES["external-class-v3.3.4-reference"].executable,
+                  "class_reference_execution": "REQUIRES_PINNED_EXTERNAL_SOURCE_AND_ACTUAL_RUN",
                   "p2_physical_provider_admitted": False,
                   "GitHub_CI": "NOT_VERIFIED_BY_LOCAL_DOCTOR"})
+        elif args.command=="class-reference":
+            from native_eset.backends.class_reference import run_class
+            result=run_class(args.class_source_tar,args.class_preset,args.out)
+            emit(result)
+            if result["status"]!="PASS_EXTERNAL_CLASS_GR_REFERENCE":
+                return 2
         elif args.command=="control":
             ctl=FlatGRLambdaCDM()
             emit({"control":"EXTERNAL_GR_LAMBDA_CDM_NOT_NATIVE_ESET",
@@ -330,7 +357,7 @@ def main() -> int:
             category = "NUMERICAL_NONCONVERGENCE"
         elif type(exc).__name__ in {"GraphIntegrityError", "ReceiptIntegrityError",
                                     "HistoricalReceiptIntegrityError", "HistoricalSourceIntegrityError", "HistoricalGDIntegrityError",
-                                    "P1RIntegrityError", "SuccessorIntegrityError", "BG8IntegrityError", "P2IntegrityError"}:
+                                    "P1RIntegrityError", "SuccessorIntegrityError", "BG8IntegrityError", "P2IntegrityError", "ClassReferenceIntegrityError"}:
             category = "INTEGRITY_FAILURE"
         elif type(exc).__name__ == "InvalidHistoricalRunSpec":
             category = "INVALID_HISTORICAL_SPEC"
