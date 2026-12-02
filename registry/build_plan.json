@@ -590,6 +590,39 @@
         "source/thermodynamics.c",
         "cl_permille.pre"
       ]
+    },
+    {
+      "id": "ROUND16-BACKGROUND-ARCHIVE",
+      "title": "Native_ESET_Current_Narrow_Background_Provider_Admission_v0_1.zip",
+      "sha256": "a15c0f10c05d3ca07ed15ad7c6e4ca3fde55b537faebb7c0438c60a19bfbd070",
+      "location": "Sealed graph locator eset:locator:round16:current-background-provider-admission-package; exact authorized Drive object",
+      "evidence": "RAW_ARCHIVE_VERIFIED; nine manifest members; six admitted archived products only; stale README heading preserved; no new solver",
+      "members": [
+        "provider_admission_decision.json",
+        "output_consistency_audit.json",
+        "SHA256SUMS.json",
+        "six admitted tables"
+      ]
+    },
+    {
+      "id": "ROUND16-BACKGROUND-CHECKPOINT",
+      "title": "Round16_Round5_Provider_Admission_Decision_Checkpoint_2026_09_03.json",
+      "sha256": "223239bff495eb792255bb4af08d06092e3be2c243868ebf5e739641c9d9566f",
+      "location": "Sealed graph locator eset:locator:round16:current-background-provider-admission-checkpoint; exact authorized Drive object",
+      "evidence": "RAW_CHECKPOINT_VERIFIED; exact archive binding and six scoped outputs; no validation or scoring",
+      "members": [
+        "Exact checkpoint JSON"
+      ]
+    },
+    {
+      "id": "CLASS-V334-PR77-V2-PARENT",
+      "title": "CLASS parent-density V2 reference artifact 15648368746",
+      "sha256": "ac4c55ec1255244444e29c3e60b6030603fe4b840f7b1785d5fd262c153912ad",
+      "location": "https://github.com/HMarcusWH/native-eset/actions/runs/46960756531/artifacts/15648368746",
+      "evidence": "RAW_ARCHIVE_VERIFIED; receipt 0873aac6895b84482127849299cf88d591b804a9207457d6e503b3d7991374af; 21 output hashes and 15 gates reaudited; archived fixed GR reference, not new execution",
+      "members": [
+        "V2 RunSpec, receipt, raw primary/refined CLASS outputs, verification summary"
+      ]
     }
   ],
   "packets": [
@@ -606,7 +639,7 @@
         "docs/RELEASE_PROTOCOL.md",
         "docs/HIST001_PR_INTEGRATION_CLOSEOUT_2026_11_30.md"
       ],
-      "action": "PR #75 exact-main 46792011281 6/6 PASS; six ZIPs, 72 receipt stages, 216 members, detached SHA and authenticated Drive readback verified. PR #76 merged on exact 7/7 green head. #76 exact-new-main 46878130756 6/6 PASS; six ZIPs, 72 stages, 216 members and authenticated archive/checksum/readback verified. #77 fresh V2 review and CI pending; independent review remains open.",
+      "action": "PR #75 and #76 exact-main six-platform CI and archive/checksum/authenticated Drive readback verified. #77 merged after exact-head 9/9 PASS and completed code/security review; all four PR artifact ZIPs audited. #77 exact-new-main 46995248010 / 46995248025 and release archival/readback pending. Independent human/rights review remains open.",
       "acceptance": "Exact SHA/tree, all required logs, independent artifact bytes/inventory, archive SHA and authorized Drive readback before pointer advance.",
       "limit": "G4b.1b remains the prior controlling fully verified release; #75 and #76 archive checkpoints recorded separately. No scientific promotion or release-pointer advance before all applicable gates."
     },
@@ -831,7 +864,7 @@
     {
       "id": "CTRL-001",
       "group": "CTRL-001",
-      "status": "REVIEW_PENDING",
+      "status": "INTEGRATED",
       "depends_on": [
         "RELEASE-001"
       ],
@@ -851,8 +884,8 @@
         "registry/equation_bindings.json",
         "docs/CTRL001_CLASS_REFERENCE_INTEGRATION.md"
       ],
-      "action": "Pinned upstream CLASS v3.3.4 exact commit/tree; implemented fixed independent GR reference, strict actual source validation/build/output array audit and fresh receipts; dedicated real-source CI for two presets. Review-driven V2 scope and source-native conventions repair; unchanged numerical inputs and gates.",
-      "acceptance": "Prior exact head 9/9 PASS; 1426 tests per platform, both real-source CLASS campaigns and fresh V1 receipt verification PASS. Repaired V2 metadata contract: 21 new local tests PASS, all prior numerical audit metrics recomputed exactly. Require fresh V2 CI and review before merge.",
+      "action": "Merged #77 as exact tested tree into 2f4b0947eebd661955be03cadecbecf4fc6a108a: fixed pinned CLASS V2 reference, both real-source campaigns and fresh receipt verification passed, canonical control scope and conventions bound.",
+      "acceptance": "Exact repaired head 9/9 PASS; 1447 passed, 14 skipped, 32 subtests per platform; both actual CLASS campaigns and fresh V2 verification passed. Four ZIP SHA checks, 42/42 CLASS output hashes, ten metadata records, 30 numerical gates and audit metrics independently reproduced. Exact-head code/security reviews completed. Postmerge CI/archive/readback pending.",
       "limit": "V2 fresh upstream execution not yet run locally. Original CLASS use/citation conditions retained; no redistribution clearance or vendored bytes. GR comparison only, not ESET provider/validation/authority."
     },
     {
@@ -1077,15 +1110,23 @@
       "source_ids": [
         "VC1",
         "STEP11",
-        "FINISH-OCT14"
+        "FINISH-OCT14",
+        "ROUND16-BACKGROUND-ARCHIVE",
+        "ROUND16-BACKGROUND-CHECKPOINT",
+        "CLASS-V334-PR77-V2-PARENT",
+        "GRAPH-01639"
       ],
       "repo_paths": [
         "src/native_eset/runner.py",
-        "src/native_eset/capabilities.py"
+        "src/native_eset/capabilities.py",
+        "src/native_eset/backends/round16_background.py",
+        "src/native_eset/cli.py",
+        "tests/test_round16_background_archive.py",
+        "docs/OBS001_BACKGROUND_ARCHIVE_INTEGRATION.md"
       ],
-      "action": "Expose narrow admitted background products and separately authorized geometry/AP diagnostic; implement common model-specific runner/receipt dispatch without weakening RUN-000.",
-      "acceptance": "Exact model identity and observable-specific authority, H/distances units, convergence and external controls; unsupported outputs blocked.",
-      "limit": "No native r_d or physical BAO score from geometry ratio; already viewed DESI development data."
+      "action": "Bounded A implemented locally: exact Round16 archive re-export using full sealed graph authority and archived CLASS V2 control diagnostic. Dedicated model-specific run/verify dispatch; RUN-000 unchanged. Fresh native provider-normalized computation, finite-instance reconciliation and separate geometry/AP authorization remain outstanding.",
+      "acceptance": "Bounded A: 31/31 graph source hashes, 219/219 resolver partitions, 6/6 scoped output authorizations; 14/14 local tests including protected sources and forged receipt rejection; 70/70 installed wheel source files identical and fresh archive audit receipt verified. Exact-head CI/review pending. Full packet still requires native convergence and identity-specific admission.",
+      "limit": "No native r_d, AP/BAO score, new provider admission, native successor authority transfer, fit or validation. Archived tables are not fresh dynamics. Already viewed DESI development data remains excluded from independent validation."
     },
     {
       "id": "OBS-001-P4",

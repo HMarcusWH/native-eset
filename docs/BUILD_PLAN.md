@@ -23,7 +23,7 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 | HIST-003-GALAXY | HIST-002 | SOURCE_RECOVERY | HIST-001 |
 | NATIVE-001-P1R | NATIVE-001 | INTEGRATED | RELEASE-001 |
 | NATIVE-001-SUCCESSOR | NATIVE-001 | INTEGRATED | NATIVE-001-P1R |
-| CTRL-001 | CTRL-001 | REVIEW_PENDING | RELEASE-001 |
+| CTRL-001 | CTRL-001 | INTEGRATED | RELEASE-001 |
 | MICRO-001-BG8 | MICRO-001 | INTEGRATED | NATIVE-001-SUCCESSOR |
 | MICRO-001-P2 | MICRO-001 | INTEGRATED | NATIVE-001-SUCCESSOR, MICRO-001-BG8 |
 | MICRO-002-MK136 | MICRO-001 | RESEARCH_PENDING | Independent |
@@ -49,7 +49,7 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### RELEASE-001
 
-**Work:** PR #75 exact-main 46792011281 6/6 PASS; six ZIPs, 72 receipt stages, 216 members, detached SHA and authenticated Drive readback verified. PR #76 merged on exact 7/7 green head. #76 exact-new-main 46878130756 6/6 PASS; six ZIPs, 72 stages, 216 members and authenticated archive/checksum/readback verified. #77 fresh V2 review and CI pending; independent review remains open.
+**Work:** PR #75 and #76 exact-main six-platform CI and archive/checksum/authenticated Drive readback verified. #77 merged after exact-head 9/9 PASS and completed code/security review; all four PR artifact ZIPs audited. #77 exact-new-main 46995248010 / 46995248025 and release archival/readback pending. Independent human/rights review remains open.
 
 **Existing source IDs:** GRAPH-01639, HIST001. See [source crosswalk](SOURCE_CROSSWALK.md).
 
@@ -181,13 +181,13 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### CTRL-001
 
-**Work:** Pinned upstream CLASS v3.3.4 exact commit/tree; implemented fixed independent GR reference, strict actual source validation/build/output array audit and fresh receipts; dedicated real-source CI for two presets. Review-driven V2 scope and source-native conventions repair; unchanged numerical inputs and gates.
+**Work:** Merged #77 as exact tested tree into 2f4b0947eebd661955be03cadecbecf4fc6a108a: fixed pinned CLASS V2 reference, both real-source campaigns and fresh receipt verification passed, canonical control scope and conventions bound.
 
 **Existing source IDs:** UPSTREAM, CLASS-V334, STEP133. See [source crosswalk](SOURCE_CROSSWALK.md).
 
 **Repository anchors:** `src/native_eset/backends/class_reference.py`, `src/native_eset/capabilities.py`, `src/native_eset/cli.py`, `tests/test_class_reference.py`, `.github/workflows/class_reference.yaml`, `config/upstream_adapters.json`, `registry/model_lineage.json`, `registry/equation_bindings.json`, `docs/CTRL001_CLASS_REFERENCE_INTEGRATION.md`.
 
-**Acceptance:** Prior exact head 9/9 PASS; 1426 tests per platform, both real-source CLASS campaigns and fresh V1 receipt verification PASS. Repaired V2 metadata contract: 21 new local tests PASS, all prior numerical audit metrics recomputed exactly. Require fresh V2 CI and review before merge.
+**Acceptance:** Exact repaired head 9/9 PASS; 1447 passed, 14 skipped, 32 subtests per platform; both actual CLASS campaigns and fresh V2 verification passed. Four ZIP SHA checks, 42/42 CLASS output hashes, ten metadata records, 30 numerical gates and audit metrics independently reproduced. Exact-head code/security reviews completed. Postmerge CI/archive/readback pending.
 
 **Stop / nonclaim:** V2 fresh upstream execution not yet run locally. Original CLASS use/citation conditions retained; no redistribution clearance or vendored bytes. GR comparison only, not ESET provider/validation/authority.
 
@@ -301,15 +301,15 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### OBS-001-BACKGROUND
 
-**Work:** Expose narrow admitted background products and separately authorized geometry/AP diagnostic; implement common model-specific runner/receipt dispatch without weakening RUN-000.
+**Work:** Bounded A implemented locally: exact Round16 archive re-export using full sealed graph authority and archived CLASS V2 control diagnostic. Dedicated model-specific run/verify dispatch; RUN-000 unchanged. Fresh native provider-normalized computation, finite-instance reconciliation and separate geometry/AP authorization remain outstanding.
 
-**Existing source IDs:** VC1, STEP11, FINISH-OCT14. See [source crosswalk](SOURCE_CROSSWALK.md).
+**Existing source IDs:** VC1, STEP11, FINISH-OCT14, ROUND16-BACKGROUND-ARCHIVE, ROUND16-BACKGROUND-CHECKPOINT, CLASS-V334-PR77-V2-PARENT, GRAPH-01639. See [source crosswalk](SOURCE_CROSSWALK.md).
 
-**Repository anchors:** `src/native_eset/runner.py`, `src/native_eset/capabilities.py`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+**Repository anchors:** `src/native_eset/runner.py`, `src/native_eset/capabilities.py`, `src/native_eset/backends/round16_background.py`, `src/native_eset/cli.py`, `tests/test_round16_background_archive.py`, `docs/OBS001_BACKGROUND_ARCHIVE_INTEGRATION.md`.
 
-**Acceptance:** Exact model identity and observable-specific authority, H/distances units, convergence and external controls; unsupported outputs blocked.
+**Acceptance:** Bounded A: 31/31 graph source hashes, 219/219 resolver partitions, 6/6 scoped output authorizations; 14/14 local tests including protected sources and forged receipt rejection; 70/70 installed wheel source files identical and fresh archive audit receipt verified. Exact-head CI/review pending. Full packet still requires native convergence and identity-specific admission.
 
-**Stop / nonclaim:** No native r_d or physical BAO score from geometry ratio; already viewed DESI development data.
+**Stop / nonclaim:** No native r_d, AP/BAO score, new provider admission, native successor authority transfer, fit or validation. Archived tables are not fresh dynamics. Already viewed DESI development data remains excluded from independent validation.
 
 ### OBS-001-P4
 

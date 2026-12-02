@@ -365,3 +365,31 @@ Private companion: `ESET_Source_to_Implementation_Audit_Checkpoint_v0_2_PRIVATE_
 ### HIST-002-GD follow-up, 30 November 2026
 
 Recovered the exact six externally held source/oracle objects; see [integration contract](HIST002_GD_INTEGRATION.md). Historical JSON/MD bundles v0.11 SHA-256 `1dea5b451e3080afa531ef0f534ffab32d2c1fefc45b56b1563fbf4fcfadf07a` and v0.12 SHA-256 `c4ab7e33b4b768db3489da5e2b533569100337fdbb511308cb57d10351f67a15` independently supply identical original realization, solver specification and solver-result JSON bytes; v0.12 also supplies identical audit JSON. They do not contain the notebook or full trajectory. The external source-only policy is retained.
+
+## OBS-001-BACKGROUND-A source additions
+
+### ROUND16-BACKGROUND-ARCHIVE
+
+- Title: Native_ESET_Current_Narrow_Background_Provider_Admission_v0_1.zip
+- Location: Sealed graph locator eset:locator:round16:current-background-provider-admission-package; exact authorized Drive object
+- SHA-256: `a15c0f10c05d3ca07ed15ad7c6e4ca3fde55b537faebb7c0438c60a19bfbd070`
+- Evidence: RAW_ARCHIVE_VERIFIED; nine manifest members; six admitted archived products only; stale README heading preserved; no new solver
+- Key members: provider_admission_decision.json; output_consistency_audit.json; SHA256SUMS.json; six admitted tables
+
+### ROUND16-BACKGROUND-CHECKPOINT
+
+- Title: Round16_Round5_Provider_Admission_Decision_Checkpoint_2026_09_03.json
+- Location: Sealed graph locator eset:locator:round16:current-background-provider-admission-checkpoint; exact authorized Drive object
+- SHA-256: `223239bff495eb792255bb4af08d06092e3be2c243868ebf5e739641c9d9566f`
+- Evidence: RAW_CHECKPOINT_VERIFIED; exact archive binding and six scoped outputs; no validation or scoring
+- Key members: Exact checkpoint JSON
+
+### CLASS-V334-PR77-V2-PARENT
+
+- Title: CLASS parent-density V2 reference artifact 15648368746
+- Location: https://github.com/HMarcusWH/native-eset/actions/runs/46960756531/artifacts/15648368746
+- SHA-256: `ac4c55ec1255244444e29c3e60b6030603fe4b840f7b1785d5fd262c153912ad`
+- Evidence: RAW_ARCHIVE_VERIFIED; receipt 0873aac6895b84482127849299cf88d591b804a9207457d6e503b3d7991374af; 21 output hashes and 15 gates reaudited; archived fixed GR reference, not new execution
+- Key members: V2 RunSpec, receipt, raw primary/refined CLASS outputs, verification summary
+
+See [bounded integration contract](OBS001_BACKGROUND_ARCHIVE_INTEGRATION.md). All original archives and the sealed graph remain external.

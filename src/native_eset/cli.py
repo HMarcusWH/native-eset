@@ -30,6 +30,19 @@ def _parser() -> argparse.ArgumentParser:
     cref.add_argument("--class-preset",required=True,choices=("parent-density","successor-density"))
     cref.add_argument("--out",default="runs")
     cref.add_argument("--strict",action="store_true",required=True)
+    obs=sub.add_parser("obs-background",help="Exact admitted Round16 archive and CLASS diagnostic only")
+    obs_sub=obs.add_subparsers(dest="obs_command",required=True)
+    for mode in ("run", "verify"):
+        ob=obs_sub.add_parser(mode)
+        ob.add_argument("--provider-archive",required=True)
+        ob.add_argument("--provider-checkpoint",required=True)
+        ob.add_argument("--graph-dir",required=True)
+        ob.add_argument("--class-reference-archive",required=True)
+        if mode=="run":
+            ob.add_argument("--out",required=True)
+        else:
+            ob.add_argument("--receipt",required=True)
+            ob.add_argument("--expected-sha256",required=True)
     run=sub.add_parser("run",help="Execute source-locked control RunSpec")
     run.add_argument("--spec",required=True)
     run.add_argument("--out",default="runs")
@@ -304,6 +317,13 @@ def main() -> int:
                   "class_reference_execution": "REQUIRES_PINNED_EXTERNAL_SOURCE_AND_ACTUAL_RUN",
                   "p2_physical_provider_admitted": False,
                   "GitHub_CI": "NOT_VERIFIED_BY_LOCAL_DOCTOR"})
+        elif args.command=="obs-background":
+            from native_eset.backends.round16_background import run_archive, verify_archive
+            sources=(args.provider_archive,args.provider_checkpoint,args.graph_dir,args.class_reference_archive)
+            if args.obs_command=="run":
+                emit(run_archive(*sources,args.out))
+            else:
+                emit(verify_archive(*sources,args.receipt,expected_sha256=args.expected_sha256))
         elif args.command=="class-reference":
             from native_eset.backends.class_reference import run_class
             result=run_class(args.class_source_tar,args.class_preset,args.out)
@@ -357,7 +377,7 @@ def main() -> int:
             category = "NUMERICAL_NONCONVERGENCE"
         elif type(exc).__name__ in {"GraphIntegrityError", "ReceiptIntegrityError",
                                     "HistoricalReceiptIntegrityError", "HistoricalSourceIntegrityError", "HistoricalGDIntegrityError",
-                                    "P1RIntegrityError", "SuccessorIntegrityError", "BG8IntegrityError", "P2IntegrityError", "ClassReferenceIntegrityError"}:
+                                    "P1RIntegrityError", "SuccessorIntegrityError", "BG8IntegrityError", "P2IntegrityError", "ClassReferenceIntegrityError", "BackgroundArchiveError"}:
             category = "INTEGRITY_FAILURE"
         elif type(exc).__name__ == "InvalidHistoricalRunSpec":
             category = "INVALID_HISTORICAL_SPEC"
