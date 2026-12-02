@@ -21,7 +21,7 @@
     {
       "name": "PRIMAT",
       "repository": "https://github.com/CyrilPitrou/primat",
-      "status": "SCOPED_EXTERNAL_INTERNAL_BRIDGE_EXECUTED_REVIEW_PENDING",
+      "status": "SCOPED_EXTERNAL_INTERNAL_BRIDGE_MERGED_POSTMERGE_CI_PENDING",
       "source_commit": "4bf97d5082eee54b9df50d88f43182bb651fea80",
       "license_verified": false,
       "role": "NUCLEAR_BBN_REFERENCE",
@@ -36,10 +36,18 @@
     {
       "name": "HYREC-2",
       "repository": "https://github.com/nanoomlee/HYREC-2",
-      "status": "PLANNED",
+      "status": "SCOPED_EXTERNAL_INTERNAL_BRIDGE_EXECUTED_REVIEW_PENDING",
       "source_commit": null,
       "license_verified": false,
-      "role": "RECOMBINATION_REFERENCE"
+      "role": "RECOMBINATION_REFERENCE",
+      "source_archive_sha256": "50eb5ef291b7a68b5a9e67ebdc40c4d0fb34bc310144e824d064489ad7b14277",
+      "source_version": "HYREC-2 July 2020 SWIFT",
+      "driver_sha256": "f66ebe4e7a84e7f753f613b648a644072900393bf6b83f90021d5678151d1a67",
+      "redistribution_rights_review": "PENDING_NO_VENDORED_CODE",
+      "scope": "EXACT_R34_EXTERNAL_H_DRIVER_INTERNAL_RECOMBINATION_ONLY",
+      "original_stock_reference_replay": "NOT_RUN_STOCK_SOURCE_AND_ORACLE_NOT_RECOVERED",
+      "runtime_abi": "Linux x86_64 CPython 3.13 GCC",
+      "implementation": "src/native_eset/backends/p2_hyrec.py"
     },
     {
       "name": "Cobaya",

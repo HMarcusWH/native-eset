@@ -1,5 +1,8 @@
 # Native ESET — research repository
 
+**2 December 2026 implementation checkpoint (nonpromoting):** Repaired PR #75 merged into `ba6d0c130736762c37e90b7bc943278f2c2c02b1`; exact-main CI/archive remain pending. PR #74 exact-main archival/readback is complete. Both repaired BG8 campaigns freshly reproduced original campaign bytes. New [P2 integration contract](docs/MICRO001_P2_INTEGRATION.md): Recovered exact R34 HYREC-2 archive (48 manifest members, 16 runtime files); archived parent raw/table exact. Fresh parent and successor internal P2 each pass 12/12 new scoped gates; successor installed-wheel fresh full BG8→P2 receipt verification PASS. Original stock reference and STEP16 full oracle remain unrecovered. R34/BG8 SI density convention offset 0.0265693% retained; no physical thermal closure, P3 admission or authority inheritance.
+
+
 **1 December 2026 implementation checkpoint (nonpromoting):** PR #74 merged into `4bd596277c28d47bd4d5ecca1fdf60cf6a47bc55`; exact-main CI/archive remain pending. PR #73 exact-main archival/readback is complete. New [BG8 integration contract](docs/MICRO001_BG8_INTEGRATION.md): Source-locked R31 PRIMAT bridge runs both parent and derived successor, 894 audited nuclear integrations, all eight per-branch aggregate/witness gates pass, 1,952 parent response cells within 1e-4; both full receipts verified from installed wheel. Historical successor original wrapper/payload/full oracle remain unavailable. New internal execution only; no composition authority inheritance or provider admission.
 
 

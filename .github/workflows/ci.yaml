@@ -126,6 +126,8 @@ jobs:
           python -I -m native_eset native p1r-successor --help
           python -I -c "from native_eset.backends.bg8_primat import BACKEND, THEORY, OBSERVABLE; from native_eset.capabilities import require_capability; assert require_capability(BACKEND, THEORY, OBSERVABLE).observables == (OBSERVABLE,); print('BG8_INSTALLED_INTERNAL_CAPABILITY_ONLY')"
           python -I -m native_eset native bg8 --help
+          python -I -c "from native_eset.backends.p2_hyrec import BACKEND, THEORY, OBSERVABLE; from native_eset.capabilities import require_capability; assert require_capability(BACKEND, THEORY, OBSERVABLE).observables == (OBSERVABLE,); print('P2_INSTALLED_INTERNAL_CAPABILITY_ONLY')"
+          python -I -m native_eset native p2 --help
           python -m native_eset doctor
           python -m native_eset run --spec tests/fixtures/E_of_z.json --out runs_wheel
           python -m native_eset run --spec tests/fixtures/chi_dimensionless_of_z.json --out runs_wheel

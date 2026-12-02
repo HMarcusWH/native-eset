@@ -189,7 +189,24 @@
 - Title: Native_ESET_STEP15_STEP16_Successor_BG8_P2_Closure_v0_1.zip
 - Location: Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1 / STEP_15_16_Successor_BG8_and_P2_2026-09-26
 - SHA-256: `5cf2bddb0f28a3b1959bec7d3bcd742e1b71ea92b5a8145b5d107dc12e197e92`
-- Evidence: RAW_ARCHIVE_INVENTORY; scoped composition; original HYREC C source and external-H driver; existing P2 11/11 source-reported
+- Evidence: RAW_ARCHIVE_INVENTORY; scoped composition; original HYREC C source and external-H driver; existing P2 11/11 source-reported; CURRENT_BOUNDED_RECOVERY: locator zip ID null, folder contains reports only; archive not reobtained; separate STEP16 report and R34 archive verified.
+- Key members or identifiers: Report only
+
+### R34-P2
+
+- Title: Native_ESET_Round16_Round14R34_P2_Current_Recombination_Visibility_Runtime_v0_1.zip
+- Location: Authorized Drive R34 release 1lSxe20CXI8dWP_Q3wu2in3tOM-HqqCKJ
+- SHA-256: `50eb5ef291b7a68b5a9e67ebdc40c4d0fb34bc310144e824d064489ad7b14277`
+- Evidence: RAW_ARCHIVE_48_MANIFEST_HASHES_AND_16_RUNTIME_SOURCE_HASHES; original parent raw/table exact; fresh internal parent/successor runtime pass; original stock oracle not recovered
+- Key members or identifiers: `runtime_source/hyrec_external_h_driver.c`; `R34_Recombination_Runtime_Identity_v0_1.json`; `P2_CURRENT_ESET_RECOMBINATION_VISIBILITY_v0_1.csv`; `independent_peebles_check.py`; `reproduce_r34.py`
+
+### STEP16-P2
+
+- Title: P2_Successor_Recombination_Visibility_Runtime_Report_v0_1.md
+- Location: Authorized Drive STEP16 report 1jFLohx_B54rsWP4AoWtQ2QhqDDCMr65T
+- SHA-256: `3c8823adcc87b5778bb6817708c7ba4783a5eaa5a0078f915e8138d4c58a993e`
+- Evidence: RAW_REPORT_VERIFIED_1705_BYTES; archived headline targets pass fresh comparison; full original successor oracle not recovered
+- Key members or identifiers: Report only
 
 ### STEP17
 

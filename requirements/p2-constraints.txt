@@ -1,0 +1,4 @@
+# Exact locally verified numerical environment for R34/BG8 internal execution.
+# Linux x86_64 CPython 3.13; GCC is an explicitly recorded external compiler.
+-r bg8-constraints.txt
+pandas==2.2.3
