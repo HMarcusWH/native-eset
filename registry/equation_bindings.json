@@ -84,6 +84,18 @@
       "equation_source_sha256": "f66ebe4e7a84e7f753f613b648a644072900393bf6b83f90021d5678151d1a67",
       "theory_id": "NATIVE_ESET_V172",
       "unit_output": "internal x_e, n_e SI, conformal Gamma/Hstar, tau, visibility per N, T_b K, dlnTb/dN, mu_bar kg"
+    },
+    {
+      "equation_id": "control:class-v334:gr-background-thermodynamics-spectra",
+      "frame": "GR_REFERENCE_FLRW",
+      "implementation": "native_eset.backends.class_reference.replay_class",
+      "implementation_status": "REFERENCE_ADAPTER_IMPLEMENTED_REAL_UPSTREAM_EXECUTION_PENDING_NOT_ESET",
+      "source_path": "src/native_eset/backends/class_reference.py",
+      "source_sha256": "78615d186496bbb6702523480c489f3a44f6c3e61cad968a6b12d8d0e7cb35d2",
+      "upstream_git_commit": "e85808324f51fc694d12e3ed7439552a3c3f9540",
+      "upstream_git_tree": "7b82d7154267ff90d5208e3f49915086d27ce642",
+      "theory_id": "GR_LCDM_REFERENCE",
+      "unit_output": "CLASS source-native H/c, Mpc, conformal visibility, K, dimensionless scaled Cl and (Mpc/h)^3"
     }
   ],
   "schema": "NATIVE_ESET_EQUATION_BINDINGS_V1"

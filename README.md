@@ -1,5 +1,8 @@
 # Native ESET — research repository
 
+**2 December 2026 implementation checkpoint (nonpromoting):** PR #76 merged into `62dfcf1d48f643b5fc957de286c3b94f0a090cc1`; exact-main CI/archive remain pending. PR #75 exact-main archive/readback complete. New [CLASS reference integration contract](docs/CTRL001_CLASS_REFERENCE_INTEGRATION.md): CLASS v3.3.4 exact upstream commit/tree pinned; independent GR-only adapter, source-tree validation, actual output parser/comparators and receipts implemented. Local 86 targeted tests pass (11 skipped), 19 new CLASS contract tests. Actual upstream compilation and Boltzmann execution NOT_RUN locally (source acquisition unavailable); new dedicated installed-wheel upstream CI for both fixed GR presets is required. No scientific promotion.
+
+
 **2 December 2026 implementation checkpoint (nonpromoting):** Repaired PR #75 merged into `ba6d0c130736762c37e90b7bc943278f2c2c02b1`; exact-main CI/archive remain pending. PR #74 exact-main archival/readback is complete. Both repaired BG8 campaigns freshly reproduced original campaign bytes. New [P2 integration contract](docs/MICRO001_P2_INTEGRATION.md): Recovered exact R34 HYREC-2 archive (48 manifest members, 16 runtime files); archived parent raw/table exact. Fresh parent and successor internal P2 each pass 12/12 new scoped gates; successor installed-wheel fresh full BG8→P2 receipt verification PASS. Original stock reference and STEP16 full oracle remain unrecovered. R34/BG8 SI density convention offset 0.0265693% retained; no physical thermal closure, P3 admission or authority inheritance.
 
 

@@ -5,10 +5,19 @@
     {
       "name": "CLASS",
       "repository": "https://github.com/lesgourg/class_public",
-      "status": "PLANNED",
-      "source_commit": null,
+      "status": "REFERENCE_ADAPTER_IMPLEMENTED_REAL_UPSTREAM_EXECUTION_PENDING",
+      "source_commit": "e85808324f51fc694d12e3ed7439552a3c3f9540",
       "license_verified": false,
-      "role": "UNMODIFIED_COSMOLOGY_GR_REFERENCE"
+      "role": "UNMODIFIED_COSMOLOGY_GR_REFERENCE",
+      "source_git_tree": "7b82d7154267ff90d5208e3f49915086d27ce642",
+      "source_version": "v3.3.4",
+      "source_regular_files": 284,
+      "source_total_bytes": 20531481,
+      "usage_notice": "README permits use with CLASS II publication citation arXiv:1104.2933; redistribution clearance not established",
+      "redistribution_rights_review": "PENDING_NO_VENDORED_CODE",
+      "scope": "FIXED_GR_REFERENCE_ONLY_NOT_ESET_PROVIDER",
+      "runtime_abi": "Linux x86_64 GCC/G++",
+      "implementation": "src/native_eset/backends/class_reference.py"
     },
     {
       "name": "SUNDIALS",
@@ -21,7 +30,7 @@
     {
       "name": "PRIMAT",
       "repository": "https://github.com/CyrilPitrou/primat",
-      "status": "SCOPED_EXTERNAL_INTERNAL_BRIDGE_MERGED_POSTMERGE_CI_PENDING",
+      "status": "SCOPED_EXTERNAL_INTERNAL_BRIDGE_MERGED_ARCHIVE_VERIFIED",
       "source_commit": "4bf97d5082eee54b9df50d88f43182bb651fea80",
       "license_verified": false,
       "role": "NUCLEAR_BBN_REFERENCE",
@@ -36,7 +45,7 @@
     {
       "name": "HYREC-2",
       "repository": "https://github.com/nanoomlee/HYREC-2",
-      "status": "SCOPED_EXTERNAL_INTERNAL_BRIDGE_EXECUTED_REVIEW_PENDING",
+      "status": "SCOPED_EXTERNAL_INTERNAL_BRIDGE_MERGED_POSTMERGE_CI_PENDING",
       "source_commit": null,
       "license_verified": false,
       "role": "RECOMBINATION_REFERENCE",
