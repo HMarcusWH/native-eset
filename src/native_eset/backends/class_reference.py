@@ -27,7 +27,9 @@ BACKEND = "external-class-v3.3.4-reference"
 THEORY = "GR_LCDM_REFERENCE"
 OBSERVABLE = "class_gr_reference_background_thermodynamics_spectra"
 CLAIM = "EXTERNAL_CLASS_GR_REFERENCE_ONLY_NOT_ESET_PROVIDER"
-SCHEMA = "NATIVE_ESET_CLASS_REFERENCE_RECEIPT_V1"
+CONTROL_SCOPE = "EXTERNAL_REFERENCE_CONTROL_ONLY"
+SCHEMA = "NATIVE_ESET_CLASS_REFERENCE_RECEIPT_V2"
+SPEC_SCHEMA = "NATIVE_ESET_CLASS_REFERENCE_RUN_SPEC_V2"
 UPSTREAM = "https://github.com/lesgourg/class_public"
 COMMIT = "e85808324f51fc694d12e3ed7439552a3c3f9540"
 TREE = "7b82d7154267ff90d5208e3f49915086d27ce642"
@@ -60,6 +62,41 @@ class ClassReferenceIntegrityError(ValueError):
 def require(condition, message):
     if not condition:
         raise ClassReferenceIntegrityError(message)
+
+
+def reference_metadata(preset):
+    """Fixed, source-native conventions for the audited CLASS output products."""
+    require(preset in PRESETS, "unknown fixed CLASS reference preset")
+    return {
+        "scope": CONTROL_SCOPE, "claim_boundary": CLAIM,
+        "backend_id": BACKEND, "theory_id": THEORY, "observable": OBSERVABLE,
+        "model_id": "control:class-v3.3.4:" + preset, "preset": preset,
+        "upstream": UPSTREAM, "commit": COMMIT, "tree": TREE,
+        "frame": "GR_REFERENCE_FLRW",
+        "gauge": {"background": "NOT_APPLICABLE_BACKGROUND", "thermodynamics": "NOT_APPLICABLE_BACKGROUND",
+                  "perturbation_evolution": "SYNCHRONOUS",
+                  "cmb_spectra": "GAUGE_INVARIANT_OBSERVABLES",
+                  "linear_matter_power": "GAUGE_INVARIANT_COMOVING_MATTER_DENSITY"},
+        "coordinate": {"background": "redshift", "thermodynamics": "redshift",
+                       "cmb_spectra": "multipole_ell", "linear_matter_power": "comoving_wavenumber_at_z_0_or_1"},
+        "units": {"redshift": "1", "scale_factor": "1", "background_H": "1/Mpc (H/c)",
+                  "proper_time": "Gyr", "conformal_time": "Mpc (c times conformal time)",
+                  "distances": "Mpc", "densities": "8piG/3 scaled Mpc^-2",
+                  "thermodynamics_opacity_rate": "Mpc^-1", "thermodynamics_visibility": "per conformal Mpc",
+                  "electron_fraction": "1", "exp_minus_optical_depth": "1", "temperature": "K",
+                  "matter_k": "h/Mpc", "matter_power": "(Mpc/h)^3", "multipole_ell": "1",
+                  "CMB": "dimensionless ell(ell+1)C_ell/(2pi) in CLASS format including phiphi"},
+        "convention_authority": {"source_paths": ["source/input.c", "source/perturbations.c", "explanatory.ini", "cl_permille.pre"],
+                                 "gauge_default": "synchronous", "matter_source_in_current_gauge_default": False,
+                                 "precision_file_does_not_override_gauge": True,
+                                 "extra_raw_columns": "SOURCE_NATIVE_ARCHIVE_ONLY_UNLESS_SEPARATELY_CONTRACTED"},
+    }
+
+
+def _check_reference_metadata(record, preset):
+    expected = reference_metadata(preset)
+    require(type(record) is dict and all(record.get(k) == v for k, v in expected.items()),
+            "CLASS control scope/conventions differ from fresh fixed reference metadata")
 
 
 def _git_object(kind, raw):
@@ -317,11 +354,11 @@ def replay_class(source_tar,preset):
     require(read_sources(source_tar)[1]==inventory and source_tree_digest()==code,"CLASS source/package changed")
     all_pass=all(a["gates"].values()) and all(b["gates"].values()) and max(v for d in prec.values() for v in d.values())<SPECTRA_TOL
     status="PASS_EXTERNAL_CLASS_GR_REFERENCE" if all_pass else "FAIL_EXTERNAL_CLASS_REFERENCE_GATE"
-    spec={"schema":"NATIVE_ESET_CLASS_REFERENCE_RUN_SPEC_V1","backend_id":BACKEND,"theory_id":THEORY,"observable":OBSERVABLE,"claim_boundary":CLAIM,
-          "preset":preset,"upstream":UPSTREAM,"commit":COMMIT,"tree":TREE,"source_inventory_sha256":digest_bytes(canonical_json(inventory)),"input_sha256s":{n:digest_bytes(v) for n,v in inputs.items()},
+    metadata=reference_metadata(preset)
+    spec={"schema":SPEC_SCHEMA,**metadata,"source_inventory_sha256":digest_bytes(canonical_json(inventory)),"input_sha256s":{n:digest_bytes(v) for n,v in inputs.items()},
           "reference_only":True,"physical_provider_admitted":False,"data_role":"FIXED_SYNTHETIC_GR_CONTROL_NO_FIT_NO_HELD_OUT_SCORE","D_over_H_validation_weight":0}
-    audit={"status":status,"scope":CLAIM,"primary":a,"refined":b,"precision_differences":prec,"precision_gate":max(v for d in prec.values() for v in d.values())<SPECTRA_TOL,
-           "thresholds":{"H_density":H_TOL,"distance":DIST_TOL,"visibility_integral":VIS_TOL,"spectra_precision":SPECTRA_TOL},"units":{"background_H":"1/Mpc (H/c)","distances":"Mpc","densities":"8piG/3 scaled Mpc^-2","thermodynamics_visibility":"per conformal Mpc","temperature":"K","matter_k":"h/Mpc","matter_power":"(Mpc/h)^3","CMB":"dimensionless ell(ell+1)C_ell/(2pi) in CLASS format including phiphi"},
+    audit={"status":status,**metadata,"primary":a,"refined":b,"precision_differences":prec,"precision_gate":max(v for d in prec.values() for v in d.values())<SPECTRA_TOL,
+           "thresholds":{"H_density":H_TOL,"distance":DIST_TOL,"visibility_integral":VIS_TOL,"spectra_precision":SPECTRA_TOL},
            "physical_provider_admitted":False,"physical_outputs_authorized":[],"empirical_validation":"NOT_ESTABLISHED","production_scoring_authorized":False}
     runtime={"python":platform.python_version(),"platform":platform.platform(),"machine":platform.machine(),"tools":tool_info,"build":["make","-j2","class"],"threads":1,"precision":"original cl_permille.pre"}
     return spec,{**outputs,**inputs,"source_inventory.json":canonical_json(inventory),"audit.json":canonical_json(audit)},runtime,status
@@ -334,10 +371,14 @@ def class_reference_run(parameters, *, source_tar=None):
 
 def _artifacts(replay,code):
     spec,files,env,status=replay
+    preset=spec.get("preset")
+    require(spec.get("schema")==SPEC_SCHEMA,"CLASS RunSpec schema mismatch")
+    _check_reference_metadata(spec,preset)
+    _check_reference_metadata(strict_loads(files["audit.json"]),preset)
     files={**files,"run_spec.json":canonical_json(spec)}
     spec_hash=digest_bytes(files["run_spec.json"])
     run_id="class-ref-"+digest_bytes(canonical_json({"spec_sha256":spec_hash,"code_sha256":require_sha256(code),"environment":env}))
-    rec={"schema":SCHEMA,"run_id":run_id,"spec_sha256":spec_hash,"code_sha256":code,"environment":env,"output_files":{n:digest_bytes(b) for n,b in files.items()},"campaign_status":status,"claim_boundary":CLAIM,
+    rec={"schema":SCHEMA,"run_id":run_id,"spec_sha256":spec_hash,"code_sha256":code,"environment":env,"output_files":{n:digest_bytes(b) for n,b in files.items()},"campaign_status":status,**reference_metadata(preset),
          "physical_provider_admitted":False,"physical_outputs_authorized":[],"empirical_validation":"NOT_ESTABLISHED","production_scoring_authorized":False}
     raw=canonical_json(rec);return rec,{**files,"receipt.json":raw,"receipt.sha256":(digest_bytes(raw)+"\n").encode("ascii")}
 
@@ -353,7 +394,7 @@ def run_class(source_tar,preset,output_root):
     except BaseException:
         for n in files:(folder/n).unlink(missing_ok=True)
         folder.rmdir();raise
-    return {"status":replay[3],"run_id":receipt["run_id"],"output_dir":str(folder),"receipt_sha256":digest_bytes(files["receipt.json"]),"claim_boundary":CLAIM,"physical_provider_admitted":False}
+    return {"status":replay[3],"run_id":receipt["run_id"],"output_dir":str(folder),"receipt_sha256":digest_bytes(files["receipt.json"]),**reference_metadata(preset),"physical_provider_admitted":False}
 
 
 def verify_class_receipt(source_tar,preset,path,*,expected_sha256=None):
@@ -370,8 +411,16 @@ def verify_class_receipt(source_tar,preset,path,*,expected_sha256=None):
     require(files["receipt.sha256"]==(digest+"\n").encode("ascii"),"CLASS sidecar mismatch")
     rec=strict_loads(files["receipt.json"]);code=source_tree_digest()
     require(type(rec) is dict and canonical_json(rec)==files["receipt.json"] and rec.get("schema")==SCHEMA and rec.get("code_sha256")==code,"CLASS receipt schema/package mismatch")
-    require(rec.get("claim_boundary")==CLAIM and rec.get("physical_provider_admitted") is False and rec.get("physical_outputs_authorized")==[],"CLASS receipt claim firewall mismatch")
+    require(rec.get("claim_boundary")==CLAIM and rec.get("physical_provider_admitted") is False and rec.get("physical_outputs_authorized")==[]
+            and rec.get("empirical_validation")=="NOT_ESTABLISHED" and rec.get("production_scoring_authorized") is False,"CLASS receipt claim firewall mismatch")
+    _check_reference_metadata(rec,preset)
+    spec=strict_loads(files["run_spec.json"]);audit=strict_loads(files["audit.json"])
+    require(type(spec) is dict and spec.get("schema")==SPEC_SCHEMA,"CLASS RunSpec schema mismatch")
+    _check_reference_metadata(spec,preset);_check_reference_metadata(audit,preset)
+    require(rec.get("spec_sha256")==digest_bytes(files["run_spec.json"]) and
+            rec.get("output_files")=={n:digest_bytes(b) for n,b in files.items() if n not in ("receipt.json","receipt.sha256")},
+            "CLASS receipt output/spec digest mismatch")
     replay=replay_class(source_tar,preset);require(source_tree_digest()==code,"CLASS package changed during verify")
     expected,new=_artifacts(replay,code)
     require(folder.name==expected["run_id"] and files==new,"CLASS receipt differs from fresh execution")
-    return {"status":"VERIFIED_FRESH_EXTERNAL_CLASS_REFERENCE_ONLY","campaign_status":replay[3],"receipt_sha256":digest,"external_digest_matched":True,"physical_provider_admitted":False}
+    return {"status":"VERIFIED_FRESH_EXTERNAL_CLASS_REFERENCE_ONLY","campaign_status":replay[3],"receipt_sha256":digest,"external_digest_matched":True,**reference_metadata(preset),"physical_provider_admitted":False}

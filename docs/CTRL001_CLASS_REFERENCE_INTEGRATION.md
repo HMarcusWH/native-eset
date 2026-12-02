@@ -1,5 +1,15 @@
 # CTRL-001 — independent unmodified CLASS GR reference candidate
 
+## 2 December 2026 — review-driven metadata repair (third repair)
+
+Exact preceding head `67084ef437d4b02f3a4bb803744c55e7b1118e06` passed all 9 CI jobs: six platform regressions (1426 passed, 14 skipped, 32 subtests each), two real CLASS campaigns with fresh receipt verification (30/30 numerical gates combined), and the historical diagnostic. Both CLASS archive digests and 42 receipt-bound output hashes were independently verified. These are V1 evidence, not fresh execution of the repaired V2 package.
+
+External code review identified two P1 requirements: canonical `EXTERNAL_REFERENCE_CONTROL_ONLY` and explicit units, frame, gauge, coordinates and source/model identity. The V2 RunSpec and receipt bind the same fixed per-preset metadata in spec, audit, receipt and command summaries; verification rejects missing or altered conventions before replay. The existing CLASS-specific claim boundary remains unchanged. Pinned upstream input.c and perturbations.c plus explanatory.ini and cl_permille.pre establish synchronous evolution and gauge-invariant comoving matter-density power; background gauge is not applicable. Additional raw columns are source-native archive-only unless separately contracted. No physics equations, input parameters, numerical audit thresholds or output arrays were changed. Prior V1 receipts retain their original code/schema identity; no silent upgrade.
+
+Local repair: 21 new synthetic contract tests passed; the existing fixture is migrated to V2. All archived primary/refined audit metrics were independently recomputed exactly from both actual CLASS campaigns and matched; input INI bytes matched exactly. Repaired package digest `4c70168741789a20915852a2752967cbbf8c272351f40c7bf24ca1d10476d2e5`. Fresh V2 compilation, full CI and exact-head review remain required. No merge or scientific authority change.
+
+PR #76 exact main `62dfcf1d48f643b5fc957de286c3b94f0a090cc1` passed 6/6 postmerge jobs; all six artifact checksums, 72 receipt stages and 216 members audited. [Immutable archive](https://drive.google.com/file/d/14uG10XZdDAgB7BgLq4WCfwBJIFPCZm5Z/view), SHA-256 `9a2080f0f8994b0bf653c2216c6d73169337c331e1b9ce5aaf382911f29918c9`, [detached checksum](https://drive.google.com/file/d/1UeUy-fH7jJ0_bUeRxY5RUSzHtBOA7Yio/view) and authenticated Drive byte readback verified. No controlling release-pointer advance.
+
 **2 December 2026 — implementation pending real upstream execution.** Base main `62dfcf1d48f643b5fc957de286c3b94f0a090cc1`, tree `154ee9af1d173be0a7bde8b8975ddb9156be232d`. PR #76 merged after 7/7 exact-head green; prior #75 exact-main CI, six historical ZIPs, detached checksum, Drive readback and archive checkpoint verified. #76 exact-main [46878130756](https://github.com/HMarcusWH/native-eset/actions/runs/46878130756) and archive/readback pending. No native scientific admission.
 
 ## 2 December 2026 — legacy blocker test migration (second repair)

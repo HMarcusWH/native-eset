@@ -119,7 +119,10 @@ def test_cli_missing_source_and_other_receipt_options(tmp_path):
 @pytest.fixture
 def fake_replay(monkeypatch):
     def run(source,preset):
-        return {"preset":preset,"claim_boundary":c.CLAIM}, {n:b"synthetic\n" for n in c.ARTIFACTS-{"run_spec.json","receipt.json","receipt.sha256"}}, {"fixture":"synthetic"}, "FAIL_EXTERNAL_CLASS_REFERENCE_GATE"
+        metadata = c.reference_metadata(preset)
+        files = {n:b"synthetic\n" for n in c.ARTIFACTS-{"run_spec.json","receipt.json","receipt.sha256"}}
+        files["audit.json"] = c.canonical_json(metadata)
+        return {"schema":c.SPEC_SCHEMA,**metadata}, files, {"fixture":"synthetic"}, "FAIL_EXTERNAL_CLASS_REFERENCE_GATE"
     monkeypatch.setattr(c,"replay_class",run)
 
 
@@ -132,7 +135,7 @@ def test_receipt_requires_external_digest_and_retains_failure(tmp_path,fake_repl
     assert v["campaign_status"]==r["status"] and v["physical_provider_admitted"] is False
     assert json.loads(f.read_bytes())["code_sha256"]==source_tree_digest()
     with pytest.raises(FileExistsError):c.run_class(None,"parent-density",tmp_path)
-    with pytest.raises(c.ClassReferenceIntegrityError,match="differs from fresh"):
+    with pytest.raises(c.ClassReferenceIntegrityError,match="differ from fresh fixed reference metadata"):
         c.verify_class_receipt(None,"successor-density",f,expected_sha256=r["receipt_sha256"])
 
 

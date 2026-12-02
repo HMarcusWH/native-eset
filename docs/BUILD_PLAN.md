@@ -49,7 +49,7 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### RELEASE-001
 
-**Work:** PR #75 exact-main 46792011281 6/6 PASS; six ZIPs, 72 receipt stages, 216 members, detached SHA and authenticated Drive readback verified. PR #76 merged on exact 7/7 green head. Verify #76 exact-new-main 46878130756 and archive/readback; external review remains open.
+**Work:** PR #75 exact-main 46792011281 6/6 PASS; six ZIPs, 72 receipt stages, 216 members, detached SHA and authenticated Drive readback verified. PR #76 merged on exact 7/7 green head. #76 exact-new-main 46878130756 6/6 PASS; six ZIPs, 72 stages, 216 members and authenticated archive/checksum/readback verified. #77 fresh V2 review and CI pending; independent review remains open.
 
 **Existing source IDs:** GRAPH-01639, HIST001. See [source crosswalk](SOURCE_CROSSWALK.md).
 
@@ -57,7 +57,7 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 **Acceptance:** Exact SHA/tree, all required logs, independent artifact bytes/inventory, archive SHA and authorized Drive readback before pointer advance.
 
-**Stop / nonclaim:** G4b.1b remains the prior controlling fully verified release; #75 archive checkpoint recorded separately. No scientific promotion or release-pointer advance before all applicable gates.
+**Stop / nonclaim:** G4b.1b remains the prior controlling fully verified release; #75 and #76 archive checkpoints recorded separately. No scientific promotion or release-pointer advance before all applicable gates.
 
 ### NAV-001
 
@@ -181,15 +181,15 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### CTRL-001
 
-**Work:** Pinned upstream CLASS v3.3.4 exact commit/tree; implemented fixed independent GR reference, strict actual source validation/build/output array audit and fresh receipts; dedicated real-source CI for two presets.
+**Work:** Pinned upstream CLASS v3.3.4 exact commit/tree; implemented fixed independent GR reference, strict actual source validation/build/output array audit and fresh receipts; dedicated real-source CI for two presets. Review-driven V2 scope and source-native conventions repair; unchanged numerical inputs and gates.
 
 **Existing source IDs:** UPSTREAM, CLASS-V334, STEP133. See [source crosswalk](SOURCE_CROSSWALK.md).
 
 **Repository anchors:** `src/native_eset/backends/class_reference.py`, `src/native_eset/capabilities.py`, `src/native_eset/cli.py`, `tests/test_class_reference.py`, `.github/workflows/class_reference.yaml`, `config/upstream_adapters.json`, `registry/model_lineage.json`, `registry/equation_bindings.json`, `docs/CTRL001_CLASS_REFERENCE_INTEGRATION.md`.
 
-**Acceptance:** 86 local targeted pass/11 protected skips; 19 new contract tests; installed wheel source equality and missing-input fail-closed. Actual CLASS compilation, numerical array gates and fresh full receipt verification remain REQUIRED and NOT_RUN locally. Require both dedicated real-source jobs and ordinary CI before merge.
+**Acceptance:** Prior exact head 9/9 PASS; 1426 tests per platform, both real-source CLASS campaigns and fresh V1 receipt verification PASS. Repaired V2 metadata contract: 21 new local tests PASS, all prior numerical audit metrics recomputed exactly. Require fresh V2 CI and review before merge.
 
-**Stop / nonclaim:** Source acquisition DNS blocked locally; no actual Boltzmann execution claim until real workflow. README citation condition observed, no redistribution clearance or vendored bytes. GR comparison only, not ESET provider/validation/authority.
+**Stop / nonclaim:** V2 fresh upstream execution not yet run locally. Original CLASS use/citation conditions retained; no redistribution clearance or vendored bytes. GR comparison only, not ESET provider/validation/authority.
 
 ### MICRO-001-BG8
 

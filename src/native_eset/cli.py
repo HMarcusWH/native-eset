@@ -199,7 +199,7 @@ def _verify_receipt(args: argparse.Namespace) -> None:
     schema = record.get("schema")
     bg8_schema = "NATIVE_ESET_BG8_R31_INTERNAL_RECEIPT_V1"
     p2_schema = "NATIVE_ESET_P2_R34_INTERNAL_RECEIPT_V1"
-    class_schema = "NATIVE_ESET_CLASS_REFERENCE_RECEIPT_V1"
+    class_schema = "NATIVE_ESET_CLASS_REFERENCE_RECEIPT_V2"
     if schema == class_schema:
         if not args.class_source_tar or not args.class_preset or not args.expected_sha256 or any(
             x is not None for x in (args.source_root,args.source_archive,args.successor_source_root,args.bg8_source_root,args.p2_source_root,args.instance)
