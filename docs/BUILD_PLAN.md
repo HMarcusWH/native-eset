@@ -22,9 +22,9 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 | HIST-002-GD | HIST-002 | INTEGRATED | RELEASE-001 |
 | HIST-003-GALAXY | HIST-002 | SOURCE_RECOVERY | HIST-001 |
 | NATIVE-001-P1R | NATIVE-001 | INTEGRATED | RELEASE-001 |
-| NATIVE-001-SUCCESSOR | NATIVE-001 | REVIEW_PENDING | NATIVE-001-P1R |
+| NATIVE-001-SUCCESSOR | NATIVE-001 | INTEGRATED | NATIVE-001-P1R |
 | CTRL-001 | CTRL-001 | IMPLEMENTATION_PENDING | RELEASE-001 |
-| MICRO-001-BG8 | MICRO-001 | SOURCE_RECOVERY | NATIVE-001-SUCCESSOR |
+| MICRO-001-BG8 | MICRO-001 | REVIEW_PENDING | NATIVE-001-SUCCESSOR |
 | MICRO-001-P2 | MICRO-001 | INTEGRATION_PENDING | NATIVE-001-SUCCESSOR, MICRO-001-BG8 |
 | MICRO-002-MK136 | MICRO-001 | RESEARCH_PENDING | Independent |
 | MICRO-002-OWNER | MICRO-001 | OWNER_REQUIRED | Independent |
@@ -49,7 +49,7 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### RELEASE-001
 
-**Work:** PR #72 exact-main 46539585343 passed 6/6 and its six-ZIP 72/72-stage and 216/216-member audit and authenticated Drive archive/readback are complete. PR #73 merged on exact repaired 7/7 green head. Verify exact-new-main 46649693473 and archive/readback; external review accounting remains open.
+**Work:** PR #73 exact-main 46649693473 passed 6/6; six ZIPs, 72 receipt stages, 216 members, detached SHA and authenticated Drive readback verified. PR #74 merged on exact 7/7 green head. Verify #74 exact-new-main 46699224154 and archive/readback; external review accounting remains open.
 
 **Existing source IDs:** GRAPH-01639, HIST001. See [source crosswalk](SOURCE_CROSSWALK.md).
 
@@ -57,7 +57,7 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 **Acceptance:** Exact SHA/tree, all required logs, independent artifact bytes/inventory, archive SHA and authorized Drive readback before pointer advance.
 
-**Stop / nonclaim:** G4b.1b remains the prior controlling fully verified release; #72 archived checkpoint recorded separately. No scientific promotion or release-pointer advance before all applicable gates.
+**Stop / nonclaim:** G4b.1b remains the prior controlling fully verified release; #73 archived checkpoint recorded separately. No scientific promotion or release-pointer advance before all applicable gates.
 
 ### NAV-001
 
@@ -157,7 +157,7 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### NATIVE-001-P1R
 
-**Work:** Merged #73 after exact-head 7/7 and fresh protected parent replay; original solver and frozen identity retained. Exact-new-main CI/archives outstanding.
+**Work:** Merged #73, exact-main CI and archive/readback verified. Frozen solver and identity preserved; separate later 99-point thermal/root hardening and external review remain open.
 
 **Existing source IDs:** V172, VC1, GRAPH-01639. See [source crosswalk](SOURCE_CROSSWALK.md).
 
@@ -169,13 +169,13 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### NATIVE-001-SUCCESSOR
 
-**Work:** Implemented separate source-derived lower-baryon backend using exact parent producer, sealed graph partition and STEP11 report. Reexecute original normalization, fixed-mass negative, original 31 gates, and five off controls; bind fresh receipts to derived identity.
+**Work:** Merged #74 on exact 7/7 green candidate; source-derived successor remains distinct from unrecovered original STEP11 oracle/payload. Exact-main CI/archive remain pending.
 
 **Existing source IDs:** STEP11, STEP11-GRAPH-BRANCHES, VC1, V172, GRAPH-01639, STEP15-16. See [source crosswalk](SOURCE_CROSSWALK.md).
 
 **Repository anchors:** `src/native_eset/backends/v172_successor.py`, `src/native_eset/backends/v172.py`, `src/native_eset/capabilities.py`, `src/native_eset/cli.py`, `tests/test_v172_successor.py`, `registry/equation_bindings.json`, `registry/model_lineage.json`, `docs/NATIVE001_SUCCESSOR_INTEGRATION.md`.
 
-**Acceptance:** Original graph mass 0.2785311194501363; fresh root 0.27853111945013626 one ULP difference preserved; H(0)=0.9999999999999559, all 31/31 and 5/5, 2201x48 fresh cells. 36/36 combined authorized-source tests, local installed-wheel full fresh verification. Original oracle and payload not recovered; exact-head CI, review, prior archive pending.
+**Acceptance:** Prior 31/31 original gates, 5/5 off controls, 2201x48 fresh cells and 36/36 local targeted tests; exact-head 1362 passed, 12 skipped, 32 subtests per platform; exact tested tree merged. No archived successor oracle/payload recovery.
 
 **Stop / nonclaim:** Source-derived execution is not archived STEP11 full replay. Separate adapter identity; reconcile historical BG8/P2 identity before handoff; D/H zero validation weight, CDM retained, no provider or validation.
 
@@ -193,27 +193,27 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### MICRO-001-BG8
 
-**Work:** Recover original R30 successor PRIMAT producer and response ledger; reconcile its original historical successor identity/trajectory with the new derived background before binding scoped BG8. Do not graft existing authority.
+**Work:** Implemented exact R31 external source bridge with fresh parent and derived-successor background/weak history, source-native PRIMAT 67-coordinate campaign, R31 mass7 extension, immutable receipts and fresh verification.
 
-**Existing source IDs:** R30, STEP15-16, STEP133, STEP137. See [source crosswalk](SOURCE_CROSSWALK.md).
+**Existing source IDs:** R30, R31-BG8, R32-BG8, R6-BG8, STEP12-BG8, STEP15-BG8, STEP15-16, STEP133, STEP137, VC1, STEP11-GRAPH-BRANCHES. See [source crosswalk](SOURCE_CROSSWALK.md).
 
-**Repository anchors:** `config/upstream_adapters.json`, `registry/model_lineage.json`.
+**Repository anchors:** `src/native_eset/backends/bg8_primat.py`, `src/native_eset/capabilities.py`, `src/native_eset/cli.py`, `tests/test_bg8_primat.py`, `config/upstream_adapters.json`, `registry/model_lineage.json`, `registry/equation_bindings.json`, `requirements/bg8-constraints.txt`, `docs/MICRO001_BG8_INTEGRATION.md`.
 
-**Acceptance:** 67 declared nuisance coordinates; existing scoped composition replay; uncertainty/cross-correlation limits, no new fitted validation.
+**Acceptance:** 62 exact manifest-listed source files; 510+384 audited integrations; both 4/4 aggregate and 4/4 nonlinear gates; 1952 parent response cells within 1e-4, 538 binary64 equal; successor archived central and L1 comparisons pass; cold installed-wheel both full receipts verified. Full CI/review pending.
 
-**Stop / nonclaim:** R30 original producer not found in bounded search; later PRIMAT fast/reference runs not R30. Original STEP11 identity payload/trajectory missing; no automatic BG8/P2 inheritance or generic custom-background NEVO claim.
+**Stop / nonclaim:** Original successor STEP14 producer/full response oracle and STEP11 identity/trajectory not recovered. New internal execution only; no historical composition authority inheritance, physical BG8/P2/P3 admission, covariance or NEVO claim. D/H zero validation weight.
 
 ### MICRO-001-P2
 
-**Work:** Compile exact HYREC-2 external-H driver and source-replay scoped successor P2.
+**Work:** Recover exact HYREC-2 external-H driver; bind fresh same-instance BG8 internal composition and H history to a new nonpromoting source-derived P2 execution, retaining archived STEP16 comparison. Reconcile original historical identity separately before any scoped physical authority transfer.
 
 **Existing source IDs:** STEP15-16, MK112. See [source crosswalk](SOURCE_CROSSWALK.md).
 
-**Repository anchors:** `config/upstream_adapters.json`, `src/native_eset/backends/v172.py`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+**Repository anchors:** `config/upstream_adapters.json`, `src/native_eset/backends/v172.py`.
 
 **Acceptance:** Existing 11/11 scoped gates, 4097-row history, same H/BG8 identity, opacity/visibility/thermal outputs and independent checks.
 
-**Stop / nonclaim:** P2 input only; no physical perturbations; do not extrapolate below N=-ln(8001).
+**Stop / nonclaim:** Do not copy STEP15/16 authority across derived runtime identity. P2 internal input only; no physical perturbations; do not extrapolate below N=-ln(8001).
 
 ### MICRO-002-MK136
 

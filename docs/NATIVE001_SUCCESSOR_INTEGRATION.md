@@ -1,5 +1,8 @@
 # NATIVE-001-SUCCESSOR — source-derived lower-baryon background execution
 
+**1 December 2026 implementation checkpoint (nonpromoting):** PR #74 merged into `4bd596277c28d47bd4d5ecca1fdf60cf6a47bc55`; exact-main CI/archive remain pending. PR #73 exact-main archival/readback is complete. New [BG8 integration contract](MICRO001_BG8_INTEGRATION.md): Source-locked R31 PRIMAT bridge runs both parent and derived successor, 894 audited nuclear integrations, all eight per-branch aggregate/witness gates pass, 1,952 parent response cells within 1e-4; both full receipts verified from installed wheel. Historical successor original wrapper/payload/full oracle remain unavailable. New internal execution only; no composition authority inheritance or provider admission.
+
+
 **1 December 2026. Nonpromoting bounded software candidate.** Base main `b2fa7e5f96e11071c696ead20340c40054be3b18`, tree `943539c66ba6d81192f67d0455208f2321e65ce2`. PR #73 is merged; its exact-head 7/7 checks passed, and PR #72 exact-main archive/readback is recorded. PR #73 exact-main workflow [46649693473](https://github.com/HMarcusWH/native-eset/actions/runs/46649693473) and new archive/readback remain outstanding. This candidate may be reviewed but not treated as an accepted release.
 
 ## Source and scientific identity

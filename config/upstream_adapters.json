@@ -2,12 +2,68 @@
   "schema": "NATIVE_ESET_UPSTREAM_REGISTRY_V1",
   "policy": "EXTERNAL_PINNED_UNMODIFIED_REFS_NO_VENDORED_CODE",
   "adapters": [
-    {"name":"CLASS", "repository":"https://github.com/lesgourg/class_public", "status":"PLANNED", "source_commit":null, "license_verified":false, "role":"UNMODIFIED_COSMOLOGY_GR_REFERENCE"},
-    {"name":"SUNDIALS", "repository":"https://github.com/LLNL/sundials", "status":"PLANNED", "source_commit":null, "license_verified":false, "role":"NUMERICAL_ODE_DAE_SOLVER"},
-    {"name":"PRIMAT", "repository":"https://github.com/CyrilPitrou/primat", "status":"PLANNED", "source_commit":null, "license_verified":false, "role":"NUCLEAR_BBN_REFERENCE"},
-    {"name":"HYREC-2", "repository":"https://github.com/nanoomlee/HYREC-2", "status":"PLANNED", "source_commit":null, "license_verified":false, "role":"RECOMBINATION_REFERENCE"},
-    {"name":"Cobaya", "repository":"https://github.com/CobayaSampler/cobaya", "status":"PLANNED", "source_commit":null, "license_verified":false, "role":"LIKELIHOOD_AND_INFERENCE"},
-    {"name":"TreeCorr", "repository":"https://github.com/rmjarvis/TreeCorr", "status":"PLANNED", "source_commit":null, "license_verified":false, "role":"OBSERVATIONAL_CORRELATION"},
-    {"name":"lenstronomy", "repository":"https://github.com/lenstronomy/lenstronomy", "status":"PLANNED", "source_commit":null, "license_verified":false, "role":"STRONG_LENS_REFERENCE"}
+    {
+      "name": "CLASS",
+      "repository": "https://github.com/lesgourg/class_public",
+      "status": "PLANNED",
+      "source_commit": null,
+      "license_verified": false,
+      "role": "UNMODIFIED_COSMOLOGY_GR_REFERENCE"
+    },
+    {
+      "name": "SUNDIALS",
+      "repository": "https://github.com/LLNL/sundials",
+      "status": "PLANNED",
+      "source_commit": null,
+      "license_verified": false,
+      "role": "NUMERICAL_ODE_DAE_SOLVER"
+    },
+    {
+      "name": "PRIMAT",
+      "repository": "https://github.com/CyrilPitrou/primat",
+      "status": "SCOPED_EXTERNAL_INTERNAL_BRIDGE_EXECUTED_REVIEW_PENDING",
+      "source_commit": "4bf97d5082eee54b9df50d88f43182bb651fea80",
+      "license_verified": false,
+      "role": "NUCLEAR_BBN_REFERENCE",
+      "source_wheel_sha256": "43e835865331ac93322907a2a5ff531ccf2163b43c9b8b94f0c75012f1f3d4ee",
+      "license_expression_observed": "GPL-3.0-or-later",
+      "license_metadata_and_notices_present": true,
+      "redistribution_rights_review": "PENDING_NO_VENDORED_CODE",
+      "scope": "EXACT_R31_WHEEL_PYTHON_LT_NUMBA_KERNEL_ONLY_NOT_NATIVE_NEVO",
+      "runtime_abi": "Linux x86_64 CPython 3.13",
+      "implementation": "src/native_eset/backends/bg8_primat.py"
+    },
+    {
+      "name": "HYREC-2",
+      "repository": "https://github.com/nanoomlee/HYREC-2",
+      "status": "PLANNED",
+      "source_commit": null,
+      "license_verified": false,
+      "role": "RECOMBINATION_REFERENCE"
+    },
+    {
+      "name": "Cobaya",
+      "repository": "https://github.com/CobayaSampler/cobaya",
+      "status": "PLANNED",
+      "source_commit": null,
+      "license_verified": false,
+      "role": "LIKELIHOOD_AND_INFERENCE"
+    },
+    {
+      "name": "TreeCorr",
+      "repository": "https://github.com/rmjarvis/TreeCorr",
+      "status": "PLANNED",
+      "source_commit": null,
+      "license_verified": false,
+      "role": "OBSERVATIONAL_CORRELATION"
+    },
+    {
+      "name": "lenstronomy",
+      "repository": "https://github.com/lenstronomy/lenstronomy",
+      "status": "PLANNED",
+      "source_commit": null,
+      "license_verified": false,
+      "role": "STRONG_LENS_REFERENCE"
+    }
   ]
 }

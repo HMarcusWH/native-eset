@@ -33,6 +33,10 @@ CAPABILITIES = MappingProxyType({
         "native-v1.7.2-one-map-lower-baryon-successor", "NATIVE_ESET_V172", True,
         ("p1r_successor_internal_background_execution",),
         "P1R_SUCCESSOR_SOURCE_DERIVED_INTERNAL_EXECUTION_ONLY_NOT_PHYSICAL_PROVIDER"),
+    "native-bg8-primat-r31-internal": Capability(
+        "native-bg8-primat-r31-internal", "NATIVE_ESET_V172", True,
+        ("bg8_source_native_internal_composition_and_response",),
+        "BG8_SOURCE_DERIVED_INTERNAL_EXECUTION_ONLY_NOT_PHYSICAL_PROVIDER"),
 })
 
 

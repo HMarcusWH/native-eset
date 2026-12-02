@@ -3,19 +3,19 @@
   "as_of": "2026-12-01",
   "authority": "NONCANONICAL_PLANNING_ONLY",
   "baseline": {
-    "repo_commit": "b2fa7e5f96e11071c696ead20340c40054be3b18",
-    "tree": "943539c66ba6d81192f67d0455208f2321e65ce2",
-    "manifest_entries": 556,
+    "repo_commit": "4bd596277c28d47bd4d5ecca1fdf60cf6a47bc55",
+    "tree": "ed5247e184f9ab6722965f674fd09b5c6dbe85eb",
+    "manifest_entries": 559,
     "original_integration_prs": 28,
     "documentation_followup_pr": 70,
-    "prior_final_ci": 46539585343,
+    "prior_final_ci": 46649693473,
     "controlling_software_release": "G4b.1b",
     "theory": "public-native v1.7.2",
     "canonical_graph_release": "0.16.39",
     "canonical_graph_sha256": "163de068decc50d5339daa0a3fa4d38441f2441bf414a3131267ea02b312bc31",
     "conventional_cdm_retained": true,
-    "latest_main_ci": 46649693473,
-    "last_archived_main": "69beeeae6b42b010490e66216ba4737ed3bb1912"
+    "latest_main_ci": 46699224154,
+    "last_archived_main": "b2fa7e5f96e11071c696ead20340c40054be3b18"
   },
   "audit_checkpoint": {
     "private_companion": "ESET_Source_to_Implementation_Audit_Checkpoint_v0_2_PRIVATE_2026-11-30.json",
@@ -144,7 +144,7 @@
     "VALIDATION_BLOCKED"
   ],
   "recommended_after_release": [
-    "MICRO-001-BG8",
+    "MICRO-001-P2",
     "CTRL-001",
     "OBS-001-MEAS"
   ],
@@ -260,10 +260,13 @@
     {
       "id": "R30",
       "title": "STEP_14_R30_Rerooted_Successor_PRIMAT_p_Transport_2026-09-26",
-      "sha256": null,
+      "sha256": "2425b962dc4b7ac345f0955f9613cc150601154c216764c2ed84944b764170d8",
       "location": "Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1",
-      "evidence": "OUTPUT_CHUNKS_AND_REPORT_LOCATED; original producer not located in bounded search; do not confuse later PRIMAT upstream tests with R30 source replay",
-      "members": []
+      "evidence": "RAW_STEP14_REPORT_AND_MERGE_STDOUT_VERIFIED; original successor executable/full nuisance response oracle not recovered; new source-derived execution via R31 distinct. MERGE_STDOUT SHA 1046350d476fbc51ccd03fc0b615538bb91aff0678a03d16a07d0ba10d19834f",
+      "members": [
+        "R30_Rerooted_Successor_Provider_Audit_Report_v0_1.md",
+        "MERGE_STDOUT.txt"
+      ]
     },
     {
       "id": "STEP15-16",
@@ -496,6 +499,55 @@
       "members": [
         "eset:instance:p1r-rerooted-lowerbaryon-successor-2026-09-26"
       ]
+    },
+    {
+      "id": "R31-BG8",
+      "title": "Native_ESET_Round16_Round14R31_BG8_Mass7_Richardson_Tail_Resolution_Audit_v0_1.zip",
+      "sha256": "52e3cfeecb16f1f5b86bd3f2f6d8db8c8f847d002a48b14ab296b81f32a954cf",
+      "location": "Authorized Drive R31 release 1LLrvD3b26HSqGfMKVTJSfLn98cX0Qjhs",
+      "evidence": "RAW_ARCHIVE_17_HASHES_PLUS_NESTED_R14_23_HASHES; exact PRIMAT wheel; fresh parent/successor execution and archived parent response comparison passed",
+      "members": [
+        "source/r31_bridge_base.py",
+        "source/r31_mass7_extend.py",
+        "inputs/primat-0.3.3-exact-commit.whl",
+        "inputs/R30_ESET_Background_PRIMAT_p_Robust_Envelope_Execution_v0_1.json"
+      ]
+    },
+    {
+      "id": "R32-BG8",
+      "title": "Native_ESET_Round16_Round14R32_BG8_Physical_Abundance_Authority_Admission_v0_1.zip",
+      "sha256": "3cc43bf7e7a0c3b764ad2ad9f921893cdaa273d647f8a0959c1b5938225e64e7",
+      "location": "Authorized Drive R32 release 1Gafo5dAw4WjdEb5AUDxp1U6FX8SIeZfe",
+      "evidence": "RAW_ARCHIVE_16_HASHES; original parent scoped composition reference, no new admission",
+      "members": [
+        "results/BG8_Current_BBN_Composition_Authority_v0_1.json"
+      ]
+    },
+    {
+      "id": "R6-BG8",
+      "title": "Native_ESET_Round16_Round14R6_BG8_Predecoupling_Weak_History_Internal_Bridge_v0_1.zip",
+      "sha256": "ce07fe91dfa0fc321cc582e6bbbddcb02515e09e82eca8bd2d5c3fde7a58f1b3",
+      "location": "Authorized Drive R6 release 1oTx_yDCyVG5gorihTN221CyrqC55bGLl",
+      "evidence": "RAW_ARCHIVE_6_HASHES; inherited conditional Xn at N=-22 only; predecoupling campaign not reexecuted",
+      "members": [
+        "BG8_Predecoupling_Weak_History_Execution_Audit_v0_1.json"
+      ]
+    },
+    {
+      "id": "STEP12-BG8",
+      "title": "BG8_Rerooted_LowerBaryon_Successor_Replay_Report_v0_1.md",
+      "sha256": "e2187aa2a404ad78e495e233bf834194db8101011db1249f83888d6df75a9785",
+      "location": "Authorized Drive STEP12 report 1oeYwxFBfRoqjm70UgaGcBbbww5dgzhe1",
+      "evidence": "RAW_REPORT_VERIFIED; fresh conditional successor weak handoff agrees; historical R14 AlterBBN central crosscheck distinct",
+      "members": []
+    },
+    {
+      "id": "STEP15-BG8",
+      "title": "BG8_Rerooted_Successor_Physical_Abundance_Authority_Report_v0_1.md",
+      "sha256": "b93cb090c9ebc3533a6d50ba31b2884bacfb9374df85ecafc539d6aed67bdfbf",
+      "location": "Authorized Drive STEP15 report 1X6mXmWeh78TMNuqtyXRlrtBmJTxr8P8T",
+      "evidence": "RAW_REPORT_VERIFIED; historical scoped authority retained on original identity, no inheritance",
+      "members": []
     }
   ],
   "packets": [
@@ -512,9 +564,9 @@
         "docs/RELEASE_PROTOCOL.md",
         "docs/HIST001_PR_INTEGRATION_CLOSEOUT_2026_11_30.md"
       ],
-      "action": "PR #72 exact-main 46539585343 passed 6/6 and its six-ZIP 72/72-stage and 216/216-member audit and authenticated Drive archive/readback are complete. PR #73 merged on exact repaired 7/7 green head. Verify exact-new-main 46649693473 and archive/readback; external review accounting remains open.",
+      "action": "PR #73 exact-main 46649693473 passed 6/6; six ZIPs, 72 receipt stages, 216 members, detached SHA and authenticated Drive readback verified. PR #74 merged on exact 7/7 green head. Verify #74 exact-new-main 46699224154 and archive/readback; external review accounting remains open.",
       "acceptance": "Exact SHA/tree, all required logs, independent artifact bytes/inventory, archive SHA and authorized Drive readback before pointer advance.",
-      "limit": "G4b.1b remains the prior controlling fully verified release; #72 archived checkpoint recorded separately. No scientific promotion or release-pointer advance before all applicable gates."
+      "limit": "G4b.1b remains the prior controlling fully verified release; #73 archived checkpoint recorded separately. No scientific promotion or release-pointer advance before all applicable gates."
     },
     {
       "id": "NAV-001",
@@ -701,14 +753,14 @@
         "registry/model_lineage.json",
         "docs/NATIVE001_P1R_INTEGRATION.md"
       ],
-      "action": "Merged #73 after exact-head 7/7 and fresh protected parent replay; original solver and frozen identity retained. Exact-new-main CI/archives outstanding.",
+      "action": "Merged #73, exact-main CI and archive/readback verified. Frozen solver and identity preserved; separate later 99-point thermal/root hardening and external review remain open.",
       "acceptance": "Prior segmented original 31/31 and 18/18 targeted tests; exact-head 1346 passed, 10 skipped, 32 subtests per platform; fresh parent 105648/105648 binary64 exact. External review and later 99-point thermal/root replay remain separate.",
       "limit": "No provider, P3, physical observables, validation or CDM replacement; original root uniqueness not proved. Per-run receipt is fixed-mass Radau, not the full original campaign."
     },
     {
       "id": "NATIVE-001-SUCCESSOR",
       "group": "NATIVE-001",
-      "status": "REVIEW_PENDING",
+      "status": "INTEGRATED",
       "depends_on": [
         "NATIVE-001-P1R"
       ],
@@ -730,8 +782,8 @@
         "registry/model_lineage.json",
         "docs/NATIVE001_SUCCESSOR_INTEGRATION.md"
       ],
-      "action": "Implemented separate source-derived lower-baryon backend using exact parent producer, sealed graph partition and STEP11 report. Reexecute original normalization, fixed-mass negative, original 31 gates, and five off controls; bind fresh receipts to derived identity.",
-      "acceptance": "Original graph mass 0.2785311194501363; fresh root 0.27853111945013626 one ULP difference preserved; H(0)=0.9999999999999559, all 31/31 and 5/5, 2201x48 fresh cells. 36/36 combined authorized-source tests, local installed-wheel full fresh verification. Original oracle and payload not recovered; exact-head CI, review, prior archive pending.",
+      "action": "Merged #74 on exact 7/7 green candidate; source-derived successor remains distinct from unrecovered original STEP11 oracle/payload. Exact-main CI/archive remain pending.",
+      "acceptance": "Prior 31/31 original gates, 5/5 off controls, 2201x48 fresh cells and 36/36 local targeted tests; exact-head 1362 passed, 12 skipped, 32 subtests per platform; exact tested tree merged. No archived successor oracle/payload recovery.",
       "limit": "Source-derived execution is not archived STEP11 full replay. Separate adapter identity; reconcile historical BG8/P2 identity before handoff; D/H zero validation weight, CDM retained, no provider or validation."
     },
     {
@@ -756,23 +808,37 @@
     {
       "id": "MICRO-001-BG8",
       "group": "MICRO-001",
-      "status": "SOURCE_RECOVERY",
+      "status": "REVIEW_PENDING",
       "depends_on": [
         "NATIVE-001-SUCCESSOR"
       ],
       "source_ids": [
         "R30",
+        "R31-BG8",
+        "R32-BG8",
+        "R6-BG8",
+        "STEP12-BG8",
+        "STEP15-BG8",
         "STEP15-16",
         "STEP133",
-        "STEP137"
+        "STEP137",
+        "VC1",
+        "STEP11-GRAPH-BRANCHES"
       ],
       "repo_paths": [
+        "src/native_eset/backends/bg8_primat.py",
+        "src/native_eset/capabilities.py",
+        "src/native_eset/cli.py",
+        "tests/test_bg8_primat.py",
         "config/upstream_adapters.json",
-        "registry/model_lineage.json"
+        "registry/model_lineage.json",
+        "registry/equation_bindings.json",
+        "requirements/bg8-constraints.txt",
+        "docs/MICRO001_BG8_INTEGRATION.md"
       ],
-      "action": "Recover original R30 successor PRIMAT producer and response ledger; reconcile its original historical successor identity/trajectory with the new derived background before binding scoped BG8. Do not graft existing authority.",
-      "acceptance": "67 declared nuisance coordinates; existing scoped composition replay; uncertainty/cross-correlation limits, no new fitted validation.",
-      "limit": "R30 original producer not found in bounded search; later PRIMAT fast/reference runs not R30. Original STEP11 identity payload/trajectory missing; no automatic BG8/P2 inheritance or generic custom-background NEVO claim."
+      "action": "Implemented exact R31 external source bridge with fresh parent and derived-successor background/weak history, source-native PRIMAT 67-coordinate campaign, R31 mass7 extension, immutable receipts and fresh verification.",
+      "acceptance": "62 exact manifest-listed source files; 510+384 audited integrations; both 4/4 aggregate and 4/4 nonlinear gates; 1952 parent response cells within 1e-4, 538 binary64 equal; successor archived central and L1 comparisons pass; cold installed-wheel both full receipts verified. Full CI/review pending.",
+      "limit": "Original successor STEP14 producer/full response oracle and STEP11 identity/trajectory not recovered. New internal execution only; no historical composition authority inheritance, physical BG8/P2/P3 admission, covariance or NEVO claim. D/H zero validation weight."
     },
     {
       "id": "MICRO-001-P2",
@@ -790,9 +856,9 @@
         "config/upstream_adapters.json",
         "src/native_eset/backends/v172.py"
       ],
-      "action": "Compile exact HYREC-2 external-H driver and source-replay scoped successor P2.",
+      "action": "Recover exact HYREC-2 external-H driver; bind fresh same-instance BG8 internal composition and H history to a new nonpromoting source-derived P2 execution, retaining archived STEP16 comparison. Reconcile original historical identity separately before any scoped physical authority transfer.",
       "acceptance": "Existing 11/11 scoped gates, 4097-row history, same H/BG8 identity, opacity/visibility/thermal outputs and independent checks.",
-      "limit": "P2 input only; no physical perturbations; do not extrapolate below N=-ln(8001)."
+      "limit": "Do not copy STEP15/16 authority across derived runtime identity. P2 internal input only; no physical perturbations; do not extrapolate below N=-ln(8001)."
     },
     {
       "id": "MICRO-002-MK136",
