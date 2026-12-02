@@ -73,6 +73,17 @@
       "equation_source_sha256": "0472d21a22db3e7af7cd7597694418a00230926c80ab208bc519a8692862a43c",
       "theory_id": "NATIVE_ESET_V172",
       "unit_output": "internal nuclear abundance ratios and local linearized log-gradient norms"
+    },
+    {
+      "equation_id": "native:vc1:p2:r34:source-native-hyrec2-internal-recombination",
+      "frame": "NATIVE_V172_EINSTEIN_FIXED_MP",
+      "implementation": "native_eset.backends.p2_hyrec.replay_p2",
+      "implementation_status": "EXECUTABLE_INTERNAL_SOURCE_DERIVED_P2_EXTERNAL_SOURCE_ONLY",
+      "source_path": "src/native_eset/backends/p2_hyrec.py",
+      "source_sha256": "4da582867d4448ba32514d4e2b854b8aad3cf992178898ffe1cc06a89ec6a502",
+      "equation_source_sha256": "f66ebe4e7a84e7f753f613b648a644072900393bf6b83f90021d5678151d1a67",
+      "theory_id": "NATIVE_ESET_V172",
+      "unit_output": "internal x_e, n_e SI, conformal Gamma/Hstar, tau, visibility per N, T_b K, dlnTb/dN, mu_bar kg"
     }
   ],
   "schema": "NATIVE_ESET_EQUATION_BINDINGS_V1"

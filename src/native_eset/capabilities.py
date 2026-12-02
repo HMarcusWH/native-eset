@@ -37,6 +37,10 @@ CAPABILITIES = MappingProxyType({
         "native-bg8-primat-r31-internal", "NATIVE_ESET_V172", True,
         ("bg8_source_native_internal_composition_and_response",),
         "BG8_SOURCE_DERIVED_INTERNAL_EXECUTION_ONLY_NOT_PHYSICAL_PROVIDER"),
+    "native-p2-hyrec2-r34-internal": Capability(
+        "native-p2-hyrec2-r34-internal", "NATIVE_ESET_V172", True,
+        ("p2_source_native_internal_recombination_visibility",),
+        "P2_SOURCE_DERIVED_INTERNAL_EXECUTION_ONLY_NOT_PHYSICAL_PROVIDER"),
 })
 
 

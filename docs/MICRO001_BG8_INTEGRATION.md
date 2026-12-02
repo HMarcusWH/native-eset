@@ -1,5 +1,8 @@
 # MICRO-001-BG8 — pinned R31 PRIMAT internal composition and response execution
 
+**2 December 2026 implementation checkpoint (nonpromoting):** Repaired PR #75 merged into `ba6d0c130736762c37e90b7bc943278f2c2c02b1`; exact-main CI/archive remain pending. PR #74 exact-main archival/readback is complete. Both repaired BG8 campaigns freshly reproduced original campaign bytes. New [P2 integration contract](MICRO001_P2_INTEGRATION.md): Recovered exact R34 HYREC-2 archive (48 manifest members, 16 runtime files); archived parent raw/table exact. Fresh parent and successor internal P2 each pass 12/12 new scoped gates; successor installed-wheel fresh full BG8→P2 receipt verification PASS. Original stock reference and STEP16 full oracle remain unrecovered. R34/BG8 SI density convention offset 0.0265693% retained; no physical thermal closure, P3 admission or authority inheritance.
+
+
 **1 December 2026 — nonpromoting software candidate.** Base `4bd596277c28d47bd4d5ecca1fdf60cf6a47bc55`, tree `ed5247e184f9ab6722965f674fd09b5c6dbe85eb`. PR #74 merged with 7/7 exact-head jobs green; prior #73 exact-main archive, detached checksum and Drive readback verified. #74 exact-main [46699224154](https://github.com/HMarcusWH/native-eset/actions/runs/46699224154) and release archival remain separate outstanding gates. No canonical graph, physical provider, empirical validation, production scoring, BG8/P2/P3 authority transfer or no-CDM claim.
 
 ## 1 December 2026 — ZIP filename portability and integrity repair

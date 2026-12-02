@@ -1,21 +1,21 @@
 {
   "schema": "NATIVE_ESET_BUILD_NAVIGATION_V1",
-  "as_of": "2026-12-01",
+  "as_of": "2026-12-02",
   "authority": "NONCANONICAL_PLANNING_ONLY",
   "baseline": {
-    "repo_commit": "4bd596277c28d47bd4d5ecca1fdf60cf6a47bc55",
-    "tree": "ed5247e184f9ab6722965f674fd09b5c6dbe85eb",
-    "manifest_entries": 559,
+    "repo_commit": "ba6d0c130736762c37e90b7bc943278f2c2c02b1",
+    "tree": "e5e577ac28064d1de5ae01072a2afc939cf1f1e4",
+    "manifest_entries": 563,
     "original_integration_prs": 28,
     "documentation_followup_pr": 70,
-    "prior_final_ci": 46649693473,
+    "prior_final_ci": 46699224154,
     "controlling_software_release": "G4b.1b",
     "theory": "public-native v1.7.2",
     "canonical_graph_release": "0.16.39",
     "canonical_graph_sha256": "163de068decc50d5339daa0a3fa4d38441f2441bf414a3131267ea02b312bc31",
     "conventional_cdm_retained": true,
-    "latest_main_ci": 46699224154,
-    "last_archived_main": "b2fa7e5f96e11071c696ead20340c40054be3b18"
+    "latest_main_ci": 46792011281,
+    "last_archived_main": "4bd596277c28d47bd4d5ecca1fdf60cf6a47bc55"
   },
   "audit_checkpoint": {
     "private_companion": "ESET_Source_to_Implementation_Audit_Checkpoint_v0_2_PRIVATE_2026-11-30.json",
@@ -144,9 +144,10 @@
     "VALIDATION_BLOCKED"
   ],
   "recommended_after_release": [
-    "MICRO-001-P2",
     "CTRL-001",
-    "OBS-001-MEAS"
+    "OBS-001-MEAS",
+    "MICRO-002-OWNER",
+    "MICRO-002-MK136"
   ],
   "sources": [
     {
@@ -273,7 +274,7 @@
       "title": "Native_ESET_STEP15_STEP16_Successor_BG8_P2_Closure_v0_1.zip",
       "sha256": "5cf2bddb0f28a3b1959bec7d3bcd742e1b71ea92b5a8145b5d107dc12e197e92",
       "location": "Cosmology / stage c / ESET_Theory_State / reconciliation / ESET_End_to_End_Closure_Execution_2026_09_25_v0_1 / STEP_15_16_Successor_BG8_and_P2_2026-09-26",
-      "evidence": "RAW_ARCHIVE_INVENTORY; scoped composition; original HYREC C source and external-H driver; existing P2 11/11 source-reported",
+      "evidence": "RAW_ARCHIVE_INVENTORY; scoped composition; original HYREC C source and external-H driver; existing P2 11/11 source-reported; CURRENT_BOUNDED_RECOVERY: locator zip ID null, folder contains reports only; archive not reobtained; separate STEP16 report and R34 archive verified.",
       "members": []
     },
     {
@@ -548,6 +549,28 @@
       "location": "Authorized Drive STEP15 report 1X6mXmWeh78TMNuqtyXRlrtBmJTxr8P8T",
       "evidence": "RAW_REPORT_VERIFIED; historical scoped authority retained on original identity, no inheritance",
       "members": []
+    },
+    {
+      "id": "R34-P2",
+      "title": "Native_ESET_Round16_Round14R34_P2_Current_Recombination_Visibility_Runtime_v0_1.zip",
+      "sha256": "50eb5ef291b7a68b5a9e67ebdc40c4d0fb34bc310144e824d064489ad7b14277",
+      "location": "Authorized Drive R34 release 1lSxe20CXI8dWP_Q3wu2in3tOM-HqqCKJ",
+      "evidence": "RAW_ARCHIVE_48_MANIFEST_HASHES_AND_16_RUNTIME_SOURCE_HASHES; original parent raw/table exact; fresh internal parent/successor runtime pass; original stock oracle not recovered",
+      "members": [
+        "runtime_source/hyrec_external_h_driver.c",
+        "R34_Recombination_Runtime_Identity_v0_1.json",
+        "P2_CURRENT_ESET_RECOMBINATION_VISIBILITY_v0_1.csv",
+        "independent_peebles_check.py",
+        "reproduce_r34.py"
+      ]
+    },
+    {
+      "id": "STEP16-P2",
+      "title": "P2_Successor_Recombination_Visibility_Runtime_Report_v0_1.md",
+      "sha256": "3c8823adcc87b5778bb6817708c7ba4783a5eaa5a0078f915e8138d4c58a993e",
+      "location": "Authorized Drive STEP16 report 1jFLohx_B54rsWP4AoWtQ2QhqDDCMr65T",
+      "evidence": "RAW_REPORT_VERIFIED_1705_BYTES; archived headline targets pass fresh comparison; full original successor oracle not recovered",
+      "members": []
     }
   ],
   "packets": [
@@ -564,9 +587,9 @@
         "docs/RELEASE_PROTOCOL.md",
         "docs/HIST001_PR_INTEGRATION_CLOSEOUT_2026_11_30.md"
       ],
-      "action": "PR #73 exact-main 46649693473 passed 6/6; six ZIPs, 72 receipt stages, 216 members, detached SHA and authenticated Drive readback verified. PR #74 merged on exact 7/7 green head. Verify #74 exact-new-main 46699224154 and archive/readback; external review accounting remains open.",
+      "action": "PR #74 exact-main 46699224154 passed 6/6; six ZIPs, 72 receipt stages, 216 members, detached SHA and authenticated Drive readback verified. Repaired PR #75 merged on exact 7/7 green head. Verify #75 exact-new-main 46792011281 and archive/readback; external review accounting remains open.",
       "acceptance": "Exact SHA/tree, all required logs, independent artifact bytes/inventory, archive SHA and authorized Drive readback before pointer advance.",
-      "limit": "G4b.1b remains the prior controlling fully verified release; #73 archived checkpoint recorded separately. No scientific promotion or release-pointer advance before all applicable gates."
+      "limit": "G4b.1b remains the prior controlling fully verified release; #74 archived checkpoint recorded separately. No scientific promotion or release-pointer advance before all applicable gates."
     },
     {
       "id": "NAV-001",
@@ -782,7 +805,7 @@
         "registry/model_lineage.json",
         "docs/NATIVE001_SUCCESSOR_INTEGRATION.md"
       ],
-      "action": "Merged #74 on exact 7/7 green candidate; source-derived successor remains distinct from unrecovered original STEP11 oracle/payload. Exact-main CI/archive remain pending.",
+      "action": "Merged #74; exact-main CI and archive/checksum/readback verified. Source-derived successor remains distinct from unrecovered original STEP11 oracle/payload.",
       "acceptance": "Prior 31/31 original gates, 5/5 off controls, 2201x48 fresh cells and 36/36 local targeted tests; exact-head 1362 passed, 12 skipped, 32 subtests per platform; exact tested tree merged. No archived successor oracle/payload recovery.",
       "limit": "Source-derived execution is not archived STEP11 full replay. Separate adapter identity; reconcile historical BG8/P2 identity before handoff; D/H zero validation weight, CDM retained, no provider or validation."
     },
@@ -808,7 +831,7 @@
     {
       "id": "MICRO-001-BG8",
       "group": "MICRO-001",
-      "status": "REVIEW_PENDING",
+      "status": "INTEGRATED",
       "depends_on": [
         "NATIVE-001-SUCCESSOR"
       ],
@@ -836,29 +859,41 @@
         "requirements/bg8-constraints.txt",
         "docs/MICRO001_BG8_INTEGRATION.md"
       ],
-      "action": "Implemented exact R31 external source bridge with fresh parent and derived-successor background/weak history, source-native PRIMAT 67-coordinate campaign, R31 mass7 extension, immutable receipts and fresh verification.",
-      "acceptance": "62 exact manifest-listed source files; 510+384 audited integrations; both 4/4 aggregate and 4/4 nonlinear gates; 1952 parent response cells within 1e-4, 538 binary64 equal; successor archived central and L1 comparisons pass; cold installed-wheel both full receipts verified. Full CI/review pending.",
+      "action": "Merged repaired #75 after 7/7 exact-head green; both protected full campaigns freshly rerun on repaired package, campaign bytes identical to original. Exact-new-main CI/archives outstanding.",
+      "acceptance": "894 audited integrations; 62 source hashes and all R31 gates retained; repaired protected campaign JSONs byte-identical; exact-head 1387 passed, 13 skipped, 32 subtests per platform. Prior receipts tied to prior code, fresh execution separately recorded.",
       "limit": "Original successor STEP14 producer/full response oracle and STEP11 identity/trajectory not recovered. New internal execution only; no historical composition authority inheritance, physical BG8/P2/P3 admission, covariance or NEVO claim. D/H zero validation weight."
     },
     {
       "id": "MICRO-001-P2",
       "group": "MICRO-001",
-      "status": "INTEGRATION_PENDING",
+      "status": "REVIEW_PENDING",
       "depends_on": [
         "NATIVE-001-SUCCESSOR",
         "MICRO-001-BG8"
       ],
       "source_ids": [
+        "R34-P2",
+        "STEP16-P2",
         "STEP15-16",
-        "MK112"
+        "MK112",
+        "R31-BG8",
+        "VC1",
+        "STEP11-GRAPH-BRANCHES"
       ],
       "repo_paths": [
+        "src/native_eset/backends/p2_hyrec.py",
+        "src/native_eset/capabilities.py",
+        "src/native_eset/cli.py",
+        "tests/test_p2_hyrec.py",
         "config/upstream_adapters.json",
-        "src/native_eset/backends/v172.py"
+        "registry/model_lineage.json",
+        "registry/equation_bindings.json",
+        "requirements/p2-constraints.txt",
+        "docs/MICRO001_P2_INTEGRATION.md"
       ],
-      "action": "Recover exact HYREC-2 external-H driver; bind fresh same-instance BG8 internal composition and H history to a new nonpromoting source-derived P2 execution, retaining archived STEP16 comparison. Reconcile original historical identity separately before any scoped physical authority transfer.",
-      "acceptance": "Existing 11/11 scoped gates, 4097-row history, same H/BG8 identity, opacity/visibility/thermal outputs and independent checks.",
-      "limit": "Do not copy STEP15/16 authority across derived runtime identity. P2 internal input only; no physical perturbations; do not extrapolate below N=-ln(8001)."
+      "action": "Implemented source-locked R34 external-H HYREC-2, fresh same-instance full BG8 and P1R trajectory verification, coarse/fine, new matched direct/external H control, independent Peebles, immutable receipts.",
+      "acceptance": "48 source manifest hashes and 16 runtime source hashes; original parent raw and table byte-exact; both fresh 4097-row histories pass 12/12 new internal gates; successor archived headline max relative 5.07e-5; installed-wheel successor full fresh receipt verified. Actual CI/review pending.",
+      "limit": "Original stock reference and full STEP16 oracle unrecovered; historical 11/11 source-reported not all freshly replayed. R34/BG8 SI density offset 0.0265693% retained; no physical transfer closure or authority inheritance, no extrapolation below N=-ln(8001), no P3/observables."
     },
     {
       "id": "MICRO-002-MK136",
