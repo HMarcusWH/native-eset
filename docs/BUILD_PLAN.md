@@ -49,7 +49,7 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### RELEASE-001
 
-**Work:** PR #75 and #76 exact-main six-platform CI and archive/checksum/authenticated Drive readback verified. #77 merged after exact-head 9/9 PASS and completed code/security review; all four PR artifact ZIPs audited. #77 exact-new-main 46995248010 / 46995248025 and release archival/readback pending. Independent human/rights review remains open.
+**Work:** PR #75 and #76 exact-main CI and archive/readback verified. #77 exact-new-main 46995248010 / 46995248025 8/8 PASS; eight ZIPs, 266 members, 74 receipts, 114 bound hashes and all 50 CLASS member bytes verified, archive/checksum/authenticated Drive readback PASS. #78 merged exact 9/9 green after code/security reviews; four PR ZIPs audited. #78 postmerge 47140166331 / 47140166548 and release archival/readback pending. Independent human/rights review remains open.
 
 **Existing source IDs:** GRAPH-01639, HIST001. See [source crosswalk](SOURCE_CROSSWALK.md).
 
@@ -57,7 +57,7 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 **Acceptance:** Exact SHA/tree, all required logs, independent artifact bytes/inventory, archive SHA and authorized Drive readback before pointer advance.
 
-**Stop / nonclaim:** G4b.1b remains the prior controlling fully verified release; #75 and #76 archive checkpoints recorded separately. No scientific promotion or release-pointer advance before all applicable gates.
+**Stop / nonclaim:** G4b.1b remains the prior controlling fully verified release; #75, #76 and #77 archive checkpoints recorded separately. No scientific promotion or release-pointer advance before all applicable gates.
 
 ### NAV-001
 
@@ -187,7 +187,7 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 **Repository anchors:** `src/native_eset/backends/class_reference.py`, `src/native_eset/capabilities.py`, `src/native_eset/cli.py`, `tests/test_class_reference.py`, `.github/workflows/class_reference.yaml`, `config/upstream_adapters.json`, `registry/model_lineage.json`, `registry/equation_bindings.json`, `docs/CTRL001_CLASS_REFERENCE_INTEGRATION.md`.
 
-**Acceptance:** Exact repaired head 9/9 PASS; 1447 passed, 14 skipped, 32 subtests per platform; both actual CLASS campaigns and fresh V2 verification passed. Four ZIP SHA checks, 42/42 CLASS output hashes, ten metadata records, 30 numerical gates and audit metrics independently reproduced. Exact-head code/security reviews completed. Postmerge CI/archive/readback pending.
+**Acceptance:** Exact repaired head 9/9 PASS; 1447 passed, 14 skipped, 32 subtests per platform; both actual CLASS campaigns and fresh V2 verification passed. Exact-head code/security reviews completed. #77 postmerge 8/8 PASS; all 50 CLASS files identical to audited PR V2; eight-artifact audit archive/checksum/readback PASS.
 
 **Stop / nonclaim:** V2 fresh upstream execution not yet run locally. Original CLASS use/citation conditions retained; no redistribution clearance or vendored bytes. GR comparison only, not ESET provider/validation/authority.
 
@@ -301,15 +301,15 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### OBS-001-BACKGROUND
 
-**Work:** Bounded A implemented locally: exact Round16 archive re-export using full sealed graph authority and archived CLASS V2 control diagnostic. Dedicated model-specific run/verify dispatch; RUN-000 unchanged. Fresh native provider-normalized computation, finite-instance reconciliation and separate geometry/AP authorization remain outstanding.
+**Work:** Bounded A merged #78; exact-main CI/archive pending. B1 local fixed-mass native parent/successor dense geometry diagnostics with independently checked solver/quadrature screens and separately pinned CLASS controls. Posthoc Round16 source-grid clipping mechanism numerically reproduced; original producer recovery and new provider-normalized re-emission authority remain open. Dedicated dispatch, RUN-000 unchanged.
 
-**Existing source IDs:** VC1, STEP11, FINISH-OCT14, ROUND16-BACKGROUND-ARCHIVE, ROUND16-BACKGROUND-CHECKPOINT, CLASS-V334-PR77-V2-PARENT, GRAPH-01639. See [source crosswalk](SOURCE_CROSSWALK.md).
+**Existing source IDs:** VC1, STEP11, FINISH-OCT14, ROUND16-BACKGROUND-ARCHIVE, ROUND16-BACKGROUND-CHECKPOINT, CLASS-V334-PR77-V2-PARENT, GRAPH-01639, CLASS-V334-PR77-MAIN-PARENT, CLASS-V334-PR77-MAIN-SUCCESSOR. See [source crosswalk](SOURCE_CROSSWALK.md).
 
-**Repository anchors:** `src/native_eset/runner.py`, `src/native_eset/capabilities.py`, `src/native_eset/backends/round16_background.py`, `src/native_eset/cli.py`, `tests/test_round16_background_archive.py`, `docs/OBS001_BACKGROUND_ARCHIVE_INTEGRATION.md`.
+**Repository anchors:** `src/native_eset/runner.py`, `src/native_eset/capabilities.py`, `src/native_eset/backends/round16_background.py`, `src/native_eset/cli.py`, `tests/test_round16_background_archive.py`, `docs/OBS001_BACKGROUND_ARCHIVE_INTEGRATION.md`, `src/native_eset/backends/background_fresh.py`, `tests/test_background_fresh.py`, `docs/OBS001_BACKGROUND_FRESH_DIAGNOSTIC.md`.
 
-**Acceptance:** Bounded A: 31/31 graph source hashes, 219/219 resolver partitions, 6/6 scoped output authorizations; 14/14 local tests including protected sources and forged receipt rejection; 70/70 installed wheel source files identical and fresh archive audit receipt verified. Exact-head CI/review pending. Full packet still requires native convergence and identity-specific admission.
+**Acceptance:** A: exact-head 9/9 PASS, 1460 tests per platform, both reviews completed, 31/31 graph sources and six archived output authorizations previously verified. B1: 16/16 targeted protected-source tests, both fresh receipts and forged receipt rejection; 105648/105648 parent cells exact, finite solver and quadrature screens pass, 301/301 archived H values reconstructed from clipped parent grid. Full repository CI/review pending for B1.
 
-**Stop / nonclaim:** No native r_d, AP/BAO score, new provider admission, native successor authority transfer, fit or validation. Archived tables are not fresh dynamics. Already viewed DESI development data remains excluded from independent validation.
+**Stop / nonclaim:** No native r_d, AP/BAO score, new provider admission, native successor authority transfer, fit or validation. Archived tables unchanged; endpoint clipping finding requires reviewed source-owned correction before new physical use. Numerical origin evidence is not complete finite-identity equivalence. Already viewed DESI development data remains excluded from independent validation.
 
 ### OBS-001-P4
 
