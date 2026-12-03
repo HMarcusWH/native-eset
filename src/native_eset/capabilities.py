@@ -41,6 +41,9 @@ CAPABILITIES = MappingProxyType({
         "native-p2-hyrec2-r34-internal", "NATIVE_ESET_V172", True,
         ("p2_source_native_internal_recombination_visibility",),
         "P2_SOURCE_DERIVED_INTERNAL_EXECUTION_ONLY_NOT_PHYSICAL_PROVIDER"),
+    "native-p1r-background-formulation-audit": Capability(
+        "native-p1r-background-formulation-audit", "NATIVE_ESET_V172", True,
+        ("p1r_replacement_independent_numeric_audit",), "INDEPENDENT_NUMERICAL_FORMULATION_AUDIT_ONLY_NO_PHYSICAL_OUTPUT_ADMISSION"),
     "native-p1r-background-correction-candidate": Capability(
         "native-p1r-background-correction-candidate", "NATIVE_ESET_V172", True,
         ("p1r_background_correction_candidate",), "REPLACEMENT_BACKGROUND_CANDIDATE_ONLY_NO_PHYSICAL_OUTPUT_ADMISSION"),

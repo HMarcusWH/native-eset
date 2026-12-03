@@ -161,6 +161,21 @@
       "new_physical_outputs_authorized": [],
       "D_over_H_validation_weight": 0,
       "control_product_scope": "V2_EXTERNAL_REFERENCE_CONTROL_ONLY_GR_OFF_DISTINCT_IDENTITY_AND_INTERNAL_MEM_NULL_RECOVERY_AUDIT"
+    },
+    {
+      "backend_id": "native-p1r-background-formulation-audit",
+      "theory_identity": "NATIVE_ESET_V172",
+      "mode": "FIXED_PARENT_SUCCESSOR_INDEPENDENT_NUMERICAL_FORMULATION_LOCAL_REPLAY_VERIFIED",
+      "admission": "NO_NEW_PHYSICAL_PROVIDER_OR_OUTPUT_ADMISSION",
+      "parent_adapter_identity_sha256": "7779f64815791ef3e69e2c89e7231facd119b256dd8a89610ae764d660d44df7",
+      "successor_adapter_identity_sha256": "7a85b12893936069ee5f377f4136cd026fdf3aead63d7c5a8ecad1ef842e3306",
+      "implementation": "native_eset.backends.background_qualification.run_qualification",
+      "data_role": "INTERNAL_NUMERICAL_AUDIT_NO_OBSERVATIONS_NO_FIT",
+      "original_independent_R4_recovered": false,
+      "shared_thermal_and_species_source": true,
+      "AP_diagnostic_authorized": false,
+      "physical_outputs_authorized": [],
+      "D_over_H_validation_weight": 0
     }
   ],
   "schema": "NATIVE_ESET_MODEL_LINEAGE_V1"
