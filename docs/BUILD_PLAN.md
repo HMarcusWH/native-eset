@@ -49,7 +49,7 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### RELEASE-001
 
-**Work:** PR #75 and #76 exact-main CI and archive/readback verified. #77 exact-new-main 46995248010 / 46995248025 8/8 PASS; eight ZIPs, 266 members, 74 receipts, 114 bound hashes and all 50 CLASS member bytes verified, archive/checksum/authenticated Drive readback PASS. #78 merged exact 9/9 green after code/security reviews; four PR ZIPs audited. #78 postmerge 47140166331 / 47140166548 and release archival/readback pending. Independent human/rights review remains open.
+**Work:** PR #75 through #78 exact-main CI and archive/checksum/authenticated Drive readback verified. #78 eight ZIPs, 266 members, 74 receipts, 114 bound hashes. #79 merged exact 9/9 green after both reviews; four PR ZIPs, 71 package source hashes and 30 CLASS gates audited. #79 postmerge 47182464564 / 47182464462 and archive/readback pending; CLASS completed successfully. Independent human/rights review remains open.
 
 **Existing source IDs:** GRAPH-01639, HIST001. See [source crosswalk](SOURCE_CROSSWALK.md).
 
@@ -57,7 +57,7 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 **Acceptance:** Exact SHA/tree, all required logs, independent artifact bytes/inventory, archive SHA and authorized Drive readback before pointer advance.
 
-**Stop / nonclaim:** G4b.1b remains the prior controlling fully verified release; #75, #76 and #77 archive checkpoints recorded separately. No scientific promotion or release-pointer advance before all applicable gates.
+**Stop / nonclaim:** G4b.1b remains the prior controlling fully verified release; #75 through #78 archive checkpoints recorded separately. No scientific promotion or release-pointer advance before all applicable gates.
 
 ### NAV-001
 
@@ -301,15 +301,15 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### OBS-001-BACKGROUND
 
-**Work:** Bounded A merged #78; exact-main CI/archive pending. B1 local fixed-mass native parent/successor dense geometry diagnostics with independently checked solver/quadrature screens and separately pinned CLASS controls. Posthoc Round16 source-grid clipping mechanism numerically reproduced; original producer recovery and new provider-normalized re-emission authority remain open. Dedicated dispatch, RUN-000 unchanged.
+**Work:** A merged and archive/readback verified; B1 merged #79, postmerge archive pending. B2.1–B2.2 replacement correction candidate implemented locally: six P1R source members reconciled with exact v1.6.2 release, minimal parent endpoint correction and both fresh dense geometries, full five off controls per instance, fourteen original scoped gate ledger. Original Round16 producer and independent replay remain unrecovered; new authority and AP separately blocked. Dedicated dispatch, RUN-000 unchanged.
 
-**Existing source IDs:** VC1, STEP11, FINISH-OCT14, ROUND16-BACKGROUND-ARCHIVE, ROUND16-BACKGROUND-CHECKPOINT, CLASS-V334-PR77-V2-PARENT, GRAPH-01639, CLASS-V334-PR77-MAIN-PARENT, CLASS-V334-PR77-MAIN-SUCCESSOR. See [source crosswalk](SOURCE_CROSSWALK.md).
+**Existing source IDs:** VC1, STEP11, FINISH-OCT14, ROUND16-BACKGROUND-ARCHIVE, ROUND16-BACKGROUND-CHECKPOINT, CLASS-V334-PR77-V2-PARENT, GRAPH-01639, CLASS-V334-PR77-MAIN-PARENT, CLASS-V334-PR77-MAIN-SUCCESSOR, P1R-V162-RELEASE-RECONCILIATION, P1R-V162-PAPER-SOURCE-RECONCILIATION. See [source crosswalk](SOURCE_CROSSWALK.md).
 
-**Repository anchors:** `src/native_eset/runner.py`, `src/native_eset/capabilities.py`, `src/native_eset/backends/round16_background.py`, `src/native_eset/cli.py`, `tests/test_round16_background_archive.py`, `docs/OBS001_BACKGROUND_ARCHIVE_INTEGRATION.md`, `src/native_eset/backends/background_fresh.py`, `tests/test_background_fresh.py`, `docs/OBS001_BACKGROUND_FRESH_DIAGNOSTIC.md`.
+**Repository anchors:** `src/native_eset/runner.py`, `src/native_eset/capabilities.py`, `src/native_eset/backends/round16_background.py`, `src/native_eset/cli.py`, `tests/test_round16_background_archive.py`, `docs/OBS001_BACKGROUND_ARCHIVE_INTEGRATION.md`, `src/native_eset/backends/background_fresh.py`, `tests/test_background_fresh.py`, `docs/OBS001_BACKGROUND_FRESH_DIAGNOSTIC.md`, `src/native_eset/backends/background_provider.py`, `tests/test_background_provider.py`, `docs/OBS001_BACKGROUND_B2_INTEGRATION.md`.
 
-**Acceptance:** A: exact-head 9/9 PASS, 1460 tests per platform, both reviews completed, 31/31 graph sources and six archived output authorizations previously verified. B1: 16/16 targeted protected-source tests, both fresh receipts and forged receipt rejection; 105648/105648 parent cells exact, finite solver and quadrature screens pass, 301/301 archived H values reconstructed from clipped parent grid. Full repository CI/review pending for B1.
+**Acceptance:** B2 protected-source 15/15 PASS before three additional adversarial tests; combined B1/B2 source-free suite 30 PASS, four skips; 72/72 installed package file bytes match and both cold candidate CLI receipts freshly verified. Minimal 298/301 unchanged E/H, three corrected; 10/10 off controls, finite solver/quadrature screens and original consistency tolerances pass. Ten scoped original-gate candidate passes, two authority gates BLOCKED, generation replay gates NOT_RUN (same-code replay separately PASS; independent R4 not run). Full repository CI/review pending. Exact-head P1 GR-off control classification repaired with V2 per-artifact role/identity/units and fail-closed role check: 18 source-free tests passed, both protected V2 candidate runs and artifact checks passed; fresh V2 same-code verification and new hosted review pending.
 
-**Stop / nonclaim:** No native r_d, AP/BAO score, new provider admission, native successor authority transfer, fit or validation. Archived tables unchanged; endpoint clipping finding requires reviewed source-owned correction before new physical use. Numerical origin evidence is not complete finite-identity equivalence. Already viewed DESI development data remains excluded from independent validation.
+**Stop / nonclaim:** No native r_d, AP/BAO score, new provider admission, native successor authority transfer, fit or validation. Archived tables unchanged; endpoint correction labeled CANDIDATE. Numerical reconciliation is not full finite identity equivalence or original producer recovery. Reviewed new source-owned admission and separate AP authorization required. Already viewed DESI development data remains excluded from independent validation.
 
 ### OBS-001-P4
 
