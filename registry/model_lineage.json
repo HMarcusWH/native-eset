@@ -159,7 +159,8 @@
       "finite_identity_equivalence_to_Round16_proved": false,
       "original_round16_producer_recovered": false,
       "new_physical_outputs_authorized": [],
-      "D_over_H_validation_weight": 0
+      "D_over_H_validation_weight": 0,
+      "control_product_scope": "V2_EXTERNAL_REFERENCE_CONTROL_ONLY_GR_OFF_DISTINCT_IDENTITY_AND_INTERNAL_MEM_NULL_RECOVERY_AUDIT"
     }
   ],
   "schema": "NATIVE_ESET_MODEL_LINEAGE_V1"

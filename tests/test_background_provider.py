@@ -107,6 +107,12 @@ def test_exact_candidate_and_fresh_receipt(tmp_path,instance):
     args=(vc1,instance,root,provider,checkpoint,graph,control)
     result=b.run_candidate(*args,tmp_path);folder=Path(result["output_dir"]);rec=folder/"receipt.json"
     audit=json.loads((folder/"audit.json").read_bytes());spec=json.loads((folder/"run_spec.json").read_bytes())
+    for record in (result,audit,spec,json.loads(rec.read_bytes())):
+        meta=record["control_product_metadata"]
+        assert meta[b.GR_OFF]["scope"]=="EXTERNAL_REFERENCE_CONTROL_ONLY"
+        assert meta[b.GR_OFF]["model_id"]!=spec["model_id"]
+        assert meta[b.GR_OFF]["physical_outputs_authorized"]==[]
+        assert meta[b.MEM_NULL]["scope"]=="INTERNAL_MEM_NULL_RECOVERY_AUDIT_ONLY"
     assert audit["off_controls"]["MEM_null_exact_zero"] is True and len(audit["off_controls"]["five_controls"])==5
     assert audit["physical_outputs_authorized"]==[] and audit["admission_ready"] is False and len(spec["prior_archive_authority_only"])==6
     assert audit["original_producer_recovered"] is False and audit["AP_diagnostic_authorized"] is False
@@ -131,6 +137,8 @@ def _fake_artifacts(tmp_path,monkeypatch):
     rec={"schema":b.SCHEMA,"scope":b.SCOPE,"physical_provider_admitted":False,"physical_outputs_authorized":[],
          "admission_ready":False,"code_sha256":code,"run_id":run_id,"output_files":{n:digest_bytes(v) for n,v in out.items()},
          "status":"PASS_NUMERICAL_CANDIDATE_ADMISSION_BLOCKED"}
+    rec["identity"]={"instance":"parent","adapter_identity_sha256":"a"*64}
+    rec["control_product_metadata"]=b.control_product_metadata(rec["identity"])
     raw=b.canonical_json(rec);files={**out,"receipt.json":raw,"receipt.sha256":(digest_bytes(raw)+"\n").encode("ascii")}
     monkeypatch.setattr(b,"_generate",lambda *args:(rec,files))
     return rec,files
@@ -163,3 +171,27 @@ def test_candidate_never_overwrites_existing_run(tmp_path,monkeypatch):
     result=b.run_candidate(*args);folder=Path(result["output_dir"])
     with pytest.raises(FileExistsError):b.run_candidate(*args)
     assert {q.name:q.read_bytes() for q in folder.iterdir()}==files
+
+
+def test_gr_off_artifact_role_is_distinct_and_immutable():
+    identity={"instance":"parent","adapter_identity_sha256":"a"*64}
+    meta=b.control_product_metadata(identity)
+    assert "EXTERNAL_REFERENCE_CONTROL_ONLY" in b.GR_OFF
+    assert meta[b.GR_OFF]["scope"]=="EXTERNAL_REFERENCE_CONTROL_ONLY"
+    assert meta[b.GR_OFF]["model_id"]=="control:p1r:homogeneous-full-off:"+"a"*64
+    assert meta[b.GR_OFF]["overrides"]=={"material_mass_0":0.,"cMEM2_late":0.,"cT2":0.,"chi_i":0.,"v_i":0.}
+    meta[b.GR_OFF]["scope"]="FORGED"
+    assert b.control_product_metadata(identity)[b.GR_OFF]["scope"]=="EXTERNAL_REFERENCE_CONTROL_ONLY"
+    assert b.control_product_metadata({**identity,"instance":"successor","adapter_identity_sha256":"b"*64})[b.GR_OFF]["model_id"]!=meta[b.GR_OFF]["model_id"]
+
+
+def test_forged_gr_off_role_fails_before_replay(tmp_path,monkeypatch):
+    rec,files=_fake_artifacts(tmp_path,monkeypatch);root=tmp_path/rec["run_id"];root.mkdir()
+    for n,v in files.items():(root/n).write_bytes(v)
+    rec["control_product_metadata"][b.GR_OFF]["scope"]=b.SCOPE
+    raw=b.canonical_json(rec);p=root/"receipt.json";p.write_bytes(raw)
+    (root/"receipt.sha256").write_bytes((digest_bytes(raw)+"\n").encode("ascii"))
+    def forbidden(*args):pytest.fail("forged control metadata reached replay")
+    monkeypatch.setattr(b,"_generate",forbidden)
+    with pytest.raises(b.BackgroundCorrectionError,match="control product metadata"):
+        b.verify_candidate(None,"parent",None,None,None,tmp_path/"graph",None,p,expected_sha256=digest_bytes(raw))

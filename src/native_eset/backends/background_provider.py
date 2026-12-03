@@ -16,11 +16,11 @@ BACKEND = "native-p1r-background-correction-candidate"
 THEORY = parent.THEORY
 OBSERVABLE = "p1r_background_correction_candidate"
 SCOPE = "REPLACEMENT_BACKGROUND_CANDIDATE_ONLY_NO_PHYSICAL_OUTPUT_ADMISSION"
-SCHEMA = "NATIVE_ESET_BACKGROUND_CORRECTION_CANDIDATE_RECEIPT_V1"
-SPEC_SCHEMA = "NATIVE_ESET_BACKGROUND_CORRECTION_CANDIDATE_SPEC_V1"
+SCHEMA = "NATIVE_ESET_BACKGROUND_CORRECTION_CANDIDATE_RECEIPT_V2"
+SPEC_SCHEMA = "NATIVE_ESET_BACKGROUND_CORRECTION_CANDIDATE_SPEC_V2"
 DENSE = "dense_background_CANDIDATE.csv"
 MINIMAL = "minimal_endpoint_repair_CANDIDATE.csv"
-GR_OFF = "GR_off_CANDIDATE_AUDIT.csv"
+GR_OFF = "GR_off_EXTERNAL_REFERENCE_CONTROL_ONLY.csv"
 MEM_NULL = "MEM_null_CANDIDATE_AUDIT.csv"
 COMMON = frozenset({DENSE, GR_OFF, MEM_NULL, "comparison_DIAGNOSTIC.csv", "run_spec.json", "audit.json", "receipt.json", "receipt.sha256"})
 GATES = (
@@ -45,6 +45,29 @@ def require(condition, label):
 def artifacts(instance):
     require(instance in ("parent", "successor"), "unknown fixed candidate instance")
     return COMMON | ({MINIMAL} if instance == "parent" else set())
+
+
+def control_product_metadata(identity):
+    """Artifact-specific role and identity; no GR control inherits candidate scope."""
+    source_id = require_sha256(identity["adapter_identity_sha256"])
+    instance = identity["instance"]
+    require(instance in ("parent", "successor"), "unknown control source instance")
+    common = {"source_native_instance": instance, "source_native_adapter_sha256": source_id,
+              "frame": "NATIVE_V172_EINSTEIN_FIXED_MP", "gauge": "NOT_APPLICABLE_BACKGROUND",
+              "coordinate": "N=ln(a), redshift", "physical_provider_admitted": False,
+              "physical_outputs_authorized": [], "production_scoring_authorized": False,
+              "data_use": "INTERNAL_HOMOGENEOUS_RECOVERY_NO_DATA_NO_FIT"}
+    return {
+        GR_OFF: {**common, "model_id": "control:p1r:homogeneous-full-off:"+source_id,
+                 "scope": "EXTERNAL_REFERENCE_CONTROL_ONLY", "role": "FIXED_SOURCE_HOMOGENEOUS_GR_OFF_RECOVERY_NOT_CLASS",
+                 "units": {"N": "1", "z": "1", "H_GR_full_off_internal": "H/Hstar"},
+                 "overrides": {"material_mass_0": 0., "cMEM2_late": 0., "cT2": 0., "chi_i": 0., "v_i": 0.},
+                 "normalization": "source-native H/Hstar; no H0 reroot; not matched LambdaCDM"},
+        MEM_NULL: {**common, "model_id": "control:p1r:homogeneous-mem-null:"+source_id,
+                   "scope": "INTERNAL_MEM_NULL_RECOVERY_AUDIT_ONLY", "role": "FIXED_SOURCE_NATIVE_MEM_NULL_RECOVERY",
+                   "units": {"N": "1", "z": "1", "rPi_MEM_null": "1", "Pi_MEM_null": "Hstar^2 MP^2"},
+                   "overrides": {"cMEM2_late": 0.}}
+    }
 
 
 def consistency(rows):
@@ -213,7 +236,8 @@ def _generate(source_archive,instance,successor_root,provider_archive,checkpoint
               "physical_provider_admitted":False,"physical_outputs_authorized":[],"production_scoring_authorized":False,
               "empirical_validation":"NOT_ESTABLISHED","D_over_H_validation_weight":0,"scientific_authority_promoted":False,
               "native_r_d_authorized":False,"AP_diagnostic_authorized":False,"original_producer_recovered":False,
-              "finite_identity_equivalence_to_Round16_proved":False}
+              "finite_identity_equivalence_to_Round16_proved":False,
+              "control_product_metadata":control_product_metadata(identity)}
     spec={"schema":SPEC_SCHEMA,**metadata,"provider_archive_sha256":archive.ARCHIVE_SHA256,
           "provider_checkpoint_sha256":archive.CHECKPOINT_SHA256,"prior_archive_authority_only":prior_auth,
           "prior_authority_transferred":False,"class_control":control_meta,"table_consistency_tolerances":dict(TOLERANCES),
@@ -262,7 +286,8 @@ def run_candidate(source_archive,instance,successor_root,provider_archive,checkp
         for n in files:(folder/n).unlink(missing_ok=True)
         folder.rmdir();raise
     return {"status":rec["status"],"scope":SCOPE,"run_id":rec["run_id"],"output_dir":str(folder),
-            "receipt_sha256":digest_bytes(files["receipt.json"]),"physical_provider_admitted":False,"admission_ready":False}
+            "receipt_sha256":digest_bytes(files["receipt.json"]),"physical_provider_admitted":False,"admission_ready":False,
+            "control_product_metadata":rec["control_product_metadata"]}
 
 
 def verify_candidate(source_archive,instance,successor_root,provider_archive,checkpoint,graph_dir,class_archive,receipt_path,*,expected_sha256):
@@ -274,9 +299,11 @@ def verify_candidate(source_archive,instance,successor_root,provider_archive,che
     require(rec["schema"]==SCHEMA and rec["scope"]==SCOPE and rec["physical_provider_admitted"] is False
             and rec["physical_outputs_authorized"]==[] and rec["admission_ready"] is False
             and rec["code_sha256"]==source_tree_digest(),"candidate receipt claim/package mismatch")
+    require(rec["control_product_metadata"]==control_product_metadata(rec["identity"]),"candidate control product metadata mismatch")
     require(actual["receipt.sha256"]==(expected_sha256+"\n").encode("ascii"),"candidate sidecar mismatch")
     expected,files=_generate(source_archive,instance,successor_root,provider_archive,checkpoint,graph_dir,class_archive)
     require(p.parent.name==expected["run_id"] and actual==files,"candidate receipt differs from fresh replay")
     return {"status":"VERIFIED_FRESH_CORRECTION_CANDIDATE_ONLY","scope":SCOPE,"receipt_sha256":expected_sha256,
             "external_digest_matched":True,"same_code_receipt_reexecution":"PASS","independent_Round4_replay":"NOT_RUN",
-            "physical_provider_admitted":False,"admission_ready":False}
+            "physical_provider_admitted":False,"admission_ready":False,
+            "control_product_metadata":expected["control_product_metadata"]}
