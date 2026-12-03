@@ -96,6 +96,17 @@
       "upstream_git_tree": "7b82d7154267ff90d5208e3f49915086d27ce642",
       "theory_id": "GR_LCDM_REFERENCE",
       "unit_output": "CLASS source-native H/c, Mpc, conformal visibility, K, dimensionless scaled Cl and (Mpc/h)^3"
+    },
+    {
+      "equation_id": "native:vc1:p1r:fixed-native-background-geometry-diagnostic",
+      "frame": "NATIVE_V172_EINSTEIN_FIXED_MP",
+      "implementation": "native_eset.backends.background_fresh.run_fresh",
+      "implementation_status": "EXECUTABLE_INTERNAL_GEOMETRY_DIAGNOSTIC_EXTERNAL_SOURCE_ONLY",
+      "source_path": "src/native_eset/backends/background_fresh.py",
+      "source_sha256": "66e9ce2f419b717c2530bc9c913503df3adf8c7a5e1c7a47ec3323ac1431f97a",
+      "equation_source_sha256": "9ce8b93036fb145a18666d4d54f74b90141faf1849ab33e5dbbab12e989b43d4",
+      "theory_id": "NATIVE_ESET_V172",
+      "unit_output": "diagnostic E=H/Hstar; source-anchored H km/s/Mpc; D_A,D_L Mpc; no admitted fresh products"
     }
   ],
   "schema": "NATIVE_ESET_EQUATION_BINDINGS_V1"

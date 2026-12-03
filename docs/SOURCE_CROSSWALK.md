@@ -393,3 +393,23 @@ Recovered the exact six externally held source/oracle objects; see [integration 
 - Key members: V2 RunSpec, receipt, raw primary/refined CLASS outputs, verification summary
 
 See [bounded integration contract](OBS001_BACKGROUND_ARCHIVE_INTEGRATION.md). All original archives and the sealed graph remain external.
+
+## OBS-001-BACKGROUND-B1 exact-main CLASS source additions
+
+### CLASS-V334-PR77-MAIN-PARENT
+
+- Title: CLASS parent-density V2 exact-main artifact 15666057784
+- Location: PR77 exact-main release audit archive https://drive.google.com/file/d/11iunZKYfqziWMkA6Xn2Xi3K4mi-tlvZs/view
+- SHA-256: `e3950618ad160daea1a3b241ccbe246c655eb1a7f692d31a9aec08af7bcb01ab`
+- Evidence: RAW_ARCHIVE_VERIFIED; 25/25 members identical to audited PR V2; 21 output hashes and 15 numerical gates recomputed; archived control not fresh local CLASS solve
+- Key members: V2 RunSpec, receipt, raw primary/refined CLASS outputs, verification summary
+
+### CLASS-V334-PR77-MAIN-SUCCESSOR
+
+- Title: CLASS successor-density V2 exact-main artifact 15665594418
+- Location: PR77 exact-main release audit archive https://drive.google.com/file/d/11iunZKYfqziWMkA6Xn2Xi3K4mi-tlvZs/view
+- SHA-256: `45371c476c230388930ee75123825b99e92451f6691a807e6e9bb5fe75d8229e`
+- Evidence: RAW_ARCHIVE_VERIFIED; 25/25 members identical to audited PR V2; 21 output hashes and 15 numerical gates recomputed; archived control not fresh local CLASS solve
+- Key members: V2 RunSpec, receipt, raw primary/refined CLASS outputs, verification summary
+
+See [bounded fresh diagnostic and endpoint clipping finding](OBS001_BACKGROUND_FRESH_DIAGNOSTIC.md).
