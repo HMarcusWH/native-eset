@@ -41,6 +41,9 @@ CAPABILITIES = MappingProxyType({
         "native-p2-hyrec2-r34-internal", "NATIVE_ESET_V172", True,
         ("p2_source_native_internal_recombination_visibility",),
         "P2_SOURCE_DERIVED_INTERNAL_EXECUTION_ONLY_NOT_PHYSICAL_PROVIDER"),
+    "native-round16-admitted-archive": Capability(
+        "native-round16-admitted-archive", "NATIVE_ESET_V172", True,
+        ("round16_admitted_background_archive_reexport",), "ROUND16_EXACT_ARCHIVED_BACKGROUND_PRODUCTS_ONLY"),
     "external-class-v3.3.4-reference": Capability(
         "external-class-v3.3.4-reference", "GR_LCDM_REFERENCE", True,
         ("class_gr_reference_background_thermodynamics_spectra",),
