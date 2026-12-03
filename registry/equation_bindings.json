@@ -107,6 +107,17 @@
       "equation_source_sha256": "9ce8b93036fb145a18666d4d54f74b90141faf1849ab33e5dbbab12e989b43d4",
       "theory_id": "NATIVE_ESET_V172",
       "unit_output": "diagnostic E=H/Hstar; source-anchored H km/s/Mpc; D_A,D_L Mpc; no admitted fresh products"
+    },
+    {
+      "equation_id": "native:vc1:p1r:replacement-background-correction-candidate",
+      "frame": "NATIVE_V172_EINSTEIN_FIXED_MP",
+      "implementation": "native_eset.backends.background_provider.run_candidate",
+      "implementation_status": "EXECUTABLE_REPLACEMENT_GEOMETRY_CANDIDATE_EXTERNAL_SOURCE_ONLY_NOT_ADMITTED",
+      "source_path": "src/native_eset/backends/background_provider.py",
+      "source_sha256": "69200166a92693783bc203da609125c1aa84cd280b215f8d6123bb3dbfba772e",
+      "equation_source_sha256": "9ce8b93036fb145a18666d4d54f74b90141faf1849ab33e5dbbab12e989b43d4",
+      "theory_id": "NATIVE_ESET_V172",
+      "unit_output": "candidate E=H/Hstar; source-anchored H km/s/Mpc; D_A,D_L Mpc; internal off controls; no admitted fresh products"
     }
   ],
   "schema": "NATIVE_ESET_EQUATION_BINDINGS_V1"

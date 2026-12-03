@@ -121,7 +121,7 @@
     {
       "backend_id": "native-round16-admitted-archive",
       "theory_identity": "NATIVE_ESET_V172",
-      "mode": "ROUND16_EXACT_ARCHIVED_BACKGROUND_PRODUCTS_ONLY_MERGED_POSTMERGE_PENDING",
+      "mode": "ROUND16_EXACT_ARCHIVED_BACKGROUND_PRODUCTS_ONLY_MERGED_ARCHIVE_VERIFIED",
       "admission": "SOURCE_RESOLVER_SCOPED_ARCHIVE_REEXPORT_ONLY_NO_NEW_ADMISSION",
       "operative_identity": "CURRENT_V1_7_2_T1R_T3R_P1R_BACKGROUND_WITH_F6_PROVENANCE",
       "source_archive_sha256": "a15c0f10c05d3ca07ed15ad7c6e4ca3fde55b537faebb7c0438c60a19bfbd070",
@@ -136,7 +136,7 @@
     {
       "backend_id": "native-p1r-fresh-background-diagnostic",
       "theory_identity": "NATIVE_ESET_V172",
-      "mode": "FIXED_PARENT_AND_SUCCESSOR_FRESH_GEOMETRY_DIAGNOSTIC_LOCAL_PASS",
+      "mode": "FIXED_PARENT_AND_SUCCESSOR_FRESH_GEOMETRY_DIAGNOSTIC_MERGED_POSTMERGE_PENDING",
       "admission": "NO_NEW_PHYSICAL_PROVIDER_OR_OUTPUT_ADMISSION",
       "parent_adapter_identity_sha256": "7779f64815791ef3e69e2c89e7231facd119b256dd8a89610ae764d660d44df7",
       "successor_adapter_identity_sha256": "7a85b12893936069ee5f377f4136cd026fdf3aead63d7c5a8ecad1ef842e3306",
@@ -144,6 +144,21 @@
       "data_role": "MODEL_TO_MODEL_DIAGNOSTIC_NO_DATA_NO_FIT",
       "finite_identity_equivalence_to_Round16_proved": false,
       "original_round16_producer_recovered": false,
+      "D_over_H_validation_weight": 0
+    },
+    {
+      "backend_id": "native-p1r-background-correction-candidate",
+      "theory_identity": "NATIVE_ESET_V172",
+      "mode": "REPLACEMENT_BACKGROUND_CANDIDATE_LOCAL_VERIFIED_NOT_ADMITTED",
+      "admission": "NO_NEW_PHYSICAL_PROVIDER_OR_OUTPUT_ADMISSION",
+      "parent_adapter_identity_sha256": "7779f64815791ef3e69e2c89e7231facd119b256dd8a89610ae764d660d44df7",
+      "successor_adapter_identity_sha256": "7a85b12893936069ee5f377f4136cd026fdf3aead63d7c5a8ecad1ef842e3306",
+      "implementation": "native_eset.backends.background_provider.run_candidate",
+      "data_role": "DIAGNOSTIC_NO_OBSERVATIONS_NO_FIT",
+      "minimal_repair_scope": "PARENT_ONLY",
+      "finite_identity_equivalence_to_Round16_proved": false,
+      "original_round16_producer_recovered": false,
+      "new_physical_outputs_authorized": [],
       "D_over_H_validation_weight": 0
     }
   ],
