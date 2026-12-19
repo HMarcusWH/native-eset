@@ -47,7 +47,12 @@ remain forbidden. Only one eligible summary can be examined independently here.
 
 The covariance helper checks declared axes and units, finite positive variances,
 symmetry and eigenvalues on correlation scale (absolute tolerance 1e-12).
-Remove fixed axes explicitly. Singular directions block direct inversion.
+Use real, unmasked numeric arrays. Reduce fixed and redundant input axes
+explicitly before propagation. Propagation uses a factor of the checked
+correlation matrix. Recheck output rank before any downstream use because
+a dependent transformation can produce a singular output.
+The receipt traces inherited nuisance identifiers separately from shared
+measurement sources. These identifiers do not quantify their correlation.
 The linearized mass residual uses the derivative of the model mass at the
 observed aperture, including both angle and scale. The illustrative fixed-model
 Jacobian assumes the predicted angle is fixed. Include additional shared model

@@ -75,3 +75,38 @@ class Dependencies(unittest.TestCase):
         inp = (axes[0], ("scale", "kpc/arcsec"), axes[1])
         out = aperture_covariance([[1, 0, 0], [0, 1, 0], [0, 0, 1]], inp, SHA, 2, 3, 4)
         self.assertEqual(out.tolist(), [[1, -12], [-12, 209]])
+
+    def test_covariance_fails_closed_before_conversion(self):
+        import numpy as np
+
+        axes = (("a", "1"), ("b", "1"))
+        for bad in (np.ma.array(np.eye(2), mask=[[0, 1], [1, 0]]),
+                    np.array([[1, 2j], [-2j, 1]]), np.eye(2, dtype=bool),
+                    [[1, float("nan")], [0, 1]]):
+            with self.assertRaises(ValueError):
+                covariance_report(bad, axes, axes, SHA)
+            with self.assertRaises(ValueError):
+                propagate(np.eye(2), axes, axes, SHA, bad)
+        for bad in (("ab", "cd"), (("a", " "), ("b", "1"))):
+            with self.assertRaises(ValueError):
+                covariance_report(np.eye(2), bad, bad, SHA)
+
+    def test_blocked_input_cannot_generate_negative_variance(self):
+        axes = (("a", "1"), ("b", "1"))
+        for cross in (1, 1 + 2e-13):
+            matrix = [[1, cross], [cross, 1]]
+            self.assertEqual(covariance_report(matrix, axes, axes, SHA)["status"], "BLOCKED_REDUNDANT")
+            with self.assertRaises(ValueError):
+                propagate(matrix, axes, axes, SHA, [[1e6, -1e6]])
+        # Correlated inputs in very different units, with the same physical sensitivity.
+        c = propagate([[1e-12, 0.5], [0.5, 1e12]], axes, axes, SHA, [[1e6, -1e-6]])
+        self.assertAlmostEqual(c[0, 0], 1)
+
+    def test_shared_nuisance_and_alias_identity(self):
+        g = D3["graph"]("fixture")
+        self.assertEqual(audit(g, ("radius", "mass"))["shared_nuisance"],
+                         ["SIE", "light subtraction", "shear"])
+        self.assertIn("H0", audit(g, ("mass",))["nuisance"]["mass"])
+        for invalid in (" ", g["image"].source + " "):
+            with self.assertRaises(ValueError):
+                audit(dict(g, image=replace(g["image"], source=invalid)), ("radius",))

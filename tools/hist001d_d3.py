@@ -92,9 +92,10 @@ def report(full=False):
         rows = [reconstruct(r, k[r["lens_id"]]) for r in csv.DictReader(f)]
     if [r["lens"] for r in rows] != ids or list(k) != ids:
         raise ValueError("Set A identity mismatch")
-    if sha256(GOLD.read_bytes()).hexdigest() != "c7f53f3c419dd1ab1d7a09a68a5d8a4ea5499b440ce01673f1fe7a08408f1f9f":
+    golden = GOLD.read_bytes()
+    if sha256(golden).hexdigest() != "c7f53f3c419dd1ab1d7a09a68a5d8a4ea5499b440ce01673f1fe7a08408f1f9f":
         raise ValueError("golden rows changed")
-    tables = json.loads(GOLD.read_bytes())["tables"]
+    tables = json.loads(golden)["tables"]
     comparisons = {name: diagnostics(tables[name], ids) for name in ("setA_center.csv", "setA_spherical.csv")}
     files = [data, scales, GOLD, controls, Path(__file__), Path(og.__file__)]
     env = {"python": sys.version.split()[0]}
@@ -111,6 +112,8 @@ def report(full=False):
                     raise ValueError("D2d grid mismatch")
                 grid.append(dict(point, lens_id=lens["lens_id"]))
             comparisons[f"D2d_{n}"] = diagnostics(grid, ids, "projected_mass_pull_sigma")
+    if GOLD.read_bytes() != golden or verify_hist001_source(SOURCE) != lock:
+        raise ValueError("source changed during measurement audit")
     return dict(source="SWELLS III Table 1, arXiv:1201.1677, frozen March HIST001 transcription",
                 model="HISTORICAL_ESET3_4/ra0_gated_geometry_sigmoid_reg_v2",
                 prior_status="SIE + shear fit, original priors not reconstructed",
