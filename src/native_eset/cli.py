@@ -56,6 +56,20 @@ def _parser() -> argparse.ArgumentParser:
         else:
             ob.add_argument("--receipt",required=True)
             ob.add_argument("--expected-sha256",required=True)
+    for mode in ("correction-candidate", "verify-correction-candidate"):
+        ob=obs_sub.add_parser(mode,help="Replacement background candidate, physical admission blocked")
+        ob.add_argument("--instance",required=True,choices=("parent","successor"))
+        ob.add_argument("--source-archive",required=True)
+        ob.add_argument("--successor-source-root",default=None)
+        ob.add_argument("--provider-archive",required=True)
+        ob.add_argument("--provider-checkpoint",required=True)
+        ob.add_argument("--graph-dir",required=True)
+        ob.add_argument("--class-reference-archive",required=True)
+        if mode=="correction-candidate":
+            ob.add_argument("--out",required=True)
+        else:
+            ob.add_argument("--receipt",required=True)
+            ob.add_argument("--expected-sha256",required=True)
     run=sub.add_parser("run",help="Execute source-locked control RunSpec")
     run.add_argument("--spec",required=True)
     run.add_argument("--out",default="runs")
@@ -332,7 +346,15 @@ def main() -> int:
                   "GitHub_CI": "NOT_VERIFIED_BY_LOCAL_DOCTOR"})
         elif args.command=="obs-background":
             from native_eset.backends.round16_background import run_archive, verify_archive
-            if args.obs_command in {"fresh","verify-fresh"}:
+            if args.obs_command in {"correction-candidate","verify-correction-candidate"}:
+                from native_eset.backends.background_provider import run_candidate,verify_candidate
+                sources=(args.source_archive,args.instance,args.successor_source_root,args.provider_archive,
+                         args.provider_checkpoint,args.graph_dir,args.class_reference_archive)
+                if args.obs_command=="correction-candidate":
+                    emit(run_candidate(*sources,args.out))
+                else:
+                    emit(verify_candidate(*sources,args.receipt,expected_sha256=args.expected_sha256))
+            elif args.obs_command in {"fresh","verify-fresh"}:
                 from native_eset.backends.background_fresh import run_fresh,verify_fresh
                 sources=(args.source_archive,args.instance,args.successor_source_root,args.provider_archive,args.provider_checkpoint,args.class_reference_archive)
                 if args.obs_command=="fresh":
@@ -398,7 +420,7 @@ def main() -> int:
             category = "NUMERICAL_NONCONVERGENCE"
         elif type(exc).__name__ in {"GraphIntegrityError", "ReceiptIntegrityError",
                                     "HistoricalReceiptIntegrityError", "HistoricalSourceIntegrityError", "HistoricalGDIntegrityError",
-                                    "P1RIntegrityError", "SuccessorIntegrityError", "BG8IntegrityError", "P2IntegrityError", "ClassReferenceIntegrityError", "BackgroundArchiveError", "FreshBackgroundError"}:
+                                    "P1RIntegrityError", "SuccessorIntegrityError", "BG8IntegrityError", "P2IntegrityError", "ClassReferenceIntegrityError", "BackgroundArchiveError", "FreshBackgroundError", "BackgroundCorrectionError"}:
             category = "INTEGRITY_FAILURE"
         elif type(exc).__name__ == "InvalidHistoricalRunSpec":
             category = "INVALID_HISTORICAL_SPEC"

@@ -643,6 +643,32 @@
       "members": [
         "V2 RunSpec, receipt, raw primary/refined CLASS outputs, verification summary"
       ]
+    },
+    {
+      "id": "P1R-V162-RELEASE-RECONCILIATION",
+      "title": "Native_ESET_4_0_v1_6_2_Physics_Reaudit_and_P1R_Background_Closure_RELEASE_PACKAGE.zip",
+      "sha256": "00ac6b6b883ab5c34cb0e7a578a9326221a4c8f90315acf794ebb132324db3b3",
+      "location": "Authorized ESET Drive; v1.6.2 Physics Reaudit and P1R Background Closure source folder",
+      "evidence": "RAW_ARCHIVE_VERIFIED; separate SHA sidecar matches; six p1r_execution members byte-identical to frozen VC1 inputs; original Round16 producer and independent replay not recovered",
+      "members": [
+        "p1r_execution/p1r_new_core_probe.py",
+        "p1r_execution/P1R_CORE_CONTRACT_v0_2.json",
+        "p1r_execution/P1R_IDENTITY_LEDGER_v0_2.json",
+        "p1r_execution/P1R_FORWARD_BACKGROUND_AUDIT_v0_2.json",
+        "p1r_execution/P1R_FORWARD_TRAJECTORY_v0_2.csv",
+        "p1r_execution/requirements-lock.txt"
+      ]
+    },
+    {
+      "id": "P1R-V162-PAPER-SOURCE-RECONCILIATION",
+      "title": "Native_ESET_4_0_v1_6_2_Physics_Reaudit_and_P1R_Background_Closure_SOURCE.zip",
+      "sha256": "f587242e3f5809ab51c1ef907e117bbbdbae527e99c211adda8b4172d93e8d45",
+      "location": "Authorized ESET Drive; same v1.6.2 source folder",
+      "evidence": "RAW_ARCHIVE_VERIFIED; paper TeX source inventory; no original Round16 table producer",
+      "members": [
+        "paper/source/p1r_species_complete_background.tex",
+        "paper/source/cosmological_background.tex"
+      ]
     }
   ],
   "packets": [
@@ -659,9 +685,9 @@
         "docs/RELEASE_PROTOCOL.md",
         "docs/HIST001_PR_INTEGRATION_CLOSEOUT_2026_11_30.md"
       ],
-      "action": "PR #75 and #76 exact-main CI and archive/readback verified. #77 exact-new-main 46995248010 / 46995248025 8/8 PASS; eight ZIPs, 266 members, 74 receipts, 114 bound hashes and all 50 CLASS member bytes verified, archive/checksum/authenticated Drive readback PASS. #78 merged exact 9/9 green after code/security reviews; four PR ZIPs audited. #78 postmerge 47140166331 / 47140166548 and release archival/readback pending. Independent human/rights review remains open.",
+      "action": "PR #75 through #78 exact-main CI and archive/checksum/authenticated Drive readback verified. #78 eight ZIPs, 266 members, 74 receipts, 114 bound hashes. #79 merged exact 9/9 green after both reviews; four PR ZIPs, 71 package source hashes and 30 CLASS gates audited. #79 postmerge 47182464564 / 47182464462 and archive/readback pending; CLASS completed successfully. Independent human/rights review remains open.",
       "acceptance": "Exact SHA/tree, all required logs, independent artifact bytes/inventory, archive SHA and authorized Drive readback before pointer advance.",
-      "limit": "G4b.1b remains the prior controlling fully verified release; #75, #76 and #77 archive checkpoints recorded separately. No scientific promotion or release-pointer advance before all applicable gates."
+      "limit": "G4b.1b remains the prior controlling fully verified release; #75 through #78 archive checkpoints recorded separately. No scientific promotion or release-pointer advance before all applicable gates."
     },
     {
       "id": "NAV-001",
@@ -1136,7 +1162,9 @@
         "CLASS-V334-PR77-V2-PARENT",
         "GRAPH-01639",
         "CLASS-V334-PR77-MAIN-PARENT",
-        "CLASS-V334-PR77-MAIN-SUCCESSOR"
+        "CLASS-V334-PR77-MAIN-SUCCESSOR",
+        "P1R-V162-RELEASE-RECONCILIATION",
+        "P1R-V162-PAPER-SOURCE-RECONCILIATION"
       ],
       "repo_paths": [
         "src/native_eset/runner.py",
@@ -1147,11 +1175,14 @@
         "docs/OBS001_BACKGROUND_ARCHIVE_INTEGRATION.md",
         "src/native_eset/backends/background_fresh.py",
         "tests/test_background_fresh.py",
-        "docs/OBS001_BACKGROUND_FRESH_DIAGNOSTIC.md"
+        "docs/OBS001_BACKGROUND_FRESH_DIAGNOSTIC.md",
+        "src/native_eset/backends/background_provider.py",
+        "tests/test_background_provider.py",
+        "docs/OBS001_BACKGROUND_B2_INTEGRATION.md"
       ],
-      "action": "Bounded A merged #78; exact-main CI/archive pending. B1 local fixed-mass native parent/successor dense geometry diagnostics with independently checked solver/quadrature screens and separately pinned CLASS controls. Posthoc Round16 source-grid clipping mechanism numerically reproduced; original producer recovery and new provider-normalized re-emission authority remain open. Dedicated dispatch, RUN-000 unchanged.",
-      "acceptance": "A: exact-head 9/9 PASS, 1460 tests per platform, both reviews completed, 31/31 graph sources and six archived output authorizations previously verified. B1: 16/16 targeted protected-source tests, both fresh receipts and forged receipt rejection; 105648/105648 parent cells exact, finite solver and quadrature screens pass, 301/301 archived H values reconstructed from clipped parent grid. Full repository CI/review pending for B1.",
-      "limit": "No native r_d, AP/BAO score, new provider admission, native successor authority transfer, fit or validation. Archived tables unchanged; endpoint clipping finding requires reviewed source-owned correction before new physical use. Numerical origin evidence is not complete finite-identity equivalence. Already viewed DESI development data remains excluded from independent validation."
+      "action": "A merged and archive/readback verified; B1 merged #79, postmerge archive pending. B2.1–B2.2 replacement correction candidate implemented locally: six P1R source members reconciled with exact v1.6.2 release, minimal parent endpoint correction and both fresh dense geometries, full five off controls per instance, fourteen original scoped gate ledger. Original Round16 producer and independent replay remain unrecovered; new authority and AP separately blocked. Dedicated dispatch, RUN-000 unchanged.",
+      "acceptance": "B2 protected-source 15/15 PASS before three additional adversarial tests; combined B1/B2 source-free suite 30 PASS, four skips; 72/72 installed package file bytes match and both cold candidate CLI receipts freshly verified. Minimal 298/301 unchanged E/H, three corrected; 10/10 off controls, finite solver/quadrature screens and original consistency tolerances pass. Ten scoped original-gate candidate passes, two authority gates BLOCKED, generation replay gates NOT_RUN (same-code replay separately PASS; independent R4 not run). Full repository CI/review pending. Exact-head P1 GR-off control classification repaired with V2 per-artifact role/identity/units and fail-closed role check: 18 source-free tests passed, both protected V2 candidate runs and artifact checks passed; fresh V2 same-code verification and new hosted review pending.",
+      "limit": "No native r_d, AP/BAO score, new provider admission, native successor authority transfer, fit or validation. Archived tables unchanged; endpoint correction labeled CANDIDATE. Numerical reconciliation is not full finite identity equivalence or original producer recovery. Reviewed new source-owned admission and separate AP authorization required. Already viewed DESI development data remains excluded from independent validation."
     },
     {
       "id": "OBS-001-P4",

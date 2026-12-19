@@ -413,3 +413,23 @@ See [bounded integration contract](OBS001_BACKGROUND_ARCHIVE_INTEGRATION.md). Al
 - Key members: V2 RunSpec, receipt, raw primary/refined CLASS outputs, verification summary
 
 See [bounded fresh diagnostic and endpoint clipping finding](OBS001_BACKGROUND_FRESH_DIAGNOSTIC.md).
+
+## OBS-001-BACKGROUND-B2 supplemental source reconciliation
+
+### P1R-V162-RELEASE-RECONCILIATION
+
+- Title: Native_ESET_4_0_v1_6_2_Physics_Reaudit_and_P1R_Background_Closure_RELEASE_PACKAGE.zip
+- Location: Authorized ESET Drive; v1.6.2 Physics Reaudit and P1R Background Closure source folder
+- SHA-256: `00ac6b6b883ab5c34cb0e7a578a9326221a4c8f90315acf794ebb132324db3b3`
+- Evidence: RAW_ARCHIVE_VERIFIED; separate SHA sidecar matches; six p1r_execution members byte-identical to frozen VC1 inputs; original Round16 producer and independent replay not recovered
+- Key members: p1r_execution/p1r_new_core_probe.py; p1r_execution/P1R_CORE_CONTRACT_v0_2.json; p1r_execution/P1R_IDENTITY_LEDGER_v0_2.json; p1r_execution/P1R_FORWARD_BACKGROUND_AUDIT_v0_2.json; p1r_execution/P1R_FORWARD_TRAJECTORY_v0_2.csv; p1r_execution/requirements-lock.txt
+
+### P1R-V162-PAPER-SOURCE-RECONCILIATION
+
+- Title: Native_ESET_4_0_v1_6_2_Physics_Reaudit_and_P1R_Background_Closure_SOURCE.zip
+- Location: Authorized ESET Drive; same v1.6.2 source folder
+- SHA-256: `f587242e3f5809ab51c1ef907e117bbbdbae527e99c211adda8b4172d93e8d45`
+- Evidence: RAW_ARCHIVE_VERIFIED; paper TeX source inventory; no original Round16 table producer
+- Key members: paper/source/p1r_species_complete_background.tex; paper/source/cosmological_background.tex
+
+See [B2 correction candidate contract](OBS001_BACKGROUND_B2_INTEGRATION.md) for the bounded search and unresolved producer/independent replay. All original protected archives remain external.
