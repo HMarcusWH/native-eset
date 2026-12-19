@@ -433,3 +433,7 @@ See [bounded fresh diagnostic and endpoint clipping finding](OBS001_BACKGROUND_F
 - Key members: paper/source/p1r_species_complete_background.tex; paper/source/cosmological_background.tex
 
 See [B2 correction candidate contract](OBS001_BACKGROUND_B2_INTEGRATION.md) for the bounded search and unresolved producer/independent replay. All original protected archives remain external.
+
+## OBS-001-BACKGROUND-B2Q numerical formulation crosswalk
+
+Reuses the existing VC1, STEP11, Round16 archive/checkpoint, GRAPH-01639 and exact PR77 main CLASS V2 source pins. No new external scientific authority or AP measurement source acquired. See [B2Q formulation and internal distance identity audit](OBS001_BACKGROUND_B2Q_QUALIFICATION.md).
