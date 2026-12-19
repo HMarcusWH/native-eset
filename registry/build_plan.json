@@ -758,10 +758,14 @@
       ],
       "repo_paths": [
         "docs/HIST001_PR_INTEGRATION_CLOSEOUT_2026_11_30.md",
-        "registry/hist001d_holdout_preregistration_v1.json"
+        "registry/hist001d_holdout_preregistration_v1.json",
+        "src/native_eset/evidence/observable_graph.py",
+        "tools/hist001d_d3.py",
+        "tests/test_observable_dependencies.py",
+        "docs/HIST001D_D3.md"
       ],
-      "action": "Review and replay scoped conditional math; reconcile issues #14/#17/#19/#27/#35; preserve distinct H_new, sampled, PL, selected smooth and D2d models.",
-      "acceptance": "Independent theorem/source review and finite-domain error accounting; D1 published provenance/rights, D3 correlated likelihood, D4 genuinely disjoint frozen holdout, D6-7 protocols/receipts.",
+      "action": "Review and replay scoped conditional math; reconcile issues #14/#17/#19/#27/#35; preserve distinct H_new, sampled, PL, selected smooth and D2d models. Audit #82 shared Set A measurements and separate radius and mass diagnostics.",
+      "acceptance": "Independent theorem/source review and finite-domain error accounting; D1 published provenance/rights, D3 correlated likelihood, D4 genuinely disjoint frozen holdout, D6-7 protocols/receipts. Keep joint scoring blocked without verified covariance or joint samples.",
       "limit": "Full global producer and compiled all-R topology not established; 6/6 vs 3/6 retained. No need to redo already merged proofs without concrete defect."
     },
     {
@@ -1242,10 +1246,13 @@
       "repo_paths": [
         "src/native_eset/evidence/data_roles.py",
         "src/native_eset/gates.py",
-        "registry/hist001d_holdout_preregistration_v1.json"
+        "registry/hist001d_holdout_preregistration_v1.json",
+        "src/native_eset/evidence/observable_graph.py",
+        "tests/test_observable_dependencies.py",
+        "docs/HIST001D_D3.md"
       ],
-      "action": "Build unified comparison/test harness, exact likelihood covariance and nuisances, matched LambdaCDM, preregistered frozen candidate and disjoint tests.",
-      "acceptance": "Independent source/role locks, data and theory uncertainties, preregistered kill/acceptance rules; reproducible survived/failed/inconclusive/blocked receipts.",
+      "action": "Build unified comparison/test harness, exact likelihood covariance and nuisances, matched LambdaCDM, preregistered frozen candidate and disjoint tests. Apply #82 ancestry and redundancy checks before comparison.",
+      "acceptance": "Independent source/role locks, data and theory uncertainties, preregistered kill/acceptance rules; reproducible survived/failed/inconclusive/blocked receipts. Keep joint scoring blocked without verified covariance or joint samples.",
       "limit": "Preserve killed T2-T5 BAO identity and calibration D/H weight zero. No production scoring without separate authorization."
     },
     {

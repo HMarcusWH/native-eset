@@ -97,13 +97,13 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### HIST-001D
 
-**Work:** Review and replay scoped conditional math; reconcile issues #14/#17/#19/#27/#35; preserve distinct H_new, sampled, PL, selected smooth and D2d models.
+**Work:** Review and replay scoped conditional math; reconcile issues #14/#17/#19/#27/#35; preserve distinct H_new, sampled, PL, selected smooth and D2d models. Audit #82 shared Set A measurements and separate radius and mass diagnostics.
 
 **Existing source IDs:** HIST001. See [source crosswalk](SOURCE_CROSSWALK.md).
 
-**Repository anchors:** `docs/HIST001_PR_INTEGRATION_CLOSEOUT_2026_11_30.md`, `registry/hist001d_holdout_preregistration_v1.json`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+**Repository anchors:** `docs/HIST001_PR_INTEGRATION_CLOSEOUT_2026_11_30.md`, `registry/hist001d_holdout_preregistration_v1.json`, `src/native_eset/evidence/observable_graph.py`, `tools/hist001d_d3.py`, `tests/test_observable_dependencies.py`, `docs/HIST001D_D3.md`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
 
-**Acceptance:** Independent theorem/source review and finite-domain error accounting; D1 published provenance/rights, D3 correlated likelihood, D4 genuinely disjoint frozen holdout, D6-7 protocols/receipts.
+**Acceptance:** Independent theorem/source review and finite-domain error accounting; D1 published provenance/rights, D3 correlated likelihood, D4 genuinely disjoint frozen holdout, D6-7 protocols/receipts. Keep joint scoring blocked without verified covariance or joint samples.
 
 **Stop / nonclaim:** Full global producer and compiled all-R topology not established; 6/6 vs 3/6 retained. No need to redo already merged proofs without concrete defect.
 
@@ -337,13 +337,13 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### OBS-001-VALIDATION
 
-**Work:** Build unified comparison/test harness, exact likelihood covariance and nuisances, matched LambdaCDM, preregistered frozen candidate and disjoint tests.
+**Work:** Build unified comparison/test harness, exact likelihood covariance and nuisances, matched LambdaCDM, preregistered frozen candidate and disjoint tests. Apply #82 ancestry and redundancy checks before comparison.
 
 **Existing source IDs:** FINISH-OCT14, POST-MK112, UPSTREAM. See [source crosswalk](SOURCE_CROSSWALK.md).
 
-**Repository anchors:** `src/native_eset/evidence/data_roles.py`, `src/native_eset/gates.py`, `registry/hist001d_holdout_preregistration_v1.json`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+**Repository anchors:** `src/native_eset/evidence/data_roles.py`, `src/native_eset/gates.py`, `registry/hist001d_holdout_preregistration_v1.json`, `src/native_eset/evidence/observable_graph.py`, `tests/test_observable_dependencies.py`, `docs/HIST001D_D3.md`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
 
-**Acceptance:** Independent source/role locks, data and theory uncertainties, preregistered kill/acceptance rules; reproducible survived/failed/inconclusive/blocked receipts.
+**Acceptance:** Independent source/role locks, data and theory uncertainties, preregistered kill/acceptance rules; reproducible survived/failed/inconclusive/blocked receipts. Keep joint scoring blocked without verified covariance or joint samples.
 
 **Stop / nonclaim:** Preserve killed T2-T5 BAO identity and calibration D/H weight zero. No production scoring without separate authorization.
 
