@@ -7,7 +7,7 @@ example, and test diagnostics against vacuum controls. No production backend,
 admission decision, fitted parameters or change to the canonical graph. The
 optional gate remains disabled in all existing runs.
 
-From an editable install (Python 3.10+, numerics extra for the independent test), run
+From an editable install (Python 3.10+ and the numerics extra), run
 
 ~~~sh
 python tools/strong_field.py --out runs/sf.json
@@ -146,6 +146,57 @@ test probes a conditional scaling, without selecting a function of $\chi$.
 The scalar return factors are sensitivities at fixed driving history.
 A test perturbs initial stress independently. A finite echo product is
 insufficient to infer stability of gravitational modes.
+
+## Matched echo comparison
+
+The [eight-stage programme](STRONG_FIELD_PROGRAMME.md) separates scalar tests from the future coupled work. The `SF-DIAGNOSTICS-2` report keeps the preceding #85 outputs and adds `matched_echo`. To verify an old receipt use its original revision. The new comparison needs the numerics extra. For a checkout with both report dependencies use `python -m pip install -e ".[historical]"`.
+
+**What changes the stress?** On the same prescribed history let $I_P=d e^{\nu s}\sin(2\pi s/P)$ and $M=M_0 e^{gs}$. Set $n=2$. Keep the signed component, phase, $T=1$, relaxation law, zero initial stress and forcing grid fixed. Evolve three scalar equations at the same midpoints.
+
+| Arm | Trigger | Equation |
+|---|---|---|
+| A | Historical even power of $I_R$ | Simple relaxation |
+| B | Synthetic dual profile, $K=\sqrt{I_R^2+I_P^2}$ | Same simple relaxation |
+| C | Same trigger as B | Full law including $\dot A/A$ |
+
+B is an intermediate control. $B-A$ changes only the trigger under simple relaxation. $C-B$ changes only the transport under the dual trigger. Report signed differences, never a universal causal attribution. The reverse order would require a full-law solution at zeros of the historical trigger.
+
+### Independent integral
+
+Write $a_i(s)$ for the activation of arm $i$ and use the exact primitive
+$
+F(s)=\frac{q\,\mathrm{asinh}(q e^s/\theta_0)-\sqrt{q^2+\theta_0^2 e^{-2s}}}{3\alpha},
+\qquad F'(s)=\rho/\tau .
+$
+For each period $[l,r]$, the endpoint is
+$
+\Pi_i(r)=W_i(l,r)\Pi_i(l)+\int_l^r qM(s)a_i(s)W_i(s,r)\,ds.
+$
+$W_A=W_B=\exp[F(s)-F(r)]$. For C multiply that expression by
+$\exp[(q+g)(r-s)/2]\sqrt{a_C(r)/a_C(s)}$. This follows by integrating the full logarithmic rate, including the modulus derivative. The independent implementation uses only the profile parameters. Adaptive quadrature with a change of variable about each signed zero avoids using the equation sampler, its gate derivatives or the midpoint stepper. Its reported errors are quadrature estimates, without interval certification.
+
+The receipt includes per-period stress, the scalar transfer derivative $W_i(l,r)$, gate extrema and their times, and the maximum stress at the sampled nodes with its time. All times are $s$. For the continuous gate extrema include the endpoints and the minimum from $\nu d^2\tan^2(\omega s)-\omega(1-d^2)\tan(\omega s)+\nu=0$, with $\omega=2\pi/P$. Record the earliest zero for $d=0$. The signed-only component crosses at $P/4$ even if floating-point cosine never equals zero. The zero-dual control stops before the first crossing with `BLOCKED_ZERO_MATCHING` and no full endpoint. No extrapolation or stress reset is performed.
+
+### Six-period results
+
+The baseline test fixes 256, 512, 1,024 and 2,048 steps per period. For **each arm**, absolute error against direct quadrature at the sixth endpoint must decrease at every refinement and be below $10^{-8}$ on the finest grid. The growing-modulus cases missed that absolute tolerance at 2,048. A follow-up added 4,096 through 32,768 by doubling for these cases, retaining all earlier results. An unresolved nonbaseline profile returns `INCONCLUSIVE`. The test applies to the final endpoint. The maximum over earlier period errors is reported separately.
+
+| $g$ | $d$ | Integral A | Integral B | Integral C | Largest final error, finest grid | $(C-B)/(C-A)$ |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 1 | 0.01453017 | 0.01464894 | 0.02199297 | 1.81e-9 | 98.41% |
+| 0 | 0.5 | 0.01453017 | 0.01461248 | 0.02186929 | 1.81e-9 | 98.88% |
+| 0 | 0.1 | 0.01453017 | 0.01456073 | 0.02171009 | 4.08e-9 | 99.57% |
+| 1.2 | 1 | 8.03358241 | 8.03576990 | 14.54505040 | 6.89e-9 | 99.97% |
+| 1.2 | 0.5 | 8.03358241 | 8.03552941 | 14.53528035 | 6.89e-9 | 99.97% |
+| 1.2 | 0.1 | 8.03358241 | 8.03499128 | 14.51979331 | 6.87e-9 | 99.98% |
+
+Errors are rounded up. Earlier periods reached a maximum absolute error of $3.11\times10^{-8}$ on the finest retained grids. The endpoint test does not bound the continuous trajectory. Each comparison is conditional on the specified profile and A → B → C order. A positive or negative endpoint label requires the integral and both finest grids to agree outside $10^{-12}$. Peak labels use the two finest meshes. Values all inside that band give a tie. Mixed signs or ambiguous values remain unresolved. The percentage is omitted on an unresolved endpoint test or denominator. No percentage is a pass criterion.
+
+Both changes increased the stress in these six profiles. At the last period the direct C pressure transfer changed from about 0.607 at $g=0$ to 1.105 at $g=1.2$. Growth in a dimensional pressure perturbation can accompany decay of the normalized entropy variable. These scalar sensitivities do not measure gravitational stability.
+
+### Reproduction and retention
+
+Run the two strong-field commands at the top and the [D5 commands](HIST001D_D5.md) on new output paths. The matrix runs both pairs from the installed package and checks SHA-256 digests. Successful main pushes retain the two JSON reports, commit identifier and checksums separately from D2e. Each profile is bound to the campaign ID and each grid to its profile and resolution. Full replay is environment-specific. The archived source lock, provider graph and development-only data roles are unchanged.
 
 ## Coupled contracting fluid with and without shear
 

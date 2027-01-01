@@ -28,14 +28,17 @@ class Echo:
         if self.nu <= 2:
             raise ValueError("use the Paper V exponent regime")
 
-    def sample(self, s: float) -> dict:
-        finite(s)
+    def sample(self, s: float, dual_scale: float = 1.0) -> dict:
+        finite(s, dual_scale)
+        if not 0 <= dual_scale <= 1:
+            raise ValueError("synthetic dual scale outside [0,1]")
         rho = math.exp(-s)
         positive(rho)
         omega = math.tau / self.period
         envelope = math.exp(self.nu * s)
         # Quadrature dual is a synthetic input, not a result of Paper V.
-        ir, ip = envelope * math.cos(omega*s), envelope * math.sin(omega*s)
+        ir, sine = envelope * math.cos(omega*s), envelope * math.sin(omega*s)
+        ip = dual_scale * sine
         theta = -self.q / rho
         tau = relaxation(theta, self.alpha, self.theta0)
         modulus = self.modulus0 * math.exp(self.growth * s)
@@ -43,34 +46,42 @@ class Echo:
         legacy = historical_gate(ir, self.scale)
         target = historical_target(theta, self.alpha, self.theta0, modulus, legacy)
         a = native_gate(ir, ip, self.scale)
-        da_ds = gate_variation(ir, ip, self.nu*ir - omega*ip, self.nu*ip + omega*ir, self.scale)
+        da_ds = gate_variation(ir, ip, self.nu*ir - omega*sine,
+                               self.nu*ip + dual_scale*omega*ir, self.scale)
         # Chosen zeta/tau = modulus, T=1. This is a prescribed coefficient audit.
         law = FullLaw(theta, tau, tau*modulus, 1.0, a, da_ds/rho, -self.growth/rho)
         return dict(rho=rho, ir=ir, ip=ip, tau_over_rho=tau/rho, legacy_gate=legacy,
                     legacy_target=target, target_bound=3*self.alpha*modulus, law=law)
 
 
-def echo_history(spec: Echo, cycles: int, steps: int, initial_pi: float = 0.0) -> list[dict]:
-    """Two independent exponential midpoint evolutions and scalar tangent returns."""
-    if type(steps) is not int or steps < 4 or steps % 4 or type(cycles) is not int or cycles < 1:
-        raise ValueError("positive cycles, steps must be a positive multiple of four")
-    finite(initial_pi)
-    # Resolve narrowing gate dips at odd quarter periods instead of sampling
-    # zeros as whole cells or skipping them on a uniform midpoint grid.
+def echo_mesh(period: float, steps: int) -> list[float]:
+    """Resolve narrow dips about the two signed zeros with a graded quarter mesh."""
+    positive(period)
+    if type(steps) is not int or steps < 4 or steps % 4:
+        raise ValueError("steps must be a positive multiple of four")
     quarter = steps // 4
-    def phase(j):
+    nodes = []
+    for j in range(steps+1):
         segment, k = divmod(j, quarter)
         u = k / quarter
         f = u**4 if segment % 2 else 1 - (1-u)**4
-        return (segment + f) * spec.period / 4
+        nodes.append((segment + f) * period / 4)
+    return nodes
 
+
+def echo_history(spec: Echo, cycles: int, steps: int, initial_pi: float = 0.0) -> list[dict]:
+    """Two independent exponential midpoint evolutions and scalar tangent returns."""
+    if type(cycles) is not int or cycles < 1:
+        raise ValueError("expected positive integer cycles")
+    finite(initial_pi)
+    phase = echo_mesh(spec.period, steps)
     legacy = current = initial_pi
     records = []
     for cycle in range(cycles):
         legacy_log = current_log = 0.0
         for j in range(steps):
-            ds = phase(j+1) - phase(j)
-            sample = spec.sample(cycle*spec.period + phase(j) + ds/2)
+            ds = phase[j+1] - phase[j]
+            sample = spec.sample(cycle*spec.period + phase[j] + ds/2)
             rate = 1 / sample["tau_over_rho"]
             legacy = exponential_step(legacy, sample["legacy_target"]*rate, rate, ds)
             drive, full_rate = sample["law"].coefficients()

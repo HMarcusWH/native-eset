@@ -4,6 +4,9 @@ import math
 import unittest
 
 from native_eset.strong_field.collapse import ContractingFluid, Echo, contract, echo_history
+from native_eset.strong_field.comparison import (
+    _label, compare_profile, gate_extrema, integral_reference, matched_history,
+)
 from native_eset.strong_field.diagnostics import (
     focusing, gr_threshold_control, kerr_probe, radiation_difference,
     stress_and_lapse, transverse_length, wave_beam,
@@ -186,6 +189,133 @@ class TransportTest(unittest.TestCase):
         self.assertLess(abs(b-c), abs(a-b)/12)
         self.assertGreater(runs[-1][-1]["energy"], control["energy"])
         self.assertLess(c, control["proper_time"])
+
+
+class MatchedEchoTest(unittest.TestCase):
+    def test_baseline_convergence_and_legacy_columns(self):
+        profile = compare_profile(Echo(), 1., "local-test")
+        self.assertTrue(profile["baseline"])
+        self.assertEqual(profile["endpoint_test"], "PASS")
+        self.assertEqual([row["steps"] for row in profile["convergence"]], [256, 512, 1024, 2048])
+        self.assertTrue(all(profile["strictly_decreasing"].values()))
+        self.assertLess(max(profile["convergence"][-1]["final_abs_error"].values()), 1e-8)
+        endpoint = profile["reference"][-1]["pi"]
+        for key, expected in zip("ABC", (.014530169751, .014648943956, .021992966980)):
+            self.assertAlmostEqual(endpoint[key], expected, delta=2e-12)
+        # Regression of arm A and C against the separate #85 path.
+        for fine, original in zip(profile["periods"], echo_history(Echo(), 6, 2048)):
+            self.assertEqual(fine["pi"]["A"], original["legacy_pi"])
+            self.assertEqual(fine["pi"]["C"], original["full_pi"])
+            self.assertEqual(fine["transfer"]["C"], original["full_return"])
+            self.assertEqual(fine["transfer"]["A"], fine["transfer"]["B"])
+            self.assertAlmostEqual(sum(fine["endpoint_delta"][k] for k in ("B-A", "C-B")),
+                                   fine["endpoint_delta"]["C-A"])
+            for p in fine["sampled_peak"].values():
+                self.assertLessEqual(fine["end_s"]-1, p["s"])
+                self.assertLessEqual(p["s"], fine["end_s"])
+
+    def test_transfer_is_the_scalar_derivative(self):
+        perturbation = .0003
+        for d in (1., .5, .1):
+            spec = Echo(growth=1.2)
+            base = matched_history(spec, d, 512, cycles=3)["periods"]
+            shifted = matched_history(spec, d, 512, cycles=3, initial_pi=perturbation)["periods"]
+            for arm in "ABC":
+                gain = 1.
+                for row, other in zip(base, shifted):
+                    gain *= row["transfer"][arm]
+                    self.assertAlmostEqual(other["pi"][arm]-row["pi"][arm],
+                                           perturbation*gain, delta=3e-13)
+
+    def test_growth_and_dual_controls(self):
+        for growth in (0., 1.2):
+            spec = Echo(growth=growth)
+            simple = None
+            for d in (1., .5, .1):
+                history = matched_history(spec, d, 2048)["periods"]
+                reference = integral_reference(spec, d)
+                if simple is None:
+                    simple = [row["pi"]["A"] for row in history]
+                self.assertEqual([row["pi"]["A"] for row in history], simple)
+                for actual, ref in zip(history, reference):
+                    for key in "ABC":
+                        self.assertAlmostEqual(actual["pi"][key], ref["pi"][key], delta=3e-6)
+                        self.assertAlmostEqual(actual["transfer"][key]/ref["transfer"][key], 1., delta=1e-5)
+                self.assertEqual(reference[-1]["transfer"]["C"] > 1., growth > 0)
+
+    def test_gate_extrema_and_scaled_derivative(self):
+        spec = Echo()
+        for d in (0., .1, .5, 1.):
+            ext = gate_extrema(spec, d, 0)
+            lo, hi = ext["minimum"], ext["maximum"]
+            self.assertEqual(hi["s"], 1.)
+            if d == 0:
+                self.assertEqual(lo, {"s": .25, "value": 0.})
+            else:
+                self.assertAlmostEqual(spec.sample(lo["s"], d)["law"].gate, lo["value"])
+            for j in range(201):
+                val = spec.sample(j/200, d)["law"].gate
+                self.assertLessEqual(lo["value"], val + 1e-15)
+                self.assertLessEqual(val, hi["value"] + 1e-15)
+            s, h = .217, 1e-6
+            numerical = (spec.sample(s+h, d)["law"].gate-spec.sample(s-h, d)["law"].gate)/(2*h)
+            row = spec.sample(s, d)
+            self.assertAlmostEqual(row["rho"]*row["law"].dot_gate, numerical, delta=2e-10)
+
+    def test_first_zero_is_a_stop_even_without_a_zero_midpoint(self):
+        for n in (4, 12, 256, 2048):
+            row = matched_history(Echo(period=1.5), 0., n)
+            self.assertEqual(row["status"], "BLOCKED_ZERO_MATCHING")
+            self.assertEqual(row["event_s"], .375)
+            self.assertLess(row["last_safe_s"], row["event_s"])
+            self.assertEqual(row["periods"], [])
+            self.assertIsNone(row["full_endpoint"])
+        with self.assertRaises(ValueError):
+            integral_reference(Echo(), 0.)
+
+    def test_invalid_profiles_and_sign_reporting(self):
+        for d in (-1., True, 1.1, float("nan")):
+            with self.assertRaises(ValueError):
+                matched_history(Echo(), d, 16)
+        for n in (0, 7, True, 16.):
+            with self.assertRaises(ValueError):
+                matched_history(Echo(), .1, n)
+        self.assertEqual(_label(-1., (-.9, -.8)), "NEGATIVE")
+        self.assertEqual(_label(0., (1e-14, -1e-14)), "TIE")
+        self.assertEqual(_label(1., (-1., 1.)), "UNRESOLVED")
+        self.assertEqual(_label(-2., (0., -2.)), "UNRESOLVED")
+
+    def test_edited_report_and_unbound_settings_rejected(self):
+        from pathlib import Path
+        import runpy
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from native_eset.evidence.receipts import canonical_json, digest_bytes
+        from native_eset.strong_field import comparison
+
+        tool = Path(__file__).resolve().parents[1]/"tools"/"strong_field.py"
+        ns = runpy.run_path(str(tool))
+        # A reduced profile sweep here. CI also runs the unabridged command pair.
+        with patch.object(comparison, "SCALES", (1.,)), patch.object(comparison, "GROWTH_EXTENSION", ()):
+            payload = ns["report"]()
+            self.assertEqual(payload["run_id"], digest_bytes(canonical_json(payload["settings"])))
+            self.assertFalse(payload["physical_provider_admitted"])
+            self.assertFalse(payload["matched_echo"]["backreaction"])
+            self.assertEqual(payload["matched_echo"]["zero_dual"]["status"], "BLOCKED_ZERO_MATCHING")
+            with TemporaryDirectory() as tmp:
+                file = Path(tmp)/"report.json"
+                file.write_bytes(canonical_json(payload))
+                ns["verify"](file)
+                payload["matched_echo"]["profiles"][0]["periods"][0]["pi"]["B"] += 1
+                file.write_bytes(canonical_json(payload))
+                with self.assertRaisesRegex(ValueError, "differs from fresh execution"):
+                    ns["verify"](file)
+                payload = ns["report"]()
+                payload["settings"]["comparison"]["initial_pi"] = 1.
+                payload["run_id"] = digest_bytes(canonical_json(payload["settings"]))
+                file.write_bytes(canonical_json(payload))
+                with self.assertRaisesRegex(ValueError, "differs from fresh execution"):
+                    ns["verify"](file)
 
 
 class GeometryTest(unittest.TestCase):
