@@ -38,6 +38,11 @@ class Echo:
         envelope = math.exp(self.nu * s)
         # Quadrature dual is a synthetic input, not a result of Paper V.
         ir, sine = envelope * math.cos(omega*s), envelope * math.sin(omega*s)
+        # On an exactly represented quarter event the signed component is
+        # analytically zero. Adjacent samples retain their small nonzero values.
+        quarter = round(4*s/self.period)
+        if quarter % 2 and s == self.period*quarter/4:
+            ir, sine = 0., envelope if quarter % 4 == 1 else -envelope
         ip = dual_scale * sine
         theta = -self.q / rho
         tau = relaxation(theta, self.alpha, self.theta0)

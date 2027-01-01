@@ -262,6 +262,18 @@ class MatchedEchoTest(unittest.TestCase):
             row = spec.sample(s, d)
             self.assertAlmostEqual(row["rho"]*row["law"].dot_gate, numerical, delta=2e-10)
 
+    def test_exact_zero_differs_from_nearby_samples(self):
+        for s in (.25, .75, 1.25):
+            event = Echo().sample(s, 0.)
+            self.assertEqual(event["ir"], 0.)
+            self.assertEqual(event["law"].gate, 0.)
+            self.assertEqual(event["law"].dot_gate, 0.)
+            with self.assertRaises(ValueError):
+                event["law"].coefficients()
+            self.assertGreater(Echo().sample(s, .1)["law"].gate, 0.)
+            for adjacent in (s-1e-10, s+1e-10):
+                self.assertGreater(Echo().sample(adjacent, 0.)["law"].gate, 0.)
+
     def test_first_zero_is_a_stop_even_without_a_zero_midpoint(self):
         for n in (4, 12, 256, 2048):
             row = matched_history(Echo(period=1.5), 0., n)

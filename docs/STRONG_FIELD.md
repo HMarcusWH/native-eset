@@ -164,14 +164,18 @@ B is an intermediate control. $B-A$ changes only the trigger under simple relaxa
 ### Independent integral
 
 Write $a_i(s)$ for the activation of arm $i$ and use the exact primitive
-$
+
+$$
 F(s)=\frac{q\,\mathrm{asinh}(q e^s/\theta_0)-\sqrt{q^2+\theta_0^2 e^{-2s}}}{3\alpha},
 \qquad F'(s)=\rho/\tau .
-$
+$$
+
 For each period $[l,r]$, the endpoint is
-$
+
+$$
 \Pi_i(r)=W_i(l,r)\Pi_i(l)+\int_l^r qM(s)a_i(s)W_i(s,r)\,ds.
-$
+$$
+
 $W_A=W_B=\exp[F(s)-F(r)]$. For C multiply that expression by
 $\exp[(q+g)(r-s)/2]\sqrt{a_C(r)/a_C(s)}$. This follows by integrating the full logarithmic rate, including the modulus derivative. The independent implementation uses only the profile parameters. Adaptive quadrature with a change of variable about each signed zero avoids using the equation sampler, its gate derivatives or the midpoint stepper. Its reported errors are quadrature estimates, without interval certification.
 
