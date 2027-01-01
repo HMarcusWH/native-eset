@@ -175,8 +175,10 @@ class ContractingFluid:
         pi = x*e
         audit = law.audit(pi, e*h*(dx + x*slope))
         screen = local_screen(w, e, self.gamma*e, 0, self.gamma, pi, law)
+        specific = law.entropy_coordinates(pi, b) if law.effective else None
         return dict(u=u, proper_time=t, a=math.exp(-u), H=-h, energy=e, pi=pi, ir=ir,
                     gate=a, entropy=entropy, integrated_production=integrated,
+                    active_entropy_coordinates=specific,
                     shear2=s2, shear_fraction=s2/(6*h*h), E2=e2, B2=0.,
                     unit_frequency_ric_kk=w+pi, dot_gate=dot_a, tau=tau,
                     constraint=(3*h*h-e-s2/2)/(3*h*h),

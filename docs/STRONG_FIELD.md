@@ -7,7 +7,7 @@ example, and test diagnostics against vacuum controls. No production backend,
 admission decision, fitted parameters or change to the canonical graph. The
 optional gate remains disabled in all existing runs.
 
-From an editable install (Python 3.10+), run
+From an editable install (Python 3.10+, numerics extra for the independent test), run
 
 ~~~sh
 python tools/strong_field.py --out runs/sf.json
@@ -91,6 +91,33 @@ $nA(1-A)(I_R\delta I_R+I_P\delta I_P)/K^2$, zero at the joint origin.
 This handles the gate contribution to a perturbation, not the full metric
 principal symbol.
 
+### An independent way to evolve the active scalar
+
+Where $b,T,\tau,Z>0$ define $Y=\Pi\sqrt{\tau/(bZT)}$. The specific
+entropy correction is exactly $Y^2/2$. Conservation of material number
+gives $\dot b/b=-\theta$, so the logarithmic derivative of the square
+root is $D/2$. The full transport equation therefore implies
+
+$$
+\dot Y+Y/\tau=-\theta\sqrt{Z/(b\tau T)},\qquad
+\Pi=Y\sqrt{bZT/\tau}.
+$$
+
+This removes explicit curvature derivatives from the **scalar evolution**
+on the active branch. It does not remove them from spatial pressure
+gradients in the momentum equation. The transform degenerates at zero
+viscosity. No continuation rule or change of differential order for the
+coupled system follows.
+
+The convex-average argument applies to $Y$ with target
+$-\theta\sqrt{\tau Z/(bT)}$. In particular, if $Z=\tau M A$ with
+$0\le M/(bT)\le C$, the target magnitude is at most $3\alpha\sqrt C$.
+The conversion back to pressure can still grow with density. For the toy
+below $Z/(\tau bT)=(1+\gamma)c_{\rm MEM}^2 A$, so with zero initial stress
+the full law implies $|\Pi|/\epsilon\le3\alpha(1+\gamma)c_{\rm MEM}^2$
+throughout the active branch. This is a relative bound, not a constant
+pressure ceiling. At the example settings it equals 0.0004.
+
 ## Prescribed echo experiment
 
 Set $s=-\log\rho$, $\theta=-q/\rho$, $I_R=e^{\nu s}\cos(2\pi s/P)$.
@@ -159,6 +186,14 @@ $n=2$, RK4 at 64, 128 and 256 steps to $u=2$ gives the following 256-step result
 |---|---:|---:|---:|---:|
 | (0,0,0) | 0.850163595 | 0.850055283 | 2986.7925 | 0 |
 | (0.2,−0.2,0) | 0.796711268 | 0.796641875 | 2986.8588 | 0.685496 |
+
+An independent test uses SciPy DOP853 in $(\epsilon,Y,t)$, solves the
+algebraic relation $x=Y\sqrt{(1+\gamma)c_{\rm MEM}^2 A(x)}$ on the tested
+branch by bracketing, and computes curvature from its Ricci/Weyl
+decomposition. The evolution has no explicit gate derivative. At all 257
+nodes, relative energy and absolute proper-time differences must each
+stay below $10^{-9}$. This second integrator is a regression check, not an
+interval error bound.
 
 The maximum comoving entropy mismatch was below $1.5\times10^{-11}$ on
 both fine grids. The energy of the off control is $e^8$. Both active

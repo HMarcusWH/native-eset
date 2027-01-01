@@ -1,4 +1,4 @@
-"""Physics and failure controls for optional diagnostics, with no numerical extras."""
+"""Physics and failure controls for optional diagnostics, including a SciPy cross-check."""
 from dataclasses import replace
 import math
 import unittest
@@ -71,6 +71,16 @@ class TransportTest(unittest.TestCase):
         self.assertEqual(audit["work"], 2)
         self.assertNotEqual(replace(law, dot_gate=0).audit(1, 2.25)["full_residual"], 0)
 
+    def test_specific_entropy_coordinates(self):
+        law = FullLaw(-2, 2, 4, 3, .5, .25, 1)
+        b = 5
+        row = law.entropy_coordinates(1, b)
+        self.assertAlmostEqual(row["y"]**2/2, law.audit(1, 2.25)["entropy_correction"]/b)
+        d_log_scale = (-law.theta + law.dot_gate/law.gate - law.log_base_rate)/2
+        self.assertAlmostEqual(row["pi_per_y"]*(row["dot_y"] + row["y"]*d_log_scale), 2.25)
+        with self.assertRaises(ValueError):
+            replace(law, gate=0, dot_gate=0).entropy_coordinates(0, b)
+
     def test_off_and_invalid(self):
         off = FullLaw(-1, 1, 1, 1, 0, 0, 0)
         self.assertFalse(off.audit(0, 0)["active"])
@@ -125,6 +135,39 @@ class TransportTest(unittest.TestCase):
         self.assertLess(max(abs(r["entropy_balance"]) for r in history), 1e-9)
         self.assertLess(max(abs(r["constraint"]) for r in history), 1e-14)
         self.assertGreater(history[-1]["unit_frequency_ric_kk"], 0)
+
+    def test_independent_entropy_variable_solver(self):
+        """Check RK4 and the implicit gate derivative using different coordinates and curvature."""
+        from scipy.integrate import solve_ivp
+        from scipy.optimize import brentq
+
+        for shear in (0., .2):
+            def transformed(u, state):
+                # Y = Pi sqrt(tau/(b Z T)). No partial of I_R appears here.
+                energy, y, _ = state
+                d = shear*math.exp(3*u)
+                h = math.sqrt((energy + d*d)/3)
+                tau = .3/math.sqrt(9*h*h+.01)
+                e2 = 2*h*h*d*d + 2*d**4/3
+
+                def factor(x):
+                    pressure = energy*(1/3+x)
+                    ir = 8*e2 + 2*(energy**2 + 3*pressure**2) - (energy-3*pressure)**2/3
+                    return math.sqrt((.001*4/3)*ir**2/(ir**2+900))
+
+                x = brentq(lambda v: v-y*factor(v), -.1, .1, xtol=1e-16)
+                return 3*energy*(4/3+x), 3*factor(x)-y/(tau*h), 1/h
+
+            reference = solve_ivp(transformed, (0, 2), [1, 0, 0], method="DOP853",
+                                  rtol=3e-13, atol=2e-15, dense_output=True)
+            self.assertTrue(reference.success)
+            history = contract(ContractingFluid(shear0=(shear, -shear, 0.)), 2, 256)
+            for row in history:
+                energy, y, t = reference.sol(row["u"])
+                self.assertLessEqual(row["Re"], .0004 + 1e-12)
+                self.assertLess(abs(row["energy"]/energy-1), 1e-9)
+                self.assertLess(abs(row["proper_time"]-t), 1e-9)
+                self.assertLess(abs(row["active_entropy_coordinates"]["y"]-y), 1e-8)
 
     def test_coupled_toy_and_gr_limit(self):
         control = contract(ContractingFluid(cm2=0), 2, 256)[-1]

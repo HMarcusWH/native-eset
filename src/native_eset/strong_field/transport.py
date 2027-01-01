@@ -143,6 +143,24 @@ class FullLaw:
         finite(drive, rate)
         return drive, rate
 
+    def entropy_coordinates(self, pi: float, b: float) -> dict:
+        """Active branch only. Y²/2 is the specific entropy correction.
+
+        Use material conservation dot(b)=-b theta. No derivative of the
+        curvature gate is needed in this transformed scalar equation.
+        """
+        positive(b)
+        finite(pi)
+        positive(self.effective)
+        factor = math.sqrt(self.effective / self.tau)
+        scale = factor * math.sqrt(b) * math.sqrt(self.temperature)
+        positive(scale)
+        y = pi / scale
+        target = -self.theta * self.effective / scale
+        derivative = (target - y) / self.tau
+        finite(y, target, derivative)
+        return dict(y=y, pi_per_y=scale, target=target, dot_y=derivative)
+
     def audit(self, pi: float, dot_pi: float) -> dict:
         """Evaluate independently supplied stress/derivative, never infer authority."""
         finite(pi, dot_pi)
