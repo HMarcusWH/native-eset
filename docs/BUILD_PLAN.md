@@ -385,13 +385,13 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### STRONG-FIELD
 
-**Work:** Select current active realization and parameter domain, derive nonlinear principal/constraints, collapse and spin/exterior leakage.
+**Work**  Replay the separate historical and V172 gate/transport tests, prescribed echoes, Bianchi I toy, optics and Kerr controls. Select an active realization before nonlinear wave evolution.
 
-**Existing source IDs:** OPTIONAL, V172, FINISH-OCT14. See [source crosswalk](SOURCE_CROSSWALK.md).
+**Existing source IDs**  OPTIONAL, V172, FINISH-OCT14, SF-V134, SF-E, SF-VACUUM. See [source crosswalk](SOURCE_CROSSWALK.md).
 
-**Repository anchors:** `config/graph_snapshot.lock.json`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+**Repository anchors**  `config/graph_snapshot.lock.json`, `docs/STRONG_FIELD.md`, `src/native_eset/strong_field/transport.py`, `src/native_eset/strong_field/collapse.py`, `src/native_eset/strong_field/diagnostics.py`, `tools/strong_field.py`, `tests/test_strong_field.py`.
 
-**Acceptance:** Well-posed active domain, source-constrained collapse/exterior and observation-specific gate.
+**Acceptance**  Require constraint, entropy, GR control and convergence checks. Physical use additionally needs a well-posed domain, gradients, spin, wave backreaction, causal visibility, propagation and observation-specific leakage tests.
 
 **Stop / nonclaim:** Historical Addendum E curvature shortcut not current spinning trigger proof; no singularity-resolution claim.
 

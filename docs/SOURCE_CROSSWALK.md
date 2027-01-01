@@ -433,3 +433,29 @@ See [bounded fresh diagnostic and endpoint clipping finding](OBS001_BACKGROUND_F
 - Key members: paper/source/p1r_species_complete_background.tex; paper/source/cosmological_background.tex
 
 See [B2 correction candidate contract](OBS001_BACKGROUND_B2_INTEGRATION.md) for the bounded search and unresolved producer/independent replay. All original protected archives remain external.
+
+### SF-V134
+
+- Native ESET 4 v1.3.4 §§7 and 9
+- Historical project PDF
+- Historical comparison only
+- SHA-256 `b6ad734f9ea75c5708e883b9f098fb317359f046aa72fbbcd2892b8e2bf78836`
+
+### SF-E
+
+- Addendum E v1.1, E.4–E.34
+- Historical project PDF
+- Spherical, transport and leakage reference only
+- SHA-256 `0849ab8c41b82325bd68b5a2760a10d08b0ba52ccb0395021fd1e11240141b3e`
+
+### SF-VACUUM
+
+- Vacuum gravitational collapse I–VI, 30 December 2026
+- HMarcusWH/math @ a2bbc6fd79ca59f967fa6599169d1e688ca75185
+- Six PDF blobs verified against the supplied copies. Theorem-level benchmark review only.
+- [Paper 1](https://github.com/HMarcusWH/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/paper.pdf) SHA-256 `72491d646ba525bfefc82e9071f126dc94b768d7884de1fcf36eeaa9c20a6e8f`
+- [Paper 2](https://github.com/HMarcusWH/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-II-Gravitational-radiation-and-the-endpoints-of-null-infinity-December-30-2026/paper.pdf) SHA-256 `ef5e87beeb9f93b3badaea14da81542b559a1f7cd7455b3eb5c62c8be779f27d`
+- [Paper 3](https://github.com/HMarcusWH/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-III-Vacuum-waves-and-the-focusing-of-light-December-30-2026/paper.pdf) SHA-256 `472ed22b75be9bcd297201b3135600674a1f8da30d4baa0f757dc81fb9dd51eb`
+- [Paper 4](https://github.com/HMarcusWH/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-IV-Stabilization-by-focused-gravitational-waves-December-30-2026/paper.pdf) SHA-256 `30663f297b9c28cf73b48e34bc4abfdbfe7d29b0dcc801c68e7d417917f474db`
+- [Paper 5](https://github.com/HMarcusWH/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-V-Stable-attractors-and-curvature-growth-in-vacuum-collapse-December-30-2026/paper.pdf) SHA-256 `0f9a159b0a8a2e9347d2d63d9fa7a8c67dd991b41e454b8a65793597d9163d01`
+- [Paper 6](https://github.com/HMarcusWH/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-VI-Black-hole-formation-and-the-concealment-of-vacuum-singularities-December-30-2026/paper.pdf) SHA-256 `e97ee715e803314f7b47e098562a0d09413e3d2f273f0dc841d099dedf0c063c`
