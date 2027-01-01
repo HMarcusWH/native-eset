@@ -97,25 +97,25 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### HIST-001D
 
-**Work:** Review and replay scoped conditional math; reconcile issues #14/#17/#19/#27/#35; preserve distinct H_new, sampled, PL, selected smooth and D2d models. Audit #82 shared Set A measurements and separate radius and mass diagnostics.
+**Work**  Review and replay scoped conditional math; reconcile issues #14/#17/#19/#27/#35; preserve distinct H_new, sampled, PL, selected smooth and D2d models. Audit #82 shared Set A measurements and separate radius and mass diagnostics. Replay #84 disk force, three frozen comparisons, light-scale sensitivity, slit and Set A under separate identities.
 
-**Existing source IDs:** HIST001. See [source crosswalk](SOURCE_CROSSWALK.md).
+**Existing source IDs**  HIST001, SWELLS-II-D5. See [source crosswalk](SOURCE_CROSSWALK.md).
 
-**Repository anchors:** `docs/HIST001_PR_INTEGRATION_CLOSEOUT_2026_11_30.md`, `registry/hist001d_holdout_preregistration_v1.json`, `src/native_eset/evidence/observable_graph.py`, `tools/hist001d_d3.py`, `tests/test_observable_dependencies.py`, `docs/HIST001D_D3.md`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+**Repository anchors**  `docs/HIST001_PR_INTEGRATION_CLOSEOUT_2026_11_30.md`, `registry/hist001d_holdout_preregistration_v1.json`, `src/native_eset/evidence/observable_graph.py`, `tools/hist001d_d3.py`, `tests/test_observable_dependencies.py`, `docs/HIST001D_D3.md`, `docs/HIST001D_D5.md`, `src/native_eset/historical/freeman.py`, `tools/hist001d_d5.py`, `tests/test_freeman.py`.
 
-**Acceptance:** Independent theorem/source review and finite-domain error accounting; D1 published provenance/rights, D3 correlated likelihood, D4 genuinely disjoint frozen holdout, D6-7 protocols/receipts. Keep joint scoring blocked without verified covariance or joint samples.
+**Acceptance**  Independent theorem/source review and finite-domain error accounting; D1 published provenance/rights, D3 correlated likelihood, D4 genuinely disjoint frozen holdout, D6-7 protocols/receipts. Keep joint scoring blocked without verified covariance or joint samples. D5 requires sourced dynamics and Weyl lensing. Check ring, primal/dual, aperture and projection controls before interpreting discrepancies.
 
 **Stop / nonclaim:** Full global producer and compiled all-R topology not established; 6/6 vs 3/6 retained. No need to redo already merged proofs without concrete defect.
 
 ### HIST-001E
 
-**Work:** Prove scoped action/field transport or classify distinct historical theory; D5 same-solution dynamics and Weyl; issue #12.
+**Work**  Retain DISTINCT_HISTORICAL_THEORY under issue #12 option B. Replay the pinned obligations. Same-solution Weyl physics remains open.
 
-**Existing source IDs:** HIST001, V172, MK107. See [source crosswalk](SOURCE_CROSSWALK.md).
+**Existing source IDs**  HIST001, V172, MK107. See [source crosswalk](SOURCE_CROSSWALK.md).
 
-**Repository anchors:** `docs/HIST001_INTEGRATION_PLAN.md`, `src/native_eset/historical/hist001c_crosswalk.py`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+**Repository anchors**  `docs/HIST001_INTEGRATION_PLAN.md`, `src/native_eset/historical/hist001c_crosswalk.py`, `docs/HIST001D_D5.md`, `tools/hist001d_d5.py`.
 
-**Acceptance:** Explicit source equations/units/gauge/domain and independent constraint proof, or documented non-equivalence.
+**Acceptance**  Track distinct field sets, units, gauges, regimes, source hashes and unresolved transport in the D5 report. Require a separately verified derivation before any equivalence.
 
 **Stop / nonclaim:** No parameter-only substitution, no Phi=Psi assignment as physical proof.
 
@@ -385,13 +385,13 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### STRONG-FIELD
 
-**Work:** Select current active realization and parameter domain, derive nonlinear principal/constraints, collapse and spin/exterior leakage.
+**Work**  Replay the separate historical and V172 gate/transport tests, prescribed echoes, Bianchi I toy, optics and Kerr controls. Select an active realization before nonlinear wave evolution.
 
-**Existing source IDs:** OPTIONAL, V172, FINISH-OCT14. See [source crosswalk](SOURCE_CROSSWALK.md).
+**Existing source IDs**  OPTIONAL, V172, FINISH-OCT14, SF-V134, SF-E, SF-VACUUM. See [source crosswalk](SOURCE_CROSSWALK.md).
 
-**Repository anchors:** `config/graph_snapshot.lock.json`. New paths are to be selected in the bounded implementation PR; these are existing anchors, not a claim that the backend exists.
+**Repository anchors**  `config/graph_snapshot.lock.json`, `docs/STRONG_FIELD.md`, `src/native_eset/strong_field/transport.py`, `src/native_eset/strong_field/collapse.py`, `src/native_eset/strong_field/diagnostics.py`, `tools/strong_field.py`, `tests/test_strong_field.py`.
 
-**Acceptance:** Well-posed active domain, source-constrained collapse/exterior and observation-specific gate.
+**Acceptance**  Require constraint, entropy, GR control and convergence checks. Physical use additionally needs a well-posed domain, gradients, spin, wave backreaction, causal visibility, propagation and observation-specific leakage tests.
 
 **Stop / nonclaim:** Historical Addendum E curvature shortcut not current spinning trigger proof; no singularity-resolution claim.
 
