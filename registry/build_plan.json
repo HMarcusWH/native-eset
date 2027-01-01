@@ -700,6 +700,14 @@
         "[Paper 5](https://github.com/HMarcusWH/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-V-Stable-attractors-and-curvature-growth-in-vacuum-collapse-December-30-2026/paper.pdf) SHA-256 `0f9a159b0a8a2e9347d2d63d9fa7a8c67dd991b41e454b8a65793597d9163d01`",
         "[Paper 6](https://github.com/HMarcusWH/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-VI-Black-hole-formation-and-the-concealment-of-vacuum-singularities-December-30-2026/paper.pdf) SHA-256 `e97ee715e803314f7b47e098562a0d09413e3d2f273f0dc841d099dedf0c063c`"
       ]
+    },
+    {
+      "id": "SWELLS-II-D5",
+      "title": "Dutton et al., SWELLS II, Tables 2 and 4 and Section 6",
+      "location": "https://arxiv.org/abs/1101.1622",
+      "sha256": null,
+      "evidence": "Methods and geometry checked against published text. Use only existing HIST001 data. No rights or covariance admission.",
+      "members": []
     }
   ],
   "packets": [
@@ -785,7 +793,8 @@
         "HIST-001"
       ],
       "source_ids": [
-        "HIST001"
+        "HIST001",
+        "SWELLS-II-D5"
       ],
       "repo_paths": [
         "docs/HIST001_PR_INTEGRATION_CLOSEOUT_2026_11_30.md",
@@ -793,10 +802,14 @@
         "src/native_eset/evidence/observable_graph.py",
         "tools/hist001d_d3.py",
         "tests/test_observable_dependencies.py",
-        "docs/HIST001D_D3.md"
+        "docs/HIST001D_D3.md",
+        "docs/HIST001D_D5.md",
+        "src/native_eset/historical/freeman.py",
+        "tools/hist001d_d5.py",
+        "tests/test_freeman.py"
       ],
-      "action": "Review and replay scoped conditional math; reconcile issues #14/#17/#19/#27/#35; preserve distinct H_new, sampled, PL, selected smooth and D2d models. Audit #82 shared Set A measurements and separate radius and mass diagnostics.",
-      "acceptance": "Independent theorem/source review and finite-domain error accounting; D1 published provenance/rights, D3 correlated likelihood, D4 genuinely disjoint frozen holdout, D6-7 protocols/receipts. Keep joint scoring blocked without verified covariance or joint samples.",
+      "action": "Review and replay scoped conditional math; reconcile issues #14/#17/#19/#27/#35; preserve distinct H_new, sampled, PL, selected smooth and D2d models. Audit #82 shared Set A measurements and separate radius and mass diagnostics. Replay #84 disk force, three frozen comparisons, light-scale sensitivity, slit and Set A under separate identities.",
+      "acceptance": "Independent theorem/source review and finite-domain error accounting; D1 published provenance/rights, D3 correlated likelihood, D4 genuinely disjoint frozen holdout, D6-7 protocols/receipts. Keep joint scoring blocked without verified covariance or joint samples. D5 requires sourced dynamics and Weyl lensing. Check ring, primal/dual, aperture and projection controls before interpreting discrepancies.",
       "limit": "Full global producer and compiled all-R topology not established; 6/6 vs 3/6 retained. No need to redo already merged proofs without concrete defect."
     },
     {
@@ -813,10 +826,12 @@
       ],
       "repo_paths": [
         "docs/HIST001_INTEGRATION_PLAN.md",
-        "src/native_eset/historical/hist001c_crosswalk.py"
+        "src/native_eset/historical/hist001c_crosswalk.py",
+        "docs/HIST001D_D5.md",
+        "tools/hist001d_d5.py"
       ],
-      "action": "Prove scoped action/field transport or classify distinct historical theory; D5 same-solution dynamics and Weyl; issue #12.",
-      "acceptance": "Explicit source equations/units/gauge/domain and independent constraint proof, or documented non-equivalence.",
+      "action": "Retain DISTINCT_HISTORICAL_THEORY under issue #12 option B. Replay the pinned obligations. Same-solution Weyl physics remains open.",
+      "acceptance": "Track distinct field sets, units, gauges, regimes, source hashes and unresolved transport in the D5 report. Require a separately verified derivation before any equivalence.",
       "limit": "No parameter-only substitution, no Phi=Psi assignment as physical proof."
     },
     {

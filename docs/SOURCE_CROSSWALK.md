@@ -459,3 +459,9 @@ See [B2 correction candidate contract](OBS001_BACKGROUND_B2_INTEGRATION.md) for 
 - [Paper 4](https://github.com/HMarcusWH/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-IV-Stabilization-by-focused-gravitational-waves-December-30-2026/paper.pdf) SHA-256 `30663f297b9c28cf73b48e34bc4abfdbfe7d29b0dcc801c68e7d417917f474db`
 - [Paper 5](https://github.com/HMarcusWH/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-V-Stable-attractors-and-curvature-growth-in-vacuum-collapse-December-30-2026/paper.pdf) SHA-256 `0f9a159b0a8a2e9347d2d63d9fa7a8c67dd991b41e454b8a65793597d9163d01`
 - [Paper 6](https://github.com/HMarcusWH/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-VI-Black-hole-formation-and-the-concealment-of-vacuum-singularities-December-30-2026/paper.pdf) SHA-256 `e97ee715e803314f7b47e098562a0d09413e3d2f273f0dc841d099dedf0c063c`
+
+### SWELLS-II-D5
+
+- Dutton et al., SWELLS II, Tables 2 and 4 and Section 6
+- https://arxiv.org/abs/1101.1622
+- Methods and geometry checked against published text. Use only existing HIST001 data. No rights or covariance admission.
