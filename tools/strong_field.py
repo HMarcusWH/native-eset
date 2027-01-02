@@ -7,8 +7,12 @@ import math
 from pathlib import Path
 import platform
 
+import numpy
+import scipy
+
 from native_eset.evidence.receipts import canonical_json, digest_bytes, source_tree_digest, write_immutable
 from native_eset.strong_field.collapse import ContractingFluid, Echo, contract, echo_history
+from native_eset.strong_field.comparison import campaign_spec, run_campaign
 from native_eset.strong_field.diagnostics import (
     focusing, gr_threshold_control, kerr_probe, radiation_difference, stress_and_lapse,
     transverse_length, wave_beam,
@@ -39,7 +43,13 @@ def report():
         echo=asdict(echo), cycles=6, echo_grids=[256, 512, 1024],
         fluid=asdict(fluid), end=2, fluid_grids=[64, 128, 256],
         conventions="8piG=c=1, -+++, material proper time, dimensionless reference scales",
-        identity="SF-DIAGNOSTICS-1",
+        identity="SF-DIAGNOSTICS-2", comparison=campaign_spec(),
+        numpy=numpy.__version__, scipy=scipy.__version__,
+        source_sha256={
+            "SF-V134": "b6ad734f9ea75c5708e883b9f098fb317359f046aa72fbbcd2892b8e2bf78836",
+            "V172": "9ce8b93036fb145a18666d4d54f74b90141faf1849ab33e5dbbab12e989b43d4",
+            "SF-VACUUM-V": "0f9a159b0a8a2e9347d2d63d9fa7a8c67dd991b41e454b8a65793597d9163d01",
+        },
         code=source_tree_digest(), runner=digest_bytes(Path(__file__).read_bytes()),
         python=platform.python_version(), system=platform.platform(),
         command="python tools/strong_field.py",
@@ -47,8 +57,10 @@ def report():
     echoes = [echo_history(echo, settings["cycles"], n) for n in settings["echo_grids"]]
     isotropic = contraction(fluid, settings)
     shearing = contraction(replace(fluid, shear0=(.2, -.2, 0.)), settings)
+    run_id = digest_bytes(canonical_json(settings))
+    comparison = run_campaign(run_id)
     return dict(
-        run_id=digest_bytes(canonical_json(settings)), settings=settings,
+        run_id=run_id, settings=settings, matched_echo=comparison,
         scope="NON_CANONICAL_PROPOSALS", physical_provider_admitted=False,
         historical="V134_EVEN_TRUNCATED", prescribed_full="V172_14_QUADRATURE_DUAL_TOY",
         echo_convergence=[row[-1] for row in echoes], echoes=echoes[-1],
@@ -73,18 +85,25 @@ def report():
     )
 
 
+def verify(path: Path) -> str:
+    """Compare every byte with a new run under the fixed specification."""
+    payload = canonical_json(report())
+    if path.read_bytes() != payload:
+        raise ValueError("strong-field receipt differs from fresh execution")
+    return digest_bytes(payload)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--out", type=Path)
     mode.add_argument("--verify", type=Path)
     args = parser.parse_args()
-    payload = canonical_json(report())
-    if args.out:
-        write_immutable(args.out, payload)
-    elif args.verify:
-        if args.verify.read_bytes() != payload:
-            raise SystemExit("strong-field receipt differs from fresh execution")
-        print("STRONG_FIELD_DIAGNOSTICS_REPLAY_ONLY", digest_bytes(payload))
+    if args.verify:
+        print("STRONG_FIELD_DIAGNOSTICS_REPLAY_ONLY", verify(args.verify))
     else:
-        print(payload.decode(), end="")
+        payload = canonical_json(report())
+        if args.out:
+            write_immutable(args.out, payload)
+        else:
+            print(payload.decode(), end="")

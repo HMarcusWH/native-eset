@@ -136,6 +136,26 @@ jobs:
           python tools/wheel_smoke.py
       - name: Installed wheel historical cold replay outside checkout
         run: python tools/hist001_wheel_smoke.py
+      - name: Replay strong-field and D5 reports from the installed wheel
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/strong_field.py --out runs/diagnostics/strong_field.json
+          python tools/strong_field.py --verify runs/diagnostics/strong_field.json
+          python tools/hist001d_d5.py --out runs/diagnostics/freeman_d5.json
+          python tools/hist001d_d5.py --verify runs/diagnostics/freeman_d5.json
+          cd runs/diagnostics
+          printf '%s\n' "$GITHUB_SHA" > commit.txt
+          sha256sum --binary strong_field.json freeman_d5.json commit.txt > SHA256SUMS
+          sha256sum --check SHA256SUMS
+      - name: Retain diagnostic reports and checksums (main only)
+        if: ${{ success() && github.event_name == 'push' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2 (Node 24)
+        with:
+          name: research-diagnostics-${{ matrix.os }}-py${{ matrix.python-version }}-${{ github.sha }}
+          path: runs/diagnostics/
+          if-no-files-found: error
+          retention-days: 30
       - name: Upload source-reexecuted D2e release receipts (main only)
         if: ${{ success() && github.event_name == 'push' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2 (Node 24)

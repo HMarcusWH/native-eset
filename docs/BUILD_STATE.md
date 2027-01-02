@@ -1,5 +1,9 @@
 # Native ESET — current GitHub build state (30 November 2026)
 
+**1 January 2027 · Strong-field programme** — [SF-1 through SF-8](STRONG_FIELD_PROGRAMME.md) are individually addressable with `python tools/project_plan.py --packet SF-2`. The [matched echo comparison](STRONG_FIELD.md#matched-echo-comparison) separates the trigger and the transport equation on six prescribed profiles. The zero-dual case stops at the first unhandled crossing. Scientific status remains `SCIENCE_BLOCKED`.
+
+The implementation starts from [#85](https://github.com/HMarcusWH/native-eset/pull/85), main `e950802bd4a4d0359dba97f8e32da2838b65aeaa`, tree `d92accd3d94f2b0e05e7e6c36a63a063b2c38635`. Its nine PR checks passed. Its two postmerge CLASS checks passed. Consult [the separate offline run](https://github.com/HMarcusWH/native-eset/actions/runs/53152665288) for completion. These are base results. Earlier checkpoint dates below are historical. No release pointer change.
+
 **2 December 2026 implementation checkpoint (nonpromoting):** PR #76 merged into `62dfcf1d48f643b5fc957de286c3b94f0a090cc1`; exact-main CI/archive remain pending. PR #75 exact-main archive/readback complete. New [CLASS reference integration contract](CTRL001_CLASS_REFERENCE_INTEGRATION.md): CLASS v3.3.4 exact upstream commit/tree pinned; independent GR-only adapter, source-tree validation, actual output parser/comparators and receipts implemented. Local 86 targeted tests pass (11 skipped), 19 new CLASS contract tests. Actual upstream compilation and Boltzmann execution NOT_RUN locally (source acquisition unavailable); new dedicated installed-wheel upstream CI for both fixed GR presets is required. No scientific promotion.
 
 

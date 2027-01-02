@@ -41,6 +41,14 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 | DE-MEM | DE-MEM | SCIENCE_BLOCKED | Independent |
 | BARYOGENESIS | BARYOGENESIS | SCIENCE_BLOCKED | Independent |
 | STRONG-FIELD | STRONG-FIELD | SCIENCE_BLOCKED | Independent |
+| SF-1 | STRONG-FIELD | REVIEW_PENDING | Independent |
+| SF-2 | STRONG-FIELD | RESEARCH_PENDING | SF-1 |
+| SF-3 | STRONG-FIELD | RESEARCH_PENDING | SF-1, SF-2 |
+| SF-4 | STRONG-FIELD | SCIENCE_BLOCKED | SF-1, SF-2 |
+| SF-5 | STRONG-FIELD | SCIENCE_BLOCKED | SF-2, SF-3, SF-4 |
+| SF-6 | STRONG-FIELD | SCIENCE_BLOCKED | SF-5 |
+| SF-7 | STRONG-FIELD | SCIENCE_BLOCKED | SF-5 |
+| SF-8 | STRONG-FIELD | SCIENCE_BLOCKED | SF-6, SF-7 |
 | QREG | QREG | SCIENCE_BLOCKED | Independent |
 | LRE | LRE | SCIENCE_BLOCKED | Independent |
 | PUB-001 | GRAPH-NAV | REVIEW_PENDING | HIST-001 |
@@ -385,15 +393,81 @@ Planning dependencies below mean acceptance-order dependencies, not canonical sc
 
 ### STRONG-FIELD
 
-**Work**  Replay the separate historical and V172 gate/transport tests, prescribed echoes, Bianchi I toy, optics and Kerr controls. Select an active realization before nonlinear wave evolution.
+**Work**  Track SF-1 through SF-8 and replay the prescribed three-arm comparison, homogeneous and optical controls. Keep the active system outside the provider registry.
+
+The [implementation programme](STRONG_FIELD_PROGRAMME.md) gives the experiments, deliverables and stopping rules. These eight planning IDs are separate from the eight raw graph requirements. Inspect a stage with `python tools/project_plan.py --packet SF-2`.
 
 **Existing source IDs**  OPTIONAL, V172, FINISH-OCT14, SF-V134, SF-E, SF-VACUUM. See [source crosswalk](SOURCE_CROSSWALK.md).
 
-**Repository anchors**  `config/graph_snapshot.lock.json`, `docs/STRONG_FIELD.md`, `src/native_eset/strong_field/transport.py`, `src/native_eset/strong_field/collapse.py`, `src/native_eset/strong_field/diagnostics.py`, `tools/strong_field.py`, `tests/test_strong_field.py`.
+**Repository anchors**  `config/graph_snapshot.lock.json`, `docs/STRONG_FIELD.md`, `src/native_eset/strong_field/transport.py`, `src/native_eset/strong_field/collapse.py`, `src/native_eset/strong_field/diagnostics.py`, `tools/strong_field.py`, `tests/test_strong_field.py`, `src/native_eset/strong_field/comparison.py`, `tests/test_sf_programme.py`.
 
 **Acceptance**  Require constraint, entropy, GR control and convergence checks. Physical use additionally needs a well-posed domain, gradients, spin, wave backreaction, causal visibility, propagation and observation-specific leakage tests.
 
 **Stop / nonclaim:** Historical Addendum E curvature shortcut not current spinning trigger proof; no singularity-resolution claim.
+
+### SF-1 — Curvature triggers and zero sets
+
+Audit signed, dual and frame curvature, derivatives, exact zero events and spin controls.
+
+**Acceptance**  Reproduce analytic signs, units, extrema and zero events. Distinguish cancellation from vanishing curvature and provide a reviewed domain for every active branch.
+
+**Limit**  A local trigger or a frame norm cannot classify horizons or concealment.
+
+### SF-2 — Transport, entropy and constitutive scaling
+
+Separate the trigger and law in matched echoes. Compare pressure and entropy coordinates and determine the zero-viscosity domain.
+
+**Acceptance**  Converge the matched baseline, recover the off limit, close work and entropy balances and derive a matching rule or restrict the supported domain.
+
+**Limit**  Prescribed scalar stresses and conditional bounds do not establish backreaction.
+
+### SF-3 — Shear and optical focusing
+
+Build independent material and null optical budgets on fixed wave backgrounds, including the elastic shear contribution.
+
+**Acceptance**  Match Jacobi and Raychaudhuri evolution before caustics, decompose Ricci exactly once and test optical shear with vacuum controls.
+
+**Limit**  Pressure support of matter is insufficient evidence of null defocusing.
+
+### SF-4 — Activated equations and well-posedness
+
+Select a source-traceable formulation, freeze gauge, constraints and domain, and derive the activated principal and boundary systems.
+
+**Acceptance**  Require a reviewed characteristic, energy, causal-cone and constraint analysis, including gate degeneracy or an explicit excluded domain.
+
+**Limit**  Keep FTH4 on its original scope. A scalar speed screen cannot authorize a coupled evolution.
+
+### SF-5 — Coupled collapse and backreaction
+
+Progress from prescribed echoes and homogeneous controls to constrained inhomogeneous and radiative active/off families.
+
+**Acceptance**  Require matched constraint-satisfying data, recovery, convergence and independent diagnostics. Distinguish a turnaround from a coordinate or domain failure.
+
+**Limit**  A homogeneous contracting branch excludes a bounce by construction. A scalar echo is not a vacuum-wave solution.
+
+### SF-6 — Attractor stability
+
+Construct a constrained return operator with gauge, phase and scale degeneracies removed and compare multiple echoes.
+
+**Acceptance**  Verify tangents, reduced spectra, derivative losses and nonlinear perturbation families with uncertainty. Keep boundary modes unresolved.
+
+**Limit**  A stress transfer factor alone cannot identify a gravitational attractor.
+
+### SF-7 — Formation, visibility and leakage
+
+Sweep delayed incoming pulses at matched early data. Reconstruct causal cuts, visible curvature and outgoing radiation separately.
+
+**Acceptance**  Benchmark the two GR thresholds and their equality cases, propagate null data and compare matched radiation with predeclared tolerances.
+
+**Limit**  Do not import the GR threshold ordering or infer an event horizon from a trapped surface.
+
+### SF-8 — Global completion and determinism
+
+Audit regularity, geodesic completeness, null infinity and uniqueness of extensions in a named solution class.
+
+**Acceptance**  Require separate proof or scoped counterexample for each claim, with finite simulations and conditional optical limits reported separately.
+
+**Limit**  No global completion, determinism or empirical validation follows from a finite regular run.
 
 ### QREG
 

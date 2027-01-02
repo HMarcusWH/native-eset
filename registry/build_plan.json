@@ -1,6 +1,6 @@
 {
   "schema": "NATIVE_ESET_BUILD_NAVIGATION_V1",
-  "as_of": "2026-12-02",
+  "as_of": "2027-01-01",
   "authority": "NONCANONICAL_PLANNING_ONLY",
   "baseline": {
     "repo_commit": "62dfcf1d48f643b5fc957de286c3b94f0a090cc1",
@@ -1376,11 +1376,208 @@
         "src/native_eset/strong_field/collapse.py",
         "src/native_eset/strong_field/diagnostics.py",
         "tools/strong_field.py",
-        "tests/test_strong_field.py"
+        "tests/test_strong_field.py",
+        "docs/STRONG_FIELD_PROGRAMME.md",
+        "src/native_eset/strong_field/comparison.py",
+        "tests/test_sf_programme.py"
       ],
-      "action": "Replay the separate historical and V172 gate/transport tests, prescribed echoes, Bianchi I toy, optics and Kerr controls. Select an active realization before nonlinear wave evolution.",
+      "action": "Track SF-1 through SF-8 and replay the prescribed three-arm comparison, homogeneous and optical controls. Keep the active system outside the provider registry.",
       "acceptance": "Require constraint, entropy, GR control and convergence checks. Physical use additionally needs a well-posed domain, gradients, spin, wave backreaction, causal visibility, propagation and observation-specific leakage tests.",
       "limit": "Historical Addendum E curvature shortcut not current spinning trigger proof; no singularity-resolution claim."
+    },
+    {
+      "id": "SF-1",
+      "group": "STRONG-FIELD",
+      "status": "REVIEW_PENDING",
+      "depends_on": [],
+      "source_ids": [
+        "SF-V134",
+        "SF-E",
+        "V172",
+        "SF-VACUUM"
+      ],
+      "repo_paths": [
+        "docs/STRONG_FIELD_PROGRAMME.md",
+        "docs/STRONG_FIELD.md",
+        "src/native_eset/strong_field/transport.py",
+        "src/native_eset/strong_field/comparison.py",
+        "tools/strong_field.py",
+        "tests/test_strong_field.py"
+      ],
+      "action": "Audit signed, dual and frame curvature, derivatives, exact zero events and spin controls.",
+      "acceptance": "Reproduce analytic signs, units, extrema and zero events. Distinguish cancellation from vanishing curvature and provide a reviewed domain for every active branch.",
+      "limit": "A local trigger or a frame norm cannot classify horizons or concealment."
+    },
+    {
+      "id": "SF-2",
+      "group": "STRONG-FIELD",
+      "status": "RESEARCH_PENDING",
+      "depends_on": [
+        "SF-1"
+      ],
+      "source_ids": [
+        "V172",
+        "SF-V134",
+        "SF-E",
+        "SF-VACUUM"
+      ],
+      "repo_paths": [
+        "docs/STRONG_FIELD_PROGRAMME.md",
+        "docs/STRONG_FIELD.md",
+        "src/native_eset/strong_field/transport.py",
+        "src/native_eset/strong_field/comparison.py",
+        "src/native_eset/strong_field/collapse.py",
+        "tools/strong_field.py",
+        "tests/test_strong_field.py"
+      ],
+      "action": "Separate the trigger and law in matched echoes. Compare pressure and entropy coordinates and determine the zero-viscosity domain.",
+      "acceptance": "Converge the matched baseline, recover the off limit, close work and entropy balances and derive a matching rule or restrict the supported domain.",
+      "limit": "Prescribed scalar stresses and conditional bounds do not establish backreaction."
+    },
+    {
+      "id": "SF-3",
+      "group": "STRONG-FIELD",
+      "status": "RESEARCH_PENDING",
+      "depends_on": [
+        "SF-1",
+        "SF-2"
+      ],
+      "source_ids": [
+        "V172",
+        "SF-E",
+        "SF-VACUUM"
+      ],
+      "repo_paths": [
+        "docs/STRONG_FIELD_PROGRAMME.md",
+        "docs/STRONG_FIELD.md",
+        "src/native_eset/strong_field/diagnostics.py",
+        "tools/strong_field.py",
+        "tests/test_strong_field.py"
+      ],
+      "action": "Build independent material and null optical budgets on fixed wave backgrounds, including the elastic shear contribution.",
+      "acceptance": "Match Jacobi and Raychaudhuri evolution before caustics, decompose Ricci exactly once and test optical shear with vacuum controls.",
+      "limit": "Pressure support of matter is insufficient evidence of null defocusing."
+    },
+    {
+      "id": "SF-4",
+      "group": "STRONG-FIELD",
+      "status": "SCIENCE_BLOCKED",
+      "depends_on": [
+        "SF-1",
+        "SF-2"
+      ],
+      "source_ids": [
+        "V172",
+        "SF-E",
+        "FINISH-OCT14"
+      ],
+      "repo_paths": [
+        "docs/STRONG_FIELD_PROGRAMME.md",
+        "docs/STRONG_FIELD.md",
+        "src/native_eset/strong_field/transport.py",
+        "tools/strong_field.py",
+        "tests/test_strong_field.py"
+      ],
+      "action": "Select a source-traceable formulation, freeze gauge, constraints and domain, and derive the activated principal and boundary systems.",
+      "acceptance": "Require a reviewed characteristic, energy, causal-cone and constraint analysis, including gate degeneracy or an explicit excluded domain.",
+      "limit": "Keep FTH4 on its original scope. A scalar speed screen cannot authorize a coupled evolution."
+    },
+    {
+      "id": "SF-5",
+      "group": "STRONG-FIELD",
+      "status": "SCIENCE_BLOCKED",
+      "depends_on": [
+        "SF-2",
+        "SF-3",
+        "SF-4"
+      ],
+      "source_ids": [
+        "V172",
+        "SF-E",
+        "SF-VACUUM"
+      ],
+      "repo_paths": [
+        "docs/STRONG_FIELD_PROGRAMME.md",
+        "docs/STRONG_FIELD.md",
+        "src/native_eset/strong_field/collapse.py",
+        "src/native_eset/strong_field/comparison.py",
+        "src/native_eset/strong_field/diagnostics.py",
+        "tools/strong_field.py",
+        "tests/test_strong_field.py"
+      ],
+      "action": "Progress from prescribed echoes and homogeneous controls to constrained inhomogeneous and radiative active/off families.",
+      "acceptance": "Require matched constraint-satisfying data, recovery, convergence and independent diagnostics. Distinguish a turnaround from a coordinate or domain failure.",
+      "limit": "A homogeneous contracting branch excludes a bounce by construction. A scalar echo is not a vacuum-wave solution."
+    },
+    {
+      "id": "SF-6",
+      "group": "STRONG-FIELD",
+      "status": "SCIENCE_BLOCKED",
+      "depends_on": [
+        "SF-5"
+      ],
+      "source_ids": [
+        "V172",
+        "SF-VACUUM"
+      ],
+      "repo_paths": [
+        "docs/STRONG_FIELD_PROGRAMME.md",
+        "docs/STRONG_FIELD.md",
+        "src/native_eset/strong_field/comparison.py",
+        "src/native_eset/strong_field/collapse.py",
+        "tools/strong_field.py",
+        "tests/test_strong_field.py"
+      ],
+      "action": "Construct a constrained return operator with gauge, phase and scale degeneracies removed and compare multiple echoes.",
+      "acceptance": "Verify tangents, reduced spectra, derivative losses and nonlinear perturbation families with uncertainty. Keep boundary modes unresolved.",
+      "limit": "A stress transfer factor alone cannot identify a gravitational attractor."
+    },
+    {
+      "id": "SF-7",
+      "group": "STRONG-FIELD",
+      "status": "SCIENCE_BLOCKED",
+      "depends_on": [
+        "SF-5"
+      ],
+      "source_ids": [
+        "V172",
+        "SF-E",
+        "SF-VACUUM"
+      ],
+      "repo_paths": [
+        "docs/STRONG_FIELD_PROGRAMME.md",
+        "docs/STRONG_FIELD.md",
+        "src/native_eset/strong_field/diagnostics.py",
+        "tools/strong_field.py",
+        "tests/test_strong_field.py"
+      ],
+      "action": "Sweep delayed incoming pulses at matched early data. Reconstruct causal cuts, visible curvature and outgoing radiation separately.",
+      "acceptance": "Benchmark the two GR thresholds and their equality cases, propagate null data and compare matched radiation with predeclared tolerances.",
+      "limit": "Do not import the GR threshold ordering or infer an event horizon from a trapped surface."
+    },
+    {
+      "id": "SF-8",
+      "group": "STRONG-FIELD",
+      "status": "SCIENCE_BLOCKED",
+      "depends_on": [
+        "SF-6",
+        "SF-7"
+      ],
+      "source_ids": [
+        "V172",
+        "SF-VACUUM",
+        "SF-E"
+      ],
+      "repo_paths": [
+        "docs/STRONG_FIELD_PROGRAMME.md",
+        "docs/STRONG_FIELD.md",
+        "src/native_eset/strong_field/diagnostics.py",
+        "tools/strong_field.py",
+        "tests/test_strong_field.py"
+      ],
+      "action": "Audit regularity, geodesic completeness, null infinity and uniqueness of extensions in a named solution class.",
+      "acceptance": "Require separate proof or scoped counterexample for each claim, with finite simulations and conditional optical limits reported separately.",
+      "limit": "No global completion, determinism or empirical validation follows from a finite regular run."
     },
     {
       "id": "QREG",
